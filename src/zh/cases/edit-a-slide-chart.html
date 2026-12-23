@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>用 ChatGPT Skydive 修改幻灯片图表 · Skydive Wiki（非官方）</title>
+  <meta name="description" content="让 Skydive 指出图表设置、改成柱状图并移动图例。查看六个步骤、可复制的示例口令、停止方法、OpenAI 官方来源和本站待实测项目。" />
+  <link rel="alternate" hreflang="zh-CN" href="./edit-a-slide-chart.html" />
+  <link rel="alternate" hreflang="en" href="../../en/cases/edit-a-slide-chart.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Skydive Wiki" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="用 ChatGPT Skydive 修改幻灯片图表" />
+  <meta property="og:description" content="先让它指出位置，再决定要不要让它动手。步骤、注意事项和官方来源。" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="live" class="live" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="../index.html" aria-label="Skydive Wiki 首页（非官方）">
+        <span class="brand__name">Skydive Wiki</span>
+        <span class="brand__note">非官方</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../index.html#find">开始前</a></li>
+          <li><a href="../index.html#tasks" aria-current="true">按任务找</a></li>
+          <li><a href="../index.html#demo">官方演示</a></li>
+          <li><a href="../open-source-alternatives.html">开源替代</a></li>
+        </ul>
+      </nav>
+      <a class="search-link" href="../index.html#search" aria-label="搜索"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.7 10.7 14 14"/></svg><span>搜索</span></a>
+      <a class="lang-switch" href="../../en/cases/edit-a-slide-chart.html" hreflang="en" lang="en" aria-label="Read this case in English" title="Read this case in English"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap case-hero">
+      <nav class="crumbs" aria-label="面包屑">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#cat-docs">文档与演示</a></li>
+          <li aria-current="page">修改幻灯片里的图表</li>
+        </ol>
+      </nav>
+      <h1>用 Skydive 修改幻灯片图表</h1>
+      <p class="case-hero__lead">先让 Skydive 指出“图表类型在哪里改”，你自己动手；或者让它直接改成柱状图，你在旁边看着、随时纠正。</p>
+      <div class="case-hero__tags">
+        <span class="tag tag--verified">指令取自官方示例</span>
+        <span class="tag tag--untested">本站待实测</span>
+        <span class="tag tag--illus">配图为示意</span>
+      </div>
+      <dl class="case-meta">
+        <div><dt>任务类别</dt><dd>文档与演示</dd></div>
+        <div><dt>风险</dt><dd>较低：不发送、不删除</dd></div>
+        <div><dt>用时</dt><dd>待实测</dd></div>
+        <div><dt>事实核对</dt><dd>2026-12-16</dd></div>
+      </dl>
+    </div>
+
+    <div class="stage">
+      <figure class="scene" data-scene aria-labelledby="scene-cap">
+        <div class="scene__frame" aria-hidden="true">
+          <span class="scene__badge">示意 · 非实录</span>
+          <div class="scene__menubar"></div>
+          <div class="scene__pill"><span class="wave"><i></i><i></i><i></i><i></i></span><span>正在聆听</span></div>
+          <div class="scene__window">
+            <div class="scene__chrome"><i></i><i></i><i></i><span>季度回顾 · 演示文稿</span></div>
+            <div class="scene__body">
+              <div class="scene__thumbs"><i></i><i></i><i></i><i></i></div>
+              <div class="scene__canvas">
+                <div class="scene__slide">
+                  <div class="scene__slide-title"></div>
+                  <div class="scene__slide-sub"></div>
+                  <div class="chart">
+                    <svg class="chart__line" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="12,70 37,48 62,58 87,22" /></svg>
+                    <div class="chart__bars"><i style="--h:35%"></i><i style="--h:58%"></i><i style="--h:46%"></i><i style="--h:82%"></i></div>
+                  </div>
+                  <div class="legend"><span>2025</span><span>2026</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="scene__ring"></div>
+          <div class="scene__note">图表类型在这里改</div>
+          <svg class="scene__cursor" viewBox="0 0 20 24"><path d="M2 2l15 11-6.5 1.2L14 21l-3 1.3-3.4-6.9L2 20z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          <div class="scene__captions">
+            <span>你：“图表类型在哪里改？指给我看。”</span>
+            <span>你：“改成柱状图，图例放到下面。”</span>
+            <span>你：“还是柱状图，但图例放右边。”</span>
+            <span>完成后，由你检查结果</span>
+          </div>
+        </div>
+        <figcaption>
+          <span class="tag tag--illus">示意</span>
+          <p id="scene-cap">示意动画，不是 Skydive 实录，界面为简化绘制。四个片段依次对应下文第 2、3、4、6 步。真实录屏待实测后替换，并注明录制日期、应用版本和 macOS 版本。</p>
+          <button class="scene__toggle" type="button" hidden>
+            <svg viewBox="0 0 12 12" aria-hidden="true"></svg><span>暂停示意动画</span>
+          </button>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap case-layout">
+      <aside class="case-toc" aria-label="本页目录">
+        <h2>本页目录</h2>
+        <ol>
+          <li><a href="#task">任务</a></li>
+          <li><a href="#fit">适用场景</a></li>
+          <li><a href="#before">开始前</a></li>
+          <li><a href="#steps">步骤</a></li>
+          <li><a href="#stop">接管与停止</a></li>
+          <li><a href="#cautions">注意事项</a></li>
+          <li><a href="#untested">待实测</a></li>
+          <li><a href="#sources">来源</a></li>
+        </ol>
+        <details>
+          <summary>本页目录</summary>
+          <ol>
+            <li><a href="#task">任务</a></li>
+            <li><a href="#fit">适用场景</a></li>
+            <li><a href="#before">开始前</a></li>
+            <li><a href="#steps">步骤</a></li>
+            <li><a href="#stop">接管与停止</a></li>
+            <li><a href="#cautions">注意事项</a></li>
+            <li><a href="#untested">待实测</a></li>
+            <li><a href="#sources">来源</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <article class="prose">
+        <section id="task" aria-labelledby="task-h">
+          <h2 id="task-h">任务</h2>
+          <p class="lead">你有一页带可编辑图表的幻灯片，想把折线图换成柱状图，再调整图例的位置。</p>
+          <p>有两种做法。想学会自己改，就让 Skydive 在屏幕上指出该点哪里；想省事，就让它直接改，你在旁边看着，随时纠正。两种做法可以在同一次会话里切换。</p>
+          <div class="callout">
+            <p>本案例的三句指令来自 OpenAI 帮助中心的官方示例（原文为英文）。开始前的布置和检查建议是本站整理的，还没有在真机上录屏验证。</p>
+          </div>
+        </section>
+
+        <section id="fit" aria-labelledby="fit-h">
+          <h2 id="fit-h">适用场景</h2>
+          <div class="split">
+            <div>
+              <h3><span aria-hidden="true">✓</span>比较合适</h3>
+              <ul>
+                <li>图表是演示软件里可编辑的图表对象，不是粘贴进来的图片。</li>
+                <li>你知道想要什么效果，但不熟悉这个软件的菜单。</li>
+                <li>想学会操作：让它指位置，而不是代劳。</li>
+                <li>一次改一两处的小调整。</li>
+              </ul>
+            </div>
+            <div>
+              <h3><span aria-hidden="true">✕</span>不太合适</h3>
+              <ul>
+                <li>图表其实是一张截图或图片。</li>
+                <li>几十页批量统一样式。软件自带的主题或母版可能更稳妥（本站建议，待实测对比）。</li>
+                <li>文件里有你不想出现在屏幕上的保密数据。它看到的就是你屏幕上显示的内容。</li>
+                <li>数字必须逐项核对的正式材料。改完仍要你自己核对。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="before" aria-labelledby="before-h">
+          <h2 id="before-h">开始前</h2>
+          <ul class="checklist">
+            <li>
+              <span>设备和账号满足条件：macOS 26 或更高；符合条件的 Pro 套餐，或 Business Premium 席位。</span>
+              <span class="tag tag--verified">官方已核实</span>
+              <small>详见首页的 <a href="../index.html#fact-access">谁能用</a>。</small>
+            </li>
+            <li>
+              <span>已允许屏幕录制，以及辅助功能（或“设备控制与数据访问”）。想用语音再开麦克风。</span>
+              <span class="tag tag--verified">官方已核实</span>
+              <small>权限名称随 macOS 版本不同，详见 <a href="../index.html#fact-permissions">需要哪些权限</a>。</small>
+            </li>
+            <li>
+              <span>先另存一份副本，在副本上操作。</span>
+              <span class="tag tag--advice">本站建议</span>
+              <small>它在真实应用里点击和输入，改动会直接作用在你打开的文件上。</small>
+            </li>
+            <li>
+              <span>打开演示文稿，停在有图表的那一页；关掉无关窗口和含敏感信息的标签页。</span>
+              <span class="tag tag--advice">本站建议</span>
+              <small>官方说明它能看到你屏幕上此刻显示的内容。</small>
+            </li>
+            <li>
+              <span>不熟悉时，把动作速度调慢一些，方便看清每一次点击。</span>
+              <span class="tag tag--verified">官方已核实</span>
+              <small>帮助中心称为 Action speed（Deliberate / Balanced / Fast），ChatGPT Learn 称为 Mouse speed；以你应用里的名称为准。</small>
+            </li>
+          </ul>
+        </section>
+
+        <section id="steps" aria-labelledby="steps-h">
+          <h2 id="steps-h">步骤</h2>
+          <ol class="steps">
+            <li class="step" id="step-1">
+              <h3>打开 Skydive</h3>
+              <div class="step__tags"><span class="tag tag--verified">官方已核实</span><span class="tag tag--asset">官方图标</span></div>
+              <p>在 ChatGPT 侧边栏底部、头像旁边选择 Skydive 图标 <svg class="glyph" viewBox="107 108 809 809" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M 603.735230 168.269149 C 672.363228 149.957148 748.612213 167.718147 802.444214 221.551147 C 856.279213 275.387146 874.038258 351.640144 855.726258 420.262146 L 855.726227 420.270050 C 905.904228 470.543049 928.643240 545.455070 908.939240 618.997070 C 889.237240 692.535072 832.083229 746.043070 763.494232 764.497070 L 763.494385 764.497162 C 745.042385 833.084160 691.538338 890.238155 617.996338 909.940155 C 544.460335 929.644155 469.542359 906.897155 419.266358 856.729156 L 419.266205 856.729126 C 350.638207 875.041126 274.389210 857.280098 220.555210 803.449096 C 166.722210 749.613098 148.959221 673.358146 167.272221 604.736145 L 167.272175 604.736114 C 117.097176 554.459114 94.357271 479.549080 114.060171 406.007080 C 133.763170 332.469078 190.920181 278.961080 259.506180 260.507080 L 259.506180 260.507110 C 277.959179 191.922111 331.461174 134.765120 405.005173 115.062121 C 478.547173 95.354721 553.457169 118.099125 603.735169 168.269123 L 603.735230 168.269149 Z M376.9266 449.1719A61.7136 61.7136 0 0 1 456.2294 372.9819L628.8486 432.9067A61.7136 61.7136 0 0 1 628.9554 549.4705L581.6157 566.0018Q568.2635 570.6644 564.6983 584.3506L552.0582 632.8744A61.7136 61.7136 0 0 1 433.2738 635.2071Z" /></svg>，或按你设置的快捷键（默认 <kbd>Control</kbd> + <kbd>Space</kbd>）。它会出现在屏幕顶部中间，可以拖到左上角或右上角。</p>
+              <p class="asset-note">图标 © OpenAI，取自 <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener" hreflang="en">ChatGPT Learn</a>，原样使用；入口位置可对照 <a href="https://openai.com/index/meet-skydive/#how-skydive-works" rel="noopener" hreflang="en">Meet Skydive 中的官方截图</a>。本站为非官方指南。</p>
+            </li>
+            <li class="step" id="step-2">
+              <h3>先让它指给你看</h3>
+              <div class="step__tags"><span class="tag tag--verified">官方示例</span><span class="tag tag--untested">中文指令待实测</span></div>
+              <p>如果你想自己学会改，先问位置。它可以在屏幕上指出控件，或者用文字说明在哪里。</p>
+              <div class="say">
+                <div class="say__bar"><span>你可以这样说</span><button class="copy" type="button" data-copy="say-2" hidden>复制</button></div>
+                <p class="say__text" id="say-2">图表类型在哪里改？指给我看。</p>
+                <p class="say__orig" lang="en">官方英文原句：“Can you show me where to change the chart type?”</p>
+              </div>
+            </li>
+            <li class="step" id="step-3">
+              <h3>或者让它直接改</h3>
+              <div class="step__tags"><span class="tag tag--verified">官方示例</span><span class="tag tag--untested">中文指令待实测</span></div>
+              <p>说清楚要的结果。它可能在你说完之前就开始动手，所以一句话里把要求说全。</p>
+              <div class="say">
+                <div class="say__bar"><span>你可以这样说</span><button class="copy" type="button" data-copy="say-3" hidden>复制</button></div>
+                <p class="say__text" id="say-3">把这个图表改成柱状图，图例移到图表下方。</p>
+                <p class="say__orig" lang="en">官方英文原句：“Turn this into a bar chart and move the legend below it.”</p>
+              </div>
+            </li>
+            <li class="step" id="step-4">
+              <h3>边做边纠正</h3>
+              <div class="step__tags"><span class="tag tag--verified">官方示例</span></div>
+              <p>不用等它做完，在它操作时就可以说出或打出新的要求。用 <kbd>Command</kbd> + <kbd>D</kbd> 可以在语音和打字之间切换。</p>
+              <div class="say">
+                <div class="say__bar"><span>你可以这样说</span><button class="copy" type="button" data-copy="say-4" hidden>复制</button></div>
+                <p class="say__text" id="say-4">还是柱状图，但图例放到右边。</p>
+                <p class="say__orig" lang="en">官方英文原句：“Keep the bar chart, but put the legend on the right.”</p>
+              </div>
+            </li>
+            <li class="step" id="step-5">
+              <h3>清掉屏幕上的标注</h3>
+              <div class="step__tags"><span class="tag tag--verified">官方已核实</span></div>
+              <p>指示箭头、圈画或便签不再需要时，可以让它清掉；也可以把指针移到圈画上，点左上角出现的 X 自己删除。</p>
+            </li>
+            <li class="step" id="step-6">
+              <h3>自己检查结果</h3>
+              <div class="step__tags"><span class="tag tag--advice">本站建议</span><span class="tag tag--untested">撤销效果待实测</span></div>
+              <p>逐项看数据系列、坐标轴、颜色和图例文字。不满意可以继续口头调整，或用该软件的撤销功能（多数 Mac 应用是 <kbd>Command</kbd> + <kbd>Z</kbd>）。一次撤销能否退回它做的全部修改，本站还没有验证。</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="stop" aria-labelledby="stop-h">
+          <h2 id="stop-h">随时接管与停止</h2>
+          <p><span class="tag tag--verified">官方已核实</span></p>
+          <figure class="decide" aria-labelledby="decide-cap">
+            <div class="decide__grid">
+              <div class="decide__col">
+                <p class="decide__goal">想结束这个任务</p>
+                <p class="decide__q">Skydive 输入框里有闪烁的光标吗？</p>
+                <div class="decide__branches">
+                  <div><span class="decide__label">有</span><p class="decide__do">点 <strong>Stop</strong></p><small>这时按 Esc 可能清掉你的草稿</small></div>
+                  <div><span class="decide__label">没有</span><p class="decide__do">点 <strong>Stop</strong>，或 1 秒内按两次 <kbd>Esc</kbd></p></div>
+                </div>
+              </div>
+              <div class="decide__col">
+                <p class="decide__goal">想先拦一下</p>
+                <p class="decide__do">移动鼠标或打字</p>
+                <small>它会暂停，但有些动作可能仍会继续；你停手后它可能重新接管指针</small>
+              </div>
+              <div class="decide__col">
+                <p class="decide__goal">不想让它继续听</p>
+                <p class="decide__do">点麦克风图标静音</p>
+                <small>后台聆听即使不说话也计入用量</small>
+              </div>
+            </div>
+            <figcaption><span class="tag tag--illus">示意</span><span id="decide-cap">按你想做的事选停止方式。Stop 只结束任务，Skydive 本身不会关闭。</span></figcaption>
+          </figure>
+          <ul>
+            <li>选择 <strong>Stop</strong>：结束当前任务，Skydive 本身不会关闭。</li>
+            <li>1 秒内按两次 <kbd>Esc</kbd> 也能停止。但如果 Skydive 的输入框里有闪烁光标，请改用 Stop，否则 Esc 可能清掉你的草稿。</li>
+            <li>移动鼠标或打字可以让它暂停，但有些动作可能仍会继续；你停手后，它可能重新接管指针。</li>
+            <li>不想让它继续听：在展开的输入框里点麦克风图标静音。后台聆听即使你不说话也计入用量。</li>
+          </ul>
+        </section>
+
+        <section id="cautions" aria-labelledby="cautions-h">
+          <h2 id="cautions-h">注意事项</h2>
+          <ul>
+            <li><strong>它可能先动手。</strong>官方说明 Skydive 可能在你说完之前就开始执行。没想好之前，可以先打字，或者先只问位置。</li>
+            <li><strong>确认暂停只针对部分动作。</strong>官方称在发送消息、永久删除文件等动作前，它会请你确认并暂停几秒。这不代表每一步都会停下来等你，改图表的过程中请一直看着屏幕。</li>
+            <li><strong>速度受应用影响。</strong>应用加载或渲染慢时，它也只能等待；有些应用本身会限制操作速度。</li>
+            <li><strong>用量会被消耗。</strong>说话、聆听和操作都计入与 ChatGPT Work、Codex 共用的额度。第一次用到 5 小时或每周额度的 50% 时，它会暂停并询问是否继续。</li>
+            <li><strong>数据与保密。</strong>OpenAI 称不保留 Skydive 应用的视频和音频，也不用于训练；但安全检查标记到问题时，可能保留文字记录、屏幕内容的文字摘要和操作记录。处理公司文件前，请先确认你所在组织是否允许（本站建议）。</li>
+          </ul>
+        </section>
+
+        <section id="untested" aria-labelledby="untested-h">
+          <h2 id="untested-h">待实测</h2>
+          <p class="muted">下面这些问题本站还没有在真机上验证。实测后会更新本页，并附上录屏、应用版本、macOS 版本和日期。</p>
+          <ul class="checklist">
+            <li><span>在 Keynote、PowerPoint、Google 幻灯片中，能否识别并修改可编辑图表</span><span class="tag tag--untested">待实测</span></li>
+            <li><span>中文语音指令的识别和执行效果（官方示例为英文）</span><span class="tag tag--untested">待实测</span></li>
+            <li><span>从开口到完成的实际用时</span><span class="tag tag--untested">待实测</span></li>
+            <li><span>软件的撤销能否一次退回它做的全部修改</span><span class="tag tag--untested">待实测</span></li>
+            <li><span>替换本页示意动画的真实录屏</span><span class="tag tag--untested">待实测</span></li>
+          </ul>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">来源</h2>
+          <p class="muted">以下页面均为英文，核对于 2026-12-16。官方页面可能更新，请以最新内容为准。</p>
+          <ul class="sources">
+            <li>
+              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener" hreflang="en">OpenAI 帮助中心：Using Skydive on your Mac</a>
+              <span>开通条件、权限、图表示例三句指令、Command + D、清除标注、停止与接管、动作速度、用量和数据处理。</span>
+            </li>
+            <li>
+              <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener" hreflang="en">ChatGPT Learn：Skydive</a>
+              <span>打断与引导、设置项（自定义指令、Mouse speed）；第 1 步的 Skydive 图标取自此页的按钮图形。</span>
+            </li>
+            <li>
+              <a href="https://openai.com/index/meet-skydive/" rel="noopener" hreflang="en">OpenAI：Meet Skydive（2026-12-14）</a>
+              <span>部分动作前的确认暂停、局限（需等待应用响应）、安全检查标记时的数据保留说明。</span>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/watch?v=suIHOhNhgao" rel="noopener" hreflang="en">OpenAI 官方发布直播（YouTube，23:13）</a>
+              <span>OpenAI 发布的真实演示，不是本站录制，也不是本案例的操作过程。</span>
+            </li>
+          </ul>
+        </section>
+
+        <nav aria-label="继续阅读">
+          <div class="next">
+            <a href="../index.html#tasks"><small>返回首页</small><strong>按任务浏览其他案例</strong></a>
+            <a href="../../en/cases/edit-a-slide-chart.html" hreflang="en" lang="en"><small>English version</small><strong>Change a chart in your slides</strong></a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <p><strong>Skydive Wiki（非官方）</strong></p>
+        <p>本站与 OpenAI 无关联。ChatGPT 和 Skydive 是 OpenAI 的产品名称。内容仅供参考，请以 OpenAI 官方说明为准。</p>
+        <p>Skydive 图标 © OpenAI，仅用于说明入口位置。</p>
+        <p>事实核对日期：2026-12-16</p>
+      </div>
+      <nav aria-label="页脚导航">
+        <h2>浏览</h2>
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#tasks">按任务找</a></li>
+          <li><a href="../index.html#facts">开始前要确认的事</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>语言</h2>
+        <ul>
+          <li><a href="../../en/cases/edit-a-slide-chart.html" hreflang="en" lang="en">English</a></li>
+          <li><a href="./edit-a-slide-chart.html" aria-current="page">中文</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

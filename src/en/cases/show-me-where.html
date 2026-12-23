@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ask ChatGPT Skydive Where a Setting Is (Dark Mode Example) | Skydive Wiki (Unofficial)</title>
+  <meta name="description" content="Have Skydive show you instead of doing it for you: ask where to turn on dark mode, and it points to the switch or explains in text. Then decide whether to click yourself. Prompts from OpenAI’s example." />
+  <link rel="alternate" hreflang="en" href="./show-me-where.html" />
+  <link rel="alternate" hreflang="zh-CN" href="../../zh/cases/show-me-where.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Skydive Wiki" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Ask Skydive where a setting is" />
+  <meta property="og:description" content="Have it show you first, then decide whether to let it act. Prompts from OpenAI’s example." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="live" class="live" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="../index.html" aria-label="Skydive Wiki home (unofficial)">
+        <span class="brand__name">Skydive Wiki</span>
+        <span class="brand__note">Unofficial</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#find">Start here</a></li>
+          <li><a href="../index.html#tasks" aria-current="true">By task</a></li>
+          <li><a href="../index.html#demo">Demo</a></li>
+          <li><a href="../open-source-alternatives.html">Alternatives</a></li>
+        </ul>
+      </nav>
+      <a class="search-link" href="../index.html#search" aria-label="Search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.7 10.7 14 14"/></svg><span>Search</span></a>
+      <a class="lang-switch" href="../../zh/cases/show-me-where.html" hreflang="zh-CN" lang="zh-CN" aria-label="阅读本案例的中文版" title="阅读本案例的中文版"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap case-hero">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#cat-learn">Show me where</a></li>
+          <li aria-current="page">Ask where a setting is</li>
+        </ol>
+      </nav>
+      <h1>Ask where a setting is</h1>
+      <p class="case-hero__lead">Not sure which menu a switch is hiding in? Ask Skydive. It can point to it on your screen or tell you in text how to get there. Click it yourself once you see it, or let Skydive do it.</p>
+      <div class="case-hero__tags">
+        <span class="tag tag--verified">Prompts from OpenAI’s example</span>
+        <span class="tag tag--untested">Not yet tested by us</span>
+      </div>
+      <dl class="case-meta">
+        <div><dt>Task</dt><dd>Show me where</dd></div>
+        <div><dt>Risk</dt><dd>Low: asking changes nothing; letting it act flips one switch</dd></div>
+        <div><dt>Time</dt><dd>Untested</dd></div>
+        <div><dt>Facts checked</dt><dd>2026-12-16</dd></div>
+      </dl>
+    </div>
+
+    <div class="wrap case-layout">
+      <aside class="case-toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#fit">When to use it</a></li>
+          <li><a href="#steps">How to ask</a></li>
+          <li><a href="#more">Other ways to ask</a></li>
+          <li><a href="#untested">Not yet tested</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <details>
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#fit">When to use it</a></li>
+            <li><a href="#steps">How to ask</a></li>
+            <li><a href="#more">Other ways to ask</a></li>
+            <li><a href="#untested">Not yet tested</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <article class="prose">
+        <section id="fit" aria-labelledby="fit-h">
+          <h2 id="fit-h">When to use it</h2>
+          <div class="split">
+            <div>
+              <h3><span aria-hidden="true">✓</span>Good fit</h3>
+              <ul>
+                <li>You know what you want but not which menu it’s in.</li>
+                <li>You want to learn it, so you can find it yourself next time.</li>
+                <li>You’re new to Skydive and want to see how it reads your screen before letting it act (our advice).</li>
+              </ul>
+            </div>
+            <div>
+              <h3><span aria-hidden="true">✕</span>Not a good fit</h3>
+              <ul>
+                <li>Something’s on screen you don’t want it to see. It sees what your screen shows, so close or move it first.</li>
+                <li>The setting is in an app that isn’t open (our advice: open it so it’s on screen).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="steps" aria-labelledby="steps-h">
+          <h2 id="steps-h">How to ask</h2>
+          <ol class="steps">
+            <li class="step" id="step-1">
+              <h3>Open the app you’re asking about</h3>
+              <div class="step__tags"><span class="tag tag--advice">Our advice</span></div>
+              <p>Skydive can only see what’s on your screen at that moment. Bring the app’s window to the front so it can find the right spot.</p>
+            </li>
+            <li class="step" id="step-2">
+              <h3>Ask where it is</h3>
+              <div class="step__tags"><span class="tag tag--verified">OpenAI example</span></div>
+              <p>Press your shortcut to open Skydive, then say or type your question. It can point to the switch on your screen, or explain in text where to find it.</p>
+              <div class="say">
+                <div class="say__bar"><span>Say or type</span><button class="copy" type="button" data-copy="say-1" hidden>Copy</button></div>
+                <p class="say__text" id="say-1">Where do I turn on dark mode?</p>
+              </div>
+            </li>
+            <li class="step" id="step-3">
+              <h3>Click it yourself, or let it</h3>
+              <div class="step__tags"><span class="tag tag--verified">OpenAI example</span></div>
+              <p>Once you see where it is, you can click it yourself. If you’d rather it did, follow up and it’ll use its own cursor to make the change.</p>
+              <div class="say">
+                <div class="say__bar"><span>Say or type</span><button class="copy" type="button" data-copy="say-2" hidden>Copy</button></div>
+                <p class="say__text" id="say-2">Can you turn it on for me?</p>
+              </div>
+              <div class="callout callout--soft">
+                <p>Moving your mouse or typing while it works can pause it, but some actions may continue. To stop right away, select Stop or press <kbd>Esc</kbd> twice within 1 second.<span class="tag tag--verified">Verified</span></p>
+              </div>
+            </li>
+            <li class="step" id="step-4">
+              <h3>Clear what it drew</h3>
+              <div class="step__tags"><span class="tag tag--verified">Verified</span></div>
+              <p>When you no longer need a pointer, drawing or note, ask it to clear it — or hover over a drawing and select the X in its upper-left corner.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="more" aria-labelledby="more-h">
+          <h2 id="more-h">Other ways to ask</h2>
+          <ul>
+            <li>Another OpenAI example: ask it to teach you how to use layer masks in a photo-editing tool, and it can circle where on the screen you should click.<span class="tag tag--verified">Verified</span></li>
+            <li>It can answer with on-screen text, which is faster than turn-by-turn voice. If the text is hard to read, ask it to change the color of the text or background.<span class="tag tag--verified">Verified</span></li>
+            <li>If its clicks and typing are too quick to follow, slow down the action speed in settings. See <a href="./first-launch.html#settings">First launch · Settings you can change</a>.<span class="tag tag--verified">Verified</span></li>
+            <li>The same approach works for other menus, like “where to change the chart type” in the <a href="./edit-a-slide-chart.html#step-2">slide chart case</a>.</li>
+          </ul>
+        </section>
+
+        <section id="untested" aria-labelledby="untested-h">
+          <h2 id="untested-h">Not yet tested</h2>
+          <p class="muted">We haven’t verified these on a real Mac. Once tested, this page will be updated with a recording, app and macOS versions, and the date.</p>
+          <ul class="checklist">
+            <li><span>Whether “dark mode” leads it to macOS System Settings or the current app’s own setting</span><span class="tag tag--untested">Untested</span></li>
+            <li><span>When it chooses a pointer and when it answers in text</span><span class="tag tag--untested">Untested</span></li>
+          </ul>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">Sources</h2>
+          <p class="muted">Checked on 2026-12-16. Official pages may change; the latest version is the authority.</p>
+          <ul class="sources">
+            <li>
+              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener">OpenAI Help Center: Using Skydive on your Mac</a>
+              <span>Both dark-mode prompts, seeing only what’s on screen, taking over and stopping, clearing drawings.</span>
+            </li>
+            <li>
+              <a href="https://openai.com/index/meet-skydive/" rel="noopener">OpenAI: Meet Skydive (2026-12-14)</a>
+              <span>The layer-mask example, on-screen text answers, changing text and background colors.</span>
+            </li>
+            <li>
+              <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener">ChatGPT Learn: Skydive</a>
+              <span>Showing text, annotations and drawings on screen; Mouse speed.</span>
+            </li>
+          </ul>
+        </section>
+
+        <nav aria-label="Keep reading">
+          <div class="next">
+            <a href="./edit-a-slide-chart.html"><small>Next case</small><strong>Change a chart in your slides</strong></a>
+            <a href="../index.html#tasks"><small>Back to home</small><strong>Browse other cases by task</strong></a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <p><strong>Skydive Wiki (unofficial)</strong></p>
+        <p>Not affiliated with OpenAI. ChatGPT and Skydive are OpenAI product names. For reference only — OpenAI’s documentation is the authority.</p>
+        <p>Facts checked: 2026-12-16</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Browse</h2>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#tasks">By task</a></li>
+          <li><a href="../index.html#facts">Before you start</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Language</h2>
+        <ul>
+          <li><a href="./show-me-where.html" aria-current="page">English</a></li>
+          <li><a href="../../zh/cases/show-me-where.html" hreflang="zh-CN" lang="zh-CN">中文</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

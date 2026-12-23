@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>第一次打开 ChatGPT Skydive：权限、快捷键与基本操作 · Skydive Wiki（非官方）</title>
+  <meta name="description" content="第一次在 Mac 上用 ChatGPT Skydive：要给哪几项权限、怎么选快捷键、怎么切换语音和打字、静音、最小化和退出，以及能调哪些设置。核对自 OpenAI 官方说明。" />
+  <link rel="alternate" hreflang="zh-CN" href="./first-launch.html" />
+  <link rel="alternate" hreflang="en" href="../../en/cases/first-launch.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Skydive Wiki" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="第一次打开 ChatGPT Skydive" />
+  <meta property="og:description" content="权限、快捷键、静音与退出、可调设置。核对自 OpenAI 官方说明。" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="live" class="live" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="../index.html" aria-label="Skydive Wiki 首页（非官方）">
+        <span class="brand__name">Skydive Wiki</span>
+        <span class="brand__note">非官方</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../index.html#find">开始前</a></li>
+          <li><a href="../index.html#tasks" aria-current="true">按任务找</a></li>
+          <li><a href="../index.html#demo">官方演示</a></li>
+          <li><a href="../open-source-alternatives.html">开源替代</a></li>
+        </ul>
+      </nav>
+      <a class="search-link" href="../index.html#search" aria-label="搜索"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.7 10.7 14 14"/></svg><span>搜索</span></a>
+      <a class="lang-switch" href="../../en/cases/first-launch.html" hreflang="en" lang="en" aria-label="Read this guide in English" title="Read this guide in English"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap case-hero">
+      <nav class="crumbs" aria-label="面包屑">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#cat-setup">上手与设置</a></li>
+          <li aria-current="page">第一次打开</li>
+        </ol>
+      </nav>
+      <h1>第一次打开 Skydive</h1>
+      <p class="case-hero__lead">从打开、授权，到日常怎么用、怎么关掉，再到能调哪些设置。内容核对自 OpenAI 的官方说明；按钮和设置的名字以你的应用为准。</p>
+      <div class="case-hero__tags">
+        <span class="tag tag--verified">官方已核实</span>
+        <span class="tag tag--untested">中文界面名称待实测</span>
+      </div>
+      <dl class="case-meta">
+        <div><dt>任务类别</dt><dd>上手与设置</dd></div>
+        <div><dt>风险</dt><dd>无：只是设置</dd></div>
+        <div><dt>用时</dt><dd>待实测</dd></div>
+        <div><dt>事实核对</dt><dd>2026-12-16</dd></div>
+      </dl>
+    </div>
+
+    <div class="wrap case-layout">
+      <aside class="case-toc" aria-label="本页目录">
+        <h2>本页目录</h2>
+        <ol>
+          <li><a href="#before">开始前</a></li>
+          <li><a href="#steps">设置步骤</a></li>
+          <li><a href="#daily">日常操作</a></li>
+          <li><a href="#settings">可以调的设置</a></li>
+          <li><a href="#untested">待实测</a></li>
+          <li><a href="#sources">来源</a></li>
+        </ol>
+        <details>
+          <summary>本页目录</summary>
+          <ol>
+            <li><a href="#before">开始前</a></li>
+            <li><a href="#steps">设置步骤</a></li>
+            <li><a href="#daily">日常操作</a></li>
+            <li><a href="#settings">可以调的设置</a></li>
+            <li><a href="#untested">待实测</a></li>
+            <li><a href="#sources">来源</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <article class="prose">
+        <section id="before" aria-labelledby="before-h">
+          <h2 id="before-h">开始前</h2>
+          <ul class="checklist">
+            <li>
+              <span>系统是 macOS 26 或更高，账号是符合条件的 Pro 套餐，或者 Business 的 Premium 席位。</span>
+              <span class="tag tag--verified">官方已核实</span>
+              <small>详见首页的 <a href="../index.html#fact-access">谁能用</a>。</small>
+            </li>
+            <li>
+              <span>把 ChatGPT 的 Mac 应用更新到最新版：在应用菜单里选 <strong>Check for Updates</strong>，装上可用的更新。</span>
+              <span class="tag tag--verified">官方已核实</span>
+            </li>
+            <li>
+              <span>只打算打字的话，可以不给麦克风权限。</span>
+              <span class="tag tag--verified">官方已核实</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="steps" aria-labelledby="steps-h">
+          <h2 id="steps-h">设置步骤</h2>
+          <figure class="widget perms" aria-labelledby="perms-cap">
+            <div class="widget__head">
+              <h3 id="perms-cap">一图看懂：三项权限各管什么</h3>
+              <span class="tag tag--verified">官方已核实</span>
+            </div>
+            <ol class="perm-map">
+              <li class="perm">
+                <span class="perm__name"><strong>屏幕录制</strong><small>Screen Recording · 必需</small></span>
+                <span class="perm__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M14 7l5 5-5 5"/></svg></span>
+                <span class="perm__cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><strong>看得见</strong><small>看到屏幕，找到应用里的按钮</small></span>
+              </li>
+              <li class="perm">
+                <span class="perm__name"><strong>辅助功能</strong><small>Accessibility 或 Device Control and Data Access · 必需</small></span>
+                <span class="perm__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M14 7l5 5-5 5"/></svg></span>
+                <span class="perm__cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 7.5-6.2 1.6L10 19z"/></svg><strong>动得了</strong><small>点击和输入</small></span>
+              </li>
+              <li class="perm">
+                <span class="perm__name"><strong>麦克风</strong><small>Microphone · 可选</small></span>
+                <span class="perm__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M14 7l5 5-5 5"/></svg></span>
+                <span class="perm__cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><strong>听得到</strong><small>用语音跟它说话</small></span>
+              </li>
+            </ol>
+          </figure>
+          <ol class="steps">
+            <li class="step" id="step-1">
+              <h3>打开 Skydive</h3>
+              <div class="step__tags"><span class="tag tag--verified">官方已核实</span></div>
+              <p>打开 ChatGPT 的 Mac 应用，选侧边栏底部、头像旁边的 Skydive 图标（长什么样见首页的<a href="../index.html#find">认准这个图标</a>）。设置向导会请你给它看屏幕和操作应用的权限。</p>
+            </li>
+            <li class="step" id="step-2">
+              <h3>允许屏幕录制</h3>
+              <div class="step__tags"><span class="tag tag--verified">官方已核实</span></div>
+              <p>系统提示时允许<strong>屏幕录制</strong>（Screen Recording），这样它才能看到屏幕、找到应用里的按钮。点击和输入是另一项权限，macOS 会单独再问一次。</p>
+            </li>
+            <li class="step" id="step-3">
+              <h3>允许它点击和输入</h3>
+              <div class="step__tags"><span class="tag tag--verified">官方已核实</span></div>
+              <p>按向导打开<strong>辅助功能</strong>（Accessibility）或 <strong>Device Control and Data Access</strong>，名称随 macOS 版本不同。在列表里找到 Skydive，打开旁边的开关。列表里没有 Skydive 的话，把设置窗口里的 Skydive 图标拖进列表，再打开开关。</p>
+            </li>
+            <li class="step" id="step-4">
+              <h3>想用语音就允许麦克风</h3>
+              <div class="step__tags"><span class="tag tag--verified">官方已核实</span></div>
+              <p>只打字可以跳过这一步。以后想用语音，再到“系统设置 › 隐私与安全性 › 麦克风”里打开 Skydive 旁边的开关。</p>
+            </li>
+            <li class="step" id="step-5">
+              <h3>选一个快捷键</h3>
+              <div class="step__tags"><span class="tag tag--verified">官方已核实</span><span class="tag tag--advice">本站建议</span></div>
+              <p>选一个你平时不用的组合。之后在任何应用里按它，都能直接打开 Skydive，不用先打开 ChatGPT 主窗口。默认是 <kbd>Control</kbd> + <kbd>Space</kbd>。</p>
+              <div class="callout">
+                <p>在 macOS 里，<kbd>Control</kbd> + <kbd>Space</kbd> 默认也是切换输入法的快捷键。用中文输入法的话，很可能会冲突，建议换一个组合（本站建议，冲突时哪边优先还没实测）。</p>
+              </div>
+            </li>
+          </ol>
+          <p class="muted">设置完以后，随时可以在“系统设置 › 隐私与安全性”里选对应的权限，用 Skydive 旁边的开关收回或重新打开。</p>
+        </section>
+
+        <section id="daily" aria-labelledby="daily-h">
+          <h2 id="daily-h">日常操作</h2>
+          <p><span class="tag tag--verified">官方已核实</span></p>
+          <dl class="project-facts">
+            <dt>打开</dt><dd>点 ChatGPT 里的 Skydive 图标、程序坞里的同一个图标，或者按快捷键。它出现在屏幕顶部中间，可以拖到左上角或右上角。</dd>
+            <dt>语音和打字</dt><dd>按 <kbd>Command</kbd> + <kbd>D</kbd> 切换。同一次会话里可以随时换。</dd>
+            <dt>静音</dt><dd>展开输入框，点麦克风图标；再点一次取消静音。ChatGPT Learn 的说法是点波形图标结束语音连接。</dd>
+            <dt>停止当前任务</dt><dd>选 <strong>Stop</strong>，或者 1 秒内按两次 <kbd>Esc</kbd>。Stop 只结束任务，Skydive 本身还开着。</dd>
+            <dt>最小化</dt><dd>再按一次快捷键，或者把指针移到 Skydive 上点 <strong>X</strong>。点 X 只是最小化，不是退出。</dd>
+            <dt>完全退出</dt><dd>右键点程序坞里的 Skydive 图标，选 <strong>Quit</strong>。</dd>
+            <dt>反馈问题</dt><dd>同一个右键菜单里的 <strong>Send Feedback</strong>（如果有这一项）。</dd>
+          </dl>
+          <h3 id="states-h">静音、停止、最小化、退出，有什么不一样</h3>
+          <div class="states" role="group" aria-labelledby="states-h">
+            <article class="state">
+              <h4>静音</h4>
+              <p class="state__how">点展开输入框里的麦克风图标</p>
+              <dl class="state__rows">
+                <div><dt>当前任务</dt><dd class="is-unknown">官方未说明</dd></div>
+                <div><dt>聆听</dt><dd class="is-off">停止</dd></div>
+                <div><dt>Skydive 浮窗</dt><dd class="is-on">还在</dd></div>
+                <div><dt>应用</dt><dd class="is-on">运行中</dd></div>
+              </dl>
+            </article>
+            <article class="state">
+              <h4>Stop</h4>
+              <p class="state__how">点 Stop，或 1 秒内按两次 Esc</p>
+              <dl class="state__rows">
+                <div><dt>当前任务</dt><dd class="is-off">结束</dd></div>
+                <div><dt>聆听</dt><dd class="is-unknown">官方未说明</dd></div>
+                <div><dt>Skydive 浮窗</dt><dd class="is-on">还在</dd></div>
+                <div><dt>应用</dt><dd class="is-on">运行中</dd></div>
+              </dl>
+            </article>
+            <article class="state">
+              <h4>最小化</h4>
+              <p class="state__how">点 X，或再按一次快捷键</p>
+              <dl class="state__rows">
+                <div><dt>当前任务</dt><dd class="is-unknown">官方未说明</dd></div>
+                <div><dt>聆听</dt><dd class="is-unknown">可能还在 · 待实测</dd></div>
+                <div><dt>Skydive 浮窗</dt><dd class="is-off">收起</dd></div>
+                <div><dt>应用</dt><dd class="is-on">运行中</dd></div>
+              </dl>
+            </article>
+            <article class="state">
+              <h4>完全退出</h4>
+              <p class="state__how">右键程序坞图标 › Quit</p>
+              <dl class="state__rows">
+                <div><dt>当前任务</dt><dd class="is-off">结束</dd></div>
+                <div><dt>聆听</dt><dd class="is-off">停止</dd></div>
+                <div><dt>Skydive 浮窗</dt><dd class="is-off">关闭</dd></div>
+                <div><dt>应用</dt><dd class="is-off">已退出</dd></div>
+              </dl>
+            </article>
+          </div>
+          <ul class="state-key" aria-label="图例">
+            <li><i class="is-on"></i>开着 / 在运行</li>
+            <li><i class="is-off"></i>停了 / 关了</li>
+            <li><i class="is-unknown"></i>官方没写清楚，本站未实测</li>
+          </ul>
+          <div class="callout">
+            <p><strong>后台聆听也计入用量。</strong>不用的时候请静音或退出，只点 X 最小化，它可能还在听。详见<a href="./usage-and-credits.html">用量、额度与 credits</a>。</p>
+          </div>
+          <div class="callout callout--soft">
+            <p>官方说法有一处不一致：帮助中心说再按一次快捷键是最小化，《Meet Skydive》说按同一个快捷键可以停止并退出。本站还没实测，以你的应用实际表现为准。</p>
+          </div>
+        </section>
+
+        <section id="settings" aria-labelledby="settings-h">
+          <h2 id="settings-h">可以调的设置</h2>
+          <p class="muted">帮助中心说 Skydive 的设置在 ChatGPT 应用的 Skydive 设置里，ChatGPT Learn 写的位置是 Settings › Integrations › Skydive。</p>
+          <ul>
+            <li><strong>换快捷键。</strong>ChatGPT 设置 › Keyboard shortcuts，在 Skydive 下面给 Open Skydive 换一个组合。<span class="tag tag--verified">官方已核实</span></li>
+            <li><strong>自定义指令。</strong>选 Custom instructions 旁边的 Edit，告诉它你的习惯。官方的例子是：比起 Gmail 更习惯用 Apple Mail，就写“Use Apple Mail for email.”<span class="tag tag--verified">官方已核实</span></li>
+            <li><strong>动作速度。</strong>控制它点击和输入有多快。帮助中心叫 Action speed，有 Deliberate（慢）、Balanced（默认）和 Fast 三档；ChatGPT Learn 叫 Mouse speed。刚上手建议调慢，方便看清每一步（本站建议）。<span class="tag tag--verified">官方已核实</span></li>
+            <li><strong>模型速度。</strong>大家默认都是 Default，只有 Pro 500 能切到 Fastest，额度消耗也更快。ChatGPT Learn 说改动要等下次停止 Skydive 后才生效。调动作速度不会改变模型速度。<span class="tag tag--verified">官方已核实</span></li>
+          </ul>
+          <p class="muted">ChatGPT Learn 的设置示意图里还能看到 Keep focus in Skydive（在它操作应用时继续给它打字）和 Reset Skydive's memory 两项，帮助中心没有进一步说明。</p>
+        </section>
+
+        <section id="untested" aria-labelledby="untested-h">
+          <h2 id="untested-h">待实测</h2>
+          <p class="muted">下面这些本站还没有在真机上验证。实测后会更新本页，并注明应用版本、macOS 版本和日期。</p>
+          <ul class="checklist">
+            <li><span>中文版 ChatGPT 应用里，这些按钮和设置的中文名称</span><span class="tag tag--untested">待实测</span></li>
+            <li><span>快捷键和输入法切换冲突时，哪边优先</span><span class="tag tag--untested">待实测</span></li>
+            <li><span>再按一次快捷键，到底是最小化还是退出</span><span class="tag tag--untested">待实测</span></li>
+            <li><span>最小化以后是否还在后台聆听</span><span class="tag tag--untested">待实测</span></li>
+          </ul>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">来源</h2>
+          <p class="muted">以下页面均为英文，核对于 2026-12-16。官方页面可能更新，请以最新内容为准。</p>
+          <ul class="sources">
+            <li>
+              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener" hreflang="en">OpenAI 帮助中心：Using Skydive on your Mac</a>
+              <span>设置步骤、权限、快捷键、Command + D、静音、Stop 与 Esc、X 与 Quit、Send Feedback、自定义指令、Action speed、Model speed。</span>
+            </li>
+            <li>
+              <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener" hreflang="en">ChatGPT Learn：Skydive</a>
+              <span>设置入口、Mouse speed、模型速度何时生效、波形图标、设置示意图。</span>
+            </li>
+            <li>
+              <a href="https://openai.com/index/meet-skydive/" rel="noopener" hreflang="en">OpenAI：Meet Skydive（2026-12-14）</a>
+              <span>从程序坞或快捷键打开、按同一快捷键停止并退出的说法。</span>
+            </li>
+          </ul>
+        </section>
+
+        <nav aria-label="继续阅读">
+          <div class="next">
+            <a href="./missing-from-sidebar.html"><small>找不到入口？</small><strong>侧边栏里找不到 Skydive</strong></a>
+            <a href="./show-me-where.html"><small>设置好了，试试第一个任务</small><strong>问它某个设置在哪里</strong></a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <p><strong>Skydive Wiki（非官方）</strong></p>
+        <p>本站与 OpenAI 无关联。ChatGPT 和 Skydive 是 OpenAI 的产品名称。内容仅供参考，请以 OpenAI 官方说明为准。</p>
+        <p>事实核对日期：2026-12-16</p>
+      </div>
+      <nav aria-label="页脚导航">
+        <h2>浏览</h2>
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#tasks">按任务找</a></li>
+          <li><a href="../index.html#facts">开始前要确认的事</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>语言</h2>
+        <ul>
+          <li><a href="../../en/cases/first-launch.html" hreflang="en" lang="en">English</a></li>
+          <li><a href="./first-launch.html" aria-current="page">中文</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

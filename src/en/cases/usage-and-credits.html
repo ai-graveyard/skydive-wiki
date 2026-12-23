@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChatGPT Skydive Usage Limits and Credits by Plan | Skydive Wiki (Unofficial)</title>
+  <meta name="description" content="Skydive shares your allowance with ChatGPT Work and Codex, and background listening counts. Weekly hours per plan, when it pauses, how credits are charged after the limit, and Business auto-reload caps." />
+  <link rel="alternate" hreflang="en" href="./usage-and-credits.html" />
+  <link rel="alternate" hreflang="zh-CN" href="../../zh/cases/usage-and-credits.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Skydive Wiki" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="ChatGPT Skydive usage, limits and credits" />
+  <meta property="og:description" content="Weekly hours per plan, and how credits are charged once you hit the limit. Checked against OpenAI’s docs." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="live" class="live" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="../index.html" aria-label="Skydive Wiki home (unofficial)">
+        <span class="brand__name">Skydive Wiki</span>
+        <span class="brand__note">Unofficial</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#find">Start here</a></li>
+          <li><a href="../index.html#tasks" aria-current="true">By task</a></li>
+          <li><a href="../index.html#demo">Demo</a></li>
+          <li><a href="../open-source-alternatives.html">Alternatives</a></li>
+        </ul>
+      </nav>
+      <a class="search-link" href="../index.html#search" aria-label="Search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.7 10.7 14 14"/></svg><span>Search</span></a>
+      <a class="lang-switch" href="../../zh/cases/usage-and-credits.html" hreflang="zh-CN" lang="zh-CN" aria-label="阅读本页的中文版" title="阅读本页的中文版"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap case-hero">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#cat-setup">Get set up</a></li>
+          <li aria-current="page">Usage, limits and credits</li>
+        </ol>
+      </nav>
+      <h1>Skydive usage limits and credits</h1>
+      <p class="case-hero__lead">Skydive isn’t billed separately: it draws on the allowance your plan shares with ChatGPT Work and Codex. The catch to know about is that once the allowance runs out, a task can keep running and start using your credits.</p>
+      <div class="case-hero__tags">
+        <span class="tag tag--verified">Verified</span>
+      </div>
+      <dl class="case-meta">
+        <div><dt>Task</dt><dd>Get set up</dd></div>
+        <div><dt>Risk</dt><dd>Can cost money</dd></div>
+        <div><dt>Applies to</dt><dd>Pro, Business Premium (+ Holiday Promo: Plus, Business Standard)</dd></div>
+        <div><dt>Facts checked</dt><dd>2026-12-23</dd></div>
+      </dl>
+    </div>
+
+    <div class="wrap case-layout">
+      <aside class="case-toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#counts">What counts</a></li>
+          <li><a href="#hours">Hours per plan</a></li>
+          <li><a href="#notices">Notices and pauses</a></li>
+          <li><a href="#credits">After the limit</a></li>
+          <li><a href="#business">Business workspaces</a></li>
+          <li><a href="#tips">Ways to save usage</a></li>
+          <li><a href="#untested">Not yet tested</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <details>
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#counts">What counts</a></li>
+            <li><a href="#hours">Hours per plan</a></li>
+            <li><a href="#notices">Notices and pauses</a></li>
+            <li><a href="#credits">After the limit</a></li>
+            <li><a href="#business">Business workspaces</a></li>
+            <li><a href="#tips">Ways to save usage</a></li>
+            <li><a href="#untested">Not yet tested</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <article class="prose">
+        <section id="counts" aria-labelledby="counts-h">
+          <h2 id="counts-h">What counts</h2>
+          <p><span class="tag tag--verified">Verified</span></p>
+          <ul>
+            <li>Usage starts when you type or it begins listening. The longer it listens or acts, the more you use.</li>
+            <li><strong>Background listening counts</strong>, even when you’re not speaking.</li>
+            <li>The allowance is shared with ChatGPT Work and Codex: what you use there, you don’t have here.</li>
+          </ul>
+        </section>
+
+        <section id="hours" aria-labelledby="hours-h">
+          <h2 id="hours-h">Hours per plan</h2>
+          <p class="muted">OpenAI’s estimate of how long you could use Skydive if you spent your entire weekly allowance on it. In practice it’s less, since the allowance is shared with ChatGPT Work and Codex.</p>
+          <div class="table-scroll" role="region" aria-labelledby="hours-cap" tabindex="0">
+            <table class="compare compare--narrow">
+              <caption id="hours-cap" class="visually-hidden">Weekly Skydive hours by plan</caption>
+              <thead>
+                <tr><th scope="col">Plan</th><th scope="col">Model speed</th><th scope="col">About per week</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Pro 100</th><td>Default</td><td><span class="hours"><span class="hours__track" aria-hidden="true"><i style="width:20%"></i></span>5 hours</span></td></tr>
+                <tr><th scope="row">Pro 200</th><td>Default</td><td><span class="hours"><span class="hours__track" aria-hidden="true"><i style="width:40%"></i></span>10 hours</span></td></tr>
+                <tr><th scope="row">Pro 500</th><td>Default</td><td><span class="hours"><span class="hours__track" aria-hidden="true"><i style="width:100%"></i></span>25 hours</span></td></tr>
+                <tr><th scope="row">Pro 500</th><td>Fastest</td><td><span class="hours hours--fast"><span class="hours__track" aria-hidden="true"><i style="width:10.8%"></i></span>2.7 hours</span></td></tr>
+                <tr><th scope="row">Business Premium</th><td>Default</td><td><span class="hours"><span class="hours__track" aria-hidden="true"><i style="width:20%"></i></span>5 hours</span></td></tr>
+                <tr><th scope="row">Plus / Business Standard<br /><small class="muted">Holiday Promo</small></th><td>Default</td><td><span class="hours"><span class="hours__track" aria-hidden="true"><i style="width:4%"></i></span>1 hour</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="asset-note">Source: <a href="https://openai.com/index/meet-skydive/" rel="noopener">Meet Skydive</a> and <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener">OpenAI Help Center</a>. Only Pro 500 can switch to Fastest, which is quicker and uses the allowance much faster.</p>
+          <div class="unofficial-note" role="note">
+            <strong>Holiday Promo (through 2027-01-02, 10:00 a.m. PT)</strong>
+            <p>Eligible <strong>ChatGPT Plus</strong> users (outside the EEA, UK and Switzerland) and <strong>Business Standard</strong> seats (everywhere ChatGPT Business is available) get up to <strong>60 minutes per week free</strong> at Default speed. This promotional hour is separate from standard Codex usage limits and resets every 7 days. Unused minutes don’t roll over, and promotional access ends automatically on 2027-01-02 at 10:00 a.m. PT.</p>
+          </div>
+        </section>
+
+        <section id="notices" aria-labelledby="notices-h">
+          <h2 id="notices-h">Notices and pauses</h2>
+          <p><span class="tag tag--verified">Verified</span></p>
+          <figure class="widget meter" aria-labelledby="meter-cap">
+            <div class="widget__head">
+              <h3 id="meter-cap">What happens as your usage climbs</h3>
+            </div>
+            <div class="meter__track" aria-hidden="true">
+              <span class="meter__mark" style="--at:10%"><span>10</span></span>
+              <span class="meter__mark" style="--at:20%"><span>20</span></span>
+              <span class="meter__mark" style="--at:30%"><span>30</span></span>
+              <span class="meter__mark" style="--at:40%"><span>40</span></span>
+              <span class="meter__mark meter__mark--pause" style="--at:50%"><span>50% pause</span></span>
+              <span class="meter__mark" style="--at:60%"><span>60</span></span>
+              <span class="meter__mark" style="--at:70%"><span>70</span></span>
+              <span class="meter__mark" style="--at:80%"><span>80</span></span>
+              <span class="meter__mark" style="--at:90%"><span>90</span></span>
+              <span class="meter__mark meter__mark--end"><span>100%</span></span>
+            </div>
+            <ol class="meter__legend">
+              <li><strong>10%–40%</strong>Notice disappears after 20 seconds; the task keeps going</li>
+              <li class="is-key"><strong>First time at 50%</strong>Pauses the task, stops listening and asks whether to continue</li>
+              <li><strong>60%–90%</strong>After you continue, notices last 20 seconds and don’t interrupt</li>
+              <li class="is-key"><strong>100%</strong>The task doesn’t stop on its own: it uses credits if you have them, otherwise the session ends</li>
+            </ol>
+            <p class="widget__note">Your 5-hour and weekly allowances are tracked separately, and each can trigger one 50% pause.</p>
+          </figure>
+          <ul>
+            <li>It checks your usage when it connects and about once a minute after that. On-screen usage notices help you keep track; <strong>they aren’t charges</strong>.</li>
+            <li>Notices at 10%, 20%, 30% and 40% disappear after 20 seconds without pausing your task.</li>
+            <li>The <strong>first</strong> time it sees you’ve used 50% or more of your 5-hour or weekly allowance, it pauses the task, stops listening and asks whether to continue. You may be asked once for each allowance.</li>
+            <li>Select <strong>Continue</strong> or press <kbd>Return</kbd> to resume; to resume and start listening again, select the microphone icon or press <kbd>Command</kbd> + <kbd>D</kbd>. The task picks up where it left off, and your draft is still there.</li>
+            <li>After you continue, notices from 60% to 90% also disappear after 20 seconds. It won’t ask about that allowance again until it resets.</li>
+            <li>If the allowance resets while it’s paused, the pause ends, but the task doesn’t restart on its own.</li>
+          </ul>
+        </section>
+
+        <section id="credits" aria-labelledby="credits-h">
+          <h2 id="credits-h">After the limit</h2>
+          <p><span class="tag tag--verified">Verified</span></p>
+          <ul>
+            <li>If you use up your allowance in ChatGPT Work or Codex, you’ve also hit the limit for Skydive. When it resets, all three work again.</li>
+            <li><strong>Reaching 100% doesn’t stop your task.</strong> Limit reached and Using credits are only warnings.</li>
+            <li>If usage jumps straight to 100% and you have credits, it still asks whether to continue — unless you already agreed for that allowance.</li>
+            <li>With no included usage and no credits left, it skips the prompt. <strong>Out of usage</strong> means the session has ended; try again once the allowance resets or you have credits.</li>
+          </ul>
+          <h3>How credits are charged</h3>
+          <ul>
+            <li>By the second. At Default speed, 50 credits per minute.</li>
+            <li>OpenAI’s example: 5 minutes of paid usage costs 250 credits at Default, or 2,500 credits at Fastest (Pro 500 only) — ten times as much.</li>
+            <li>On Pro, you can buy more credits in ChatGPT under <strong>Settings › Usage</strong>.</li>
+          </ul>
+        </section>
+
+        <section id="business" aria-labelledby="business-h">
+          <h2 id="business-h">Business workspaces</h2>
+          <p><span class="tag tag--verified">Verified</span></p>
+          <ul>
+            <li>With a Premium seat, you can use workspace credits if they’re available and you have permission.</li>
+            <li>If <strong>Automatic reload</strong> is on, ChatGPT charges the workspace’s payment method when the balance falls below the minimum. Continued use can trigger multiple purchases.</li>
+            <li>Owners can set a monthly limit on automatic purchases in <strong>Workspace settings › Billing</strong>. <strong>Left blank, there’s no cap.</strong></li>
+            <li>Owners and admins can separately limit how many workspace credits each member can use.</li>
+          </ul>
+        </section>
+
+        <section id="tips" aria-labelledby="tips-h">
+          <h2 id="tips-h">Ways to save usage</h2>
+          <p><span class="tag tag--advice">Our advice</span></p>
+          <ul>
+            <li>Mute when you’re not using it, or right-click its Dock icon and select Quit. Selecting X only minimizes it.</li>
+            <li>When the 50% pause appears, take a moment to decide whether the task is worth finishing before you continue.</li>
+            <li>On Pro 500, leave Fastest off unless you need it.</li>
+            <li>Business admins: if you turn on Automatic reload, set a monthly cap on automatic purchases.</li>
+          </ul>
+        </section>
+
+        <section id="untested" aria-labelledby="untested-h">
+          <h2 id="untested-h">Not yet tested</h2>
+          <ul class="checklist">
+            <li><span>How much allowance a typical task actually uses</span><span class="tag tag--untested">Untested</span></li>
+            <li><span>Whether usage keeps counting after you minimize it</span><span class="tag tag--untested">Untested</span></li>
+          </ul>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">Sources</h2>
+          <p class="muted">Checked on 2026-12-23. Limits and billing rules may change; OpenAI’s latest documentation is the authority.</p>
+          <ul class="sources">
+            <li>
+              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener">OpenAI Help Center: Using Skydive on your Mac · Usage limits</a>
+              <span>What counts, model speed, notices and pauses, using up the allowance, credit charges, buying on Pro, Business auto-reload and caps.</span>
+            </li>
+            <li>
+              <a href="https://openai.com/index/meet-skydive/" rel="noopener">OpenAI: Meet Skydive (2026-12-14)</a>
+              <span>Estimated weekly hours per plan.</span>
+            </li>
+          </ul>
+        </section>
+
+        <nav aria-label="Keep reading">
+          <div class="next">
+            <a href="./first-launch.html"><small>Mute, minimize and quit</small><strong>Open Skydive for the first time</strong></a>
+            <a href="../index.html#facts"><small>Back to home</small><strong>Four things to check before you start</strong></a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <p><strong>Skydive Wiki (unofficial)</strong></p>
+        <p>Not affiliated with OpenAI. ChatGPT and Skydive are OpenAI product names. For reference only — OpenAI’s documentation is the authority.</p>
+        <p>Facts checked: 2026-12-23</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Browse</h2>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#tasks">By task</a></li>
+          <li><a href="../index.html#facts">Before you start</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Language</h2>
+        <ul>
+          <li><a href="./usage-and-credits.html" aria-current="page">English</a></li>
+          <li><a href="../../zh/cases/usage-and-credits.html" hreflang="zh-CN" lang="zh-CN">中文</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

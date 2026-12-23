@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "skydive-wiki",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    // Build first: python3 scripts/build.py
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "skydive.wiki", "custom_domain": true }
+  ]
+}

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edit a Slide Chart with ChatGPT Skydive | Skydive Wiki (Unofficial)</title>
+  <meta name="description" content="Ask Skydive to find the chart settings, switch to a bar chart and move the legend. See six steps, sample prompts, how to stop and what remains untested." />
+  <link rel="alternate" hreflang="en" href="./edit-a-slide-chart.html" />
+  <link rel="alternate" hreflang="zh-CN" href="../../zh/cases/edit-a-slide-chart.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Skydive Wiki" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Change a chart in your slides with ChatGPT Skydive" />
+  <meta property="og:description" content="Ask where first, then decide whether to let it act. Steps, cautions and official sources." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="live" class="live" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="../index.html" aria-label="Skydive Wiki home (unofficial)">
+        <span class="brand__name">Skydive Wiki</span>
+        <span class="brand__note">Unofficial</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#find">Start here</a></li>
+          <li><a href="../index.html#tasks" aria-current="true">By task</a></li>
+          <li><a href="../index.html#demo">Demo</a></li>
+          <li><a href="../open-source-alternatives.html">Alternatives</a></li>
+        </ul>
+      </nav>
+      <a class="search-link" href="../index.html#search" aria-label="Search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.7 10.7 14 14"/></svg><span>Search</span></a>
+      <a class="lang-switch" href="../../zh/cases/edit-a-slide-chart.html" hreflang="zh-CN" lang="zh-CN" aria-label="阅读本案例的中文版" title="阅读本案例的中文版"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap case-hero">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#cat-docs">Docs &amp; slides</a></li>
+          <li aria-current="page">Change a chart in your slides</li>
+        </ol>
+      </nav>
+      <h1>Edit a slide chart with Skydive</h1>
+      <p class="case-hero__lead">Ask Skydive where to change the chart type and do it yourself — or have it switch to a bar chart while you watch and correct it as it goes.</p>
+      <div class="case-hero__tags">
+        <span class="tag tag--verified">Prompts from OpenAI’s example</span>
+        <span class="tag tag--untested">Not yet tested by us</span>
+        <span class="tag tag--illus">Visuals are illustrations</span>
+      </div>
+      <dl class="case-meta">
+        <div><dt>Task</dt><dd>Docs &amp; slides</dd></div>
+        <div><dt>Risk</dt><dd>Low: nothing sent or deleted</dd></div>
+        <div><dt>Time</dt><dd>Untested</dd></div>
+        <div><dt>Facts checked</dt><dd>2026-12-16</dd></div>
+      </dl>
+    </div>
+
+    <div class="stage">
+      <figure class="scene" data-scene aria-labelledby="scene-cap">
+        <div class="scene__frame" aria-hidden="true">
+          <span class="scene__badge">Illustration · not a recording</span>
+          <div class="scene__menubar"></div>
+          <div class="scene__pill"><span class="wave"><i></i><i></i><i></i><i></i></span><span>Listening</span></div>
+          <div class="scene__window">
+            <div class="scene__chrome"><i></i><i></i><i></i><span>Quarterly review · Slides</span></div>
+            <div class="scene__body">
+              <div class="scene__thumbs"><i></i><i></i><i></i><i></i></div>
+              <div class="scene__canvas">
+                <div class="scene__slide">
+                  <div class="scene__slide-title"></div>
+                  <div class="scene__slide-sub"></div>
+                  <div class="chart">
+                    <svg class="chart__line" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="12,70 37,48 62,58 87,22" /></svg>
+                    <div class="chart__bars"><i style="--h:35%"></i><i style="--h:58%"></i><i style="--h:46%"></i><i style="--h:82%"></i></div>
+                  </div>
+                  <div class="legend"><span>2025</span><span>2026</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="scene__ring"></div>
+          <div class="scene__note">Change chart type here</div>
+          <svg class="scene__cursor" viewBox="0 0 20 24"><path d="M2 2l15 11-6.5 1.2L14 21l-3 1.3-3.4-6.9L2 20z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          <div class="scene__captions">
+            <span>You: “Can you show me where to change the chart type?”</span>
+            <span>You: “Turn this into a bar chart and move the legend below it.”</span>
+            <span>You: “Keep the bar chart, but put the legend on the right.”</span>
+            <span>Done — now you check the result</span>
+          </div>
+        </div>
+        <figcaption>
+          <span class="tag tag--illus">Illustration</span>
+          <p id="scene-cap">An illustration, not a Skydive recording; the interface is simplified. Its four beats match steps 2, 3, 4 and 6 below. A verified recording — with date, app version and macOS version — will replace it after testing.</p>
+          <button class="scene__toggle" type="button" hidden>
+            <svg viewBox="0 0 12 12" aria-hidden="true"></svg><span>Pause illustration</span>
+          </button>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap case-layout">
+      <aside class="case-toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#task">The task</a></li>
+          <li><a href="#fit">When to use it</a></li>
+          <li><a href="#before">Before you start</a></li>
+          <li><a href="#steps">Steps</a></li>
+          <li><a href="#stop">Take over or stop</a></li>
+          <li><a href="#cautions">Cautions</a></li>
+          <li><a href="#untested">Not yet tested</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <details>
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#task">The task</a></li>
+            <li><a href="#fit">When to use it</a></li>
+            <li><a href="#before">Before you start</a></li>
+            <li><a href="#steps">Steps</a></li>
+            <li><a href="#stop">Take over or stop</a></li>
+            <li><a href="#cautions">Cautions</a></li>
+            <li><a href="#untested">Not yet tested</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <article class="prose">
+        <section id="task" aria-labelledby="task-h">
+          <h2 id="task-h">The task</h2>
+          <p class="lead">You have a slide with an editable chart. You want to turn the line chart into a bar chart and move the legend.</p>
+          <p>There are two ways to go. To learn it yourself, ask Skydive to point to the right control. To save time, let it make the change while you watch and correct it. You can switch between the two in the same session.</p>
+          <div class="callout">
+            <p>The three prompts in this case are OpenAI’s own example from its Help Center. The setup and review advice is ours and hasn’t been recorded on a real Mac yet.</p>
+          </div>
+        </section>
+
+        <section id="fit" aria-labelledby="fit-h">
+          <h2 id="fit-h">When to use it</h2>
+          <div class="split">
+            <div>
+              <h3><span aria-hidden="true">✓</span>Good fit</h3>
+              <ul>
+                <li>The chart is an editable chart object, not a pasted image.</li>
+                <li>You know the result you want but not the app’s menus.</li>
+                <li>You want to learn: have it point instead of doing it.</li>
+                <li>Small edits, one or two at a time.</li>
+              </ul>
+            </div>
+            <div>
+              <h3><span aria-hidden="true">✕</span>Not a great fit</h3>
+              <ul>
+                <li>The “chart” is actually a screenshot or image.</li>
+                <li>Restyling dozens of slides. The app’s themes or master slides may be more reliable (our advice; not yet compared).</li>
+                <li>The file holds confidential data you don’t want on screen. It sees what your screen shows.</li>
+                <li>Formal material where every number must be right. You still need to check the figures.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="before" aria-labelledby="before-h">
+          <h2 id="before-h">Before you start</h2>
+          <ul class="checklist">
+            <li>
+              <span>Your Mac and account qualify: macOS 26 or later, and an eligible Pro plan or a Business Premium seat.</span>
+              <span class="tag tag--verified">Verified</span>
+              <small>See <a href="../index.html#fact-access">Who can use it</a>.</small>
+            </li>
+            <li>
+              <span>Screen Recording and Accessibility (or Device Control and Data Access) are allowed. Turn on the microphone only if you want to talk.</span>
+              <span class="tag tag--verified">Verified</span>
+              <small>Names vary by macOS version. See <a href="../index.html#fact-permissions">Permissions it needs</a>.</small>
+            </li>
+            <li>
+              <span>Save a copy of the file and work on the copy.</span>
+              <span class="tag tag--advice">Our advice</span>
+              <small>It clicks and types in the real app, so changes land in the file you have open.</small>
+            </li>
+            <li>
+              <span>Open the deck to the slide with the chart. Close unrelated windows and tabs with sensitive information.</span>
+              <span class="tag tag--advice">Our advice</span>
+              <small>OpenAI says it can see what’s on your screen at that moment.</small>
+            </li>
+            <li>
+              <span>While you’re learning, slow its actions down so each click is easy to follow.</span>
+              <span class="tag tag--verified">Verified</span>
+              <small>The Help Center calls this Action speed (Deliberate / Balanced / Fast); ChatGPT Learn calls it Mouse speed. Use whatever your app shows.</small>
+            </li>
+          </ul>
+        </section>
+
+        <section id="steps" aria-labelledby="steps-h">
+          <h2 id="steps-h">Steps</h2>
+          <ol class="steps">
+            <li class="step" id="step-1">
+              <h3>Open Skydive</h3>
+              <div class="step__tags"><span class="tag tag--verified">Verified</span><span class="tag tag--asset">OpenAI icon</span></div>
+              <p>Select the Skydive icon <svg class="glyph" viewBox="107 108 809 809" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M 603.735230 168.269149 C 672.363228 149.957148 748.612213 167.718147 802.444214 221.551147 C 856.279213 275.387146 874.038258 351.640144 855.726258 420.262146 L 855.726227 420.270050 C 905.904228 470.543049 928.643240 545.455070 908.939240 618.997070 C 889.237240 692.535072 832.083229 746.043070 763.494232 764.497070 L 763.494385 764.497162 C 745.042385 833.084160 691.538338 890.238155 617.996338 909.940155 C 544.460335 929.644155 469.542359 906.897155 419.266358 856.729156 L 419.266205 856.729126 C 350.638207 875.041126 274.389210 857.280098 220.555210 803.449096 C 166.722210 749.613098 148.959221 673.358146 167.272221 604.736145 L 167.272175 604.736114 C 117.097176 554.459114 94.357271 479.549080 114.060171 406.007080 C 133.763170 332.469078 190.920181 278.961080 259.506180 260.507080 L 259.506180 260.507110 C 277.959179 191.922111 331.461174 134.765120 405.005173 115.062121 C 478.547173 95.354721 553.457169 118.099125 603.735169 168.269123 L 603.735230 168.269149 Z M376.9266 449.1719A61.7136 61.7136 0 0 1 456.2294 372.9819L628.8486 432.9067A61.7136 61.7136 0 0 1 628.9554 549.4705L581.6157 566.0018Q568.2635 570.6644 564.6983 584.3506L552.0582 632.8744A61.7136 61.7136 0 0 1 433.2738 635.2071Z" /></svg> next to your profile at the bottom of the ChatGPT sidebar, or press your shortcut (<kbd>Control</kbd> + <kbd>Space</kbd> by default). It opens at the top center of your screen; you can drag it to either top corner.</p>
+              <p class="asset-note">Icon © OpenAI, taken as-is from <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener">ChatGPT Learn</a>. Compare the location with the <a href="https://openai.com/index/meet-skydive/#how-skydive-works" rel="noopener">official screenshot in Meet Skydive</a>. This is an unofficial guide.</p>
+            </li>
+            <li class="step" id="step-2">
+              <h3>Ask it to show you where</h3>
+              <div class="step__tags"><span class="tag tag--verified">OpenAI example</span></div>
+              <p>If you want to learn to do it yourself, ask where first. It can point to the control on screen or explain where it is in a text reply.</p>
+              <div class="say">
+                <div class="say__bar"><span>Say or type</span><button class="copy" type="button" data-copy="say-2" hidden>Copy</button></div>
+                <p class="say__text" id="say-2">Can you show me where to change the chart type?</p>
+              </div>
+            </li>
+            <li class="step" id="step-3">
+              <h3>Or have it make the change</h3>
+              <div class="step__tags"><span class="tag tag--verified">OpenAI example</span></div>
+              <p>Describe the result you want. It may start before you finish talking, so put the whole request in one sentence.</p>
+              <div class="say">
+                <div class="say__bar"><span>Say or type</span><button class="copy" type="button" data-copy="say-3" hidden>Copy</button></div>
+                <p class="say__text" id="say-3">Turn this into a bar chart and move the legend below it.</p>
+              </div>
+            </li>
+            <li class="step" id="step-4">
+              <h3>Steer as it works</h3>
+              <div class="step__tags"><span class="tag tag--verified">OpenAI example</span></div>
+              <p>No need to wait until it’s done — you can say or type new instructions while it works. Press <kbd>Command</kbd> + <kbd>D</kbd> to switch between Voice and Typing.</p>
+              <div class="say">
+                <div class="say__bar"><span>Say or type</span><button class="copy" type="button" data-copy="say-4" hidden>Copy</button></div>
+                <p class="say__text" id="say-4">Keep the bar chart, but put the legend on the right.</p>
+              </div>
+            </li>
+            <li class="step" id="step-5">
+              <h3>Clear what it drew on screen</h3>
+              <div class="step__tags"><span class="tag tag--verified">Verified</span></div>
+              <p>When you no longer need a pointer, drawing or note, ask Skydive to clear it — or hover over a drawing and select the X in its upper-left corner.</p>
+            </li>
+            <li class="step" id="step-6">
+              <h3>Check the result yourself</h3>
+              <div class="step__tags"><span class="tag tag--advice">Our advice</span><span class="tag tag--untested">Undo untested</span></div>
+              <p>Go through the data series, axes, colors and legend labels. If something’s off, keep steering, or use the app’s Undo (<kbd>Command</kbd> + <kbd>Z</kbd> in most Mac apps). We haven’t checked whether a single Undo reverses everything it changed.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="stop" aria-labelledby="stop-h">
+          <h2 id="stop-h">Take over or stop</h2>
+          <p><span class="tag tag--verified">Verified</span></p>
+          <figure class="decide" aria-labelledby="decide-cap">
+            <div class="decide__grid">
+              <div class="decide__col">
+                <p class="decide__goal">End this task</p>
+                <p class="decide__q">Is there a blinking cursor in Skydive’s text field?</p>
+                <div class="decide__branches">
+                  <div><span class="decide__label">Yes</span><p class="decide__do">Select <strong>Stop</strong></p><small>Esc here can clear your draft</small></div>
+                  <div><span class="decide__label">No</span><p class="decide__do">Select <strong>Stop</strong>, or press <kbd>Esc</kbd> twice within 1 second</p></div>
+                </div>
+              </div>
+              <div class="decide__col">
+                <p class="decide__goal">Hold it for a moment</p>
+                <p class="decide__do">Move your mouse or type</p>
+                <small>It pauses, but some actions may continue; when you stop, it may take the pointer back</small>
+              </div>
+              <div class="decide__col">
+                <p class="decide__goal">Stop it listening</p>
+                <p class="decide__do">Select the microphone icon to mute</p>
+                <small>Background listening counts toward usage even when you’re silent</small>
+              </div>
+            </div>
+            <figcaption><span class="tag tag--illus">Illustration</span><span id="decide-cap">Pick a way to stop based on what you want. Stop ends the task but leaves Skydive open.</span></figcaption>
+          </figure>
+          <ul>
+            <li>Select <strong>Stop</strong> to end the current task without closing Skydive.</li>
+            <li>Pressing <kbd>Esc</kbd> twice within one second also stops it. If there’s a blinking cursor in Skydive’s text field, use Stop instead — Esc there can clear your draft.</li>
+            <li>Moving your mouse or typing can pause it, but some actions may continue. When you stop moving the mouse, it may take the pointer back.</li>
+            <li>To stop it listening, expand the text field and select the microphone icon to mute. Background listening counts toward usage even when you’re silent.</li>
+          </ul>
+        </section>
+
+        <section id="cautions" aria-labelledby="cautions-h">
+          <h2 id="cautions-h">Cautions</h2>
+          <ul>
+            <li><strong>It may act early.</strong> OpenAI notes Skydive can start working before you finish speaking. If you’re still deciding, type instead, or only ask where things are.</li>
+            <li><strong>The review pause covers certain actions.</strong> OpenAI says it asks for review and pauses for a few seconds before actions like sending a message or permanently deleting files. That doesn’t mean it stops before every step, so keep watching while it edits.</li>
+            <li><strong>Apps set the pace.</strong> If an app is slow to load or render, Skydive has to wait too, and some apps limit how fast they can be operated.</li>
+            <li><strong>It uses your allowance.</strong> Talking, listening and acting all count toward the allowance shared with ChatGPT Work and Codex. The first time you reach 50% of your 5-hour or weekly allowance, it pauses and asks whether to continue.</li>
+            <li><strong>Data and confidentiality.</strong> OpenAI says Skydive app video and audio aren’t retained or used for training; if safety checks flag a concern, a transcript, a text summary of the screen and a record of actions may be kept. Check your organization’s policy before using it on work files (our advice).</li>
+          </ul>
+        </section>
+
+        <section id="untested" aria-labelledby="untested-h">
+          <h2 id="untested-h">Not yet tested</h2>
+          <p class="muted">We haven’t verified these on a real Mac. Once tested, this page will be updated with a recording, app and macOS versions, and the date.</p>
+          <ul class="checklist">
+            <li><span>Whether it recognizes and edits charts in Keynote, PowerPoint and Google Slides</span><span class="tag tag--untested">Untested</span></li>
+            <li><span>How well non-English voice prompts work (OpenAI’s example is in English)</span><span class="tag tag--untested">Untested</span></li>
+            <li><span>Actual time from first word to finished chart</span><span class="tag tag--untested">Untested</span></li>
+            <li><span>Whether one Undo in the app reverses all of its changes</span><span class="tag tag--untested">Untested</span></li>
+            <li><span>A real recording to replace the illustration on this page</span><span class="tag tag--untested">Untested</span></li>
+          </ul>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">Sources</h2>
+          <p class="muted">Checked on 2026-12-16. Official pages may change; the latest version is the authority.</p>
+          <ul class="sources">
+            <li>
+              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener">OpenAI Help Center: Using Skydive on your Mac</a>
+              <span>Eligibility, permissions, the three chart prompts, Command + D, clearing drawings, stopping and taking over, action speed, usage and data handling.</span>
+            </li>
+            <li>
+              <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener">ChatGPT Learn: Skydive</a>
+              <span>Interrupting and steering; settings (custom instructions, Mouse speed). The Skydive icon in step 1 is the button artwork from this page.</span>
+            </li>
+            <li>
+              <a href="https://openai.com/index/meet-skydive/" rel="noopener">OpenAI: Meet Skydive (2026-12-14)</a>
+              <span>The review pause before certain actions, limitations (waiting on apps), and what may be retained when safety checks flag a concern.</span>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/watch?v=suIHOhNhgao" rel="noopener">OpenAI launch livestream (YouTube, 23:13)</a>
+              <span>A real demo published by OpenAI — not recorded by us, and not a recording of this case.</span>
+            </li>
+          </ul>
+        </section>
+
+        <nav aria-label="Keep reading">
+          <div class="next">
+            <a href="../index.html#tasks"><small>Back to home</small><strong>Browse other cases by task</strong></a>
+            <a href="../../zh/cases/edit-a-slide-chart.html" hreflang="zh-CN" lang="zh-CN"><small>中文版</small><strong>修改幻灯片里的图表</strong></a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <p><strong>Skydive Wiki (unofficial)</strong></p>
+        <p>Not affiliated with OpenAI. ChatGPT and Skydive are OpenAI product names. For reference only — OpenAI’s documentation is the authority.</p>
+        <p>Skydive icon © OpenAI, used only to show where to find the feature.</p>
+        <p>Facts checked: 2026-12-16</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Browse</h2>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#tasks">By task</a></li>
+          <li><a href="../index.html#facts">Before you start</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Language</h2>
+        <ul>
+          <li><a href="./edit-a-slide-chart.html" aria-current="page">English</a></li>
+          <li><a href="../../zh/cases/edit-a-slide-chart.html" hreflang="zh-CN" lang="zh-CN">中文</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

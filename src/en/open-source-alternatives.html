@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open-Source Alternatives to ChatGPT Skydive | Skydive Wiki (Unofficial)</title>
+  <meta name="description" content="Can’t use ChatGPT Skydive? Compare Freefall, localdive and Opensky: platforms, where your screen goes, risky-action checks and how to stop them. Not tested by us." />
+  <link rel="alternate" hreflang="en" href="./open-source-alternatives.html" />
+  <link rel="alternate" hreflang="zh-CN" href="../zh/open-source-alternatives.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Skydive Wiki" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Open-source alternatives to ChatGPT Skydive, compared" />
+  <meta property="og:description" content="Freefall, localdive and Opensky: who sees your screen, what stops a risky click, and how to stop it. Not tested by us; not a recommendation." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="live" class="live" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="./index.html" aria-label="Skydive Wiki home (unofficial)">
+        <span class="brand__name">Skydive Wiki</span>
+        <span class="brand__note">Unofficial</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="./index.html#find">Start here</a></li>
+          <li><a href="./index.html#tasks">By task</a></li>
+          <li><a href="./index.html#demo">Demo</a></li>
+          <li><a href="./open-source-alternatives.html" aria-current="page">Alternatives</a></li>
+        </ul>
+      </nav>
+      <a class="search-link" href="./index.html#search" aria-label="Search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.7 10.7 14 14"/></svg><span>Search</span></a>
+      <a class="lang-switch" href="../zh/open-source-alternatives.html" hreflang="zh-CN" lang="zh-CN" aria-label="阅读本页的中文版" title="阅读本页的中文版"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap case-hero">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="./index.html">Home</a></li>
+          <li aria-current="page">Open-source alternatives</li>
+        </ol>
+      </nav>
+      <h1>Open-source alternatives to ChatGPT Skydive</h1>
+      <p class="case-hero__lead">If your plan or region doesn’t include Skydive, or you’re on Windows or Linux, a few third-party open-source projects do something similar: they listen, look at your screen, and click and type for you. This page only summarizes what each project publishes about itself. We haven’t installed or tested them, and this isn’t a recommendation.</p>
+      <div class="case-hero__tags">
+        <span class="tag tag--third">Third-party project</span>
+        <span class="tag tag--untested">Not tested by us</span>
+      </div>
+      <dl class="case-meta">
+        <div><dt>Listed</dt><dd>3 projects</dd></div>
+        <div><dt>Licenses</dt><dd>MIT, Apache 2.0</dd></div>
+        <div><dt>Our testing</dt><dd>Not started</dd></div>
+        <div><dt>Facts checked</dt><dd>2026-12-16</dd></div>
+      </dl>
+    </div>
+
+    <div class="wrap case-layout">
+      <aside class="case-toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#first">Read this first</a></li>
+          <li><a href="#overview">At a glance</a></li>
+          <li><a href="#freefall">Freefall</a></li>
+          <li><a href="#localdive">localdive</a></li>
+          <li><a href="#opensky">Opensky</a></li>
+          <li><a href="#choose">Where to start</a></li>
+          <li><a href="#criteria">What we list</a></li>
+          <li><a href="#untested">Not yet tested</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <details>
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#first">Read this first</a></li>
+            <li><a href="#overview">At a glance</a></li>
+            <li><a href="#freefall">Freefall</a></li>
+            <li><a href="#localdive">localdive</a></li>
+            <li><a href="#opensky">Opensky</a></li>
+            <li><a href="#choose">Where to start</a></li>
+            <li><a href="#criteria">What we list</a></li>
+            <li><a href="#untested">Not yet tested</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <article class="prose">
+        <section id="first" aria-labelledby="first-h">
+          <h2 id="first-h">Read this first</h2>
+          <p class="lead">These apps get the same powers as Skydive: they see your screen and click and type for you. A wrong click costs the same.</p>
+          <div class="unofficial-note" role="note">
+            <strong>Not OpenAI</strong>
+            <p>Each project below is maintained by independent developers and has no connection to OpenAI or to this guide. Where they mention Skydive, that’s their own comparison.</p>
+          </div>
+          <ul class="checklist">
+            <li>
+              <span>All three were created on December 14 or 15, 2026. They’re still at 0.x and can ship several releases a day.</span>
+              <span class="tag tag--third">Project docs</span>
+              <small>This page may go out of date quickly. Each repository is the authority.</small>
+            </li>
+            <li>
+              <span>With a cloud model, screenshots, and sometimes microphone audio, go to the provider you pick. Only an all-local setup keeps them on your computer.</span>
+              <span class="tag tag--third">Project docs</span>
+              <small>What each one sends, and to whom, is in its section below.</small>
+            </li>
+            <li>
+              <span>All three let you reduce or turn off the check before risky actions. Keep the defaults.</span>
+              <span class="tag tag--advice">Our advice</span>
+            </li>
+            <li>
+              <span>Try them somewhere disposable first: a new user account or a spare computer with sample data. Not on your work machine.</span>
+              <span class="tag tag--advice">Our advice</span>
+              <small>Close banking, email and chat windows while you try them.</small>
+            </li>
+            <li>
+              <span>Download only from the GitHub repositories linked below, not from look-alike sites or re-uploads.</span>
+              <span class="tag tag--advice">Our advice</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="overview" aria-labelledby="overview-h">
+          <h2 id="overview-h">At a glance</h2>
+          <p class="muted">From each project’s README and security notes, checked on 2026-12-16. Versions are in the header. Sorted by name, not ranked. On a phone, swipe the table sideways.</p>
+          <div class="table-scroll" role="region" aria-labelledby="overview-cap" tabindex="0">
+            <table class="compare">
+              <caption id="overview-cap" class="visually-hidden">Three open-source alternatives compared</caption>
+              <thead>
+                <tr>
+                  <th scope="col"><span class="visually-hidden">Compared</span></th>
+                  <th scope="col">Freefall<small>v0.2.0</small></th>
+                  <th scope="col">localdive<small>v0.1.0</small></th>
+                  <th scope="col">Opensky<small>v0.7.0</small></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Platforms</th>
+                  <td>macOS 14 or later; Windows and Linux in preview</td>
+                  <td>macOS, Windows, Linux (X11 on Linux)</td>
+                  <td>macOS (Apple silicon only), Windows x64, Linux x64</td>
+                </tr>
+                <tr>
+                  <th scope="row">Install</th>
+                  <td>One-line installer, DMG or source build. The DMG isn’t signed with an Apple Developer ID</td>
+                  <td>Homebrew, Scoop, uv or pipx. Needs Ollama first</td>
+                  <td>Installers. Mac and Windows builds are signed; the Mac app is notarized by Apple</td>
+                </tr>
+                <tr>
+                  <th scope="row">License</th>
+                  <td>MIT</td>
+                  <td>Apache 2.0</td>
+                  <td>MIT</td>
+                </tr>
+                <tr>
+                  <th scope="row">Models</th>
+                  <td>OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, local models, or your ChatGPT plan through Codex</td>
+                  <td>All local by default (Qwen and others on Ollama); can use an OpenAI-compatible server</td>
+                  <td>Your ChatGPT plan through Codex, Gemini Live, OpenAI Realtime, OpenRouter, DeepSeek, local models and more</td>
+                </tr>
+                <tr>
+                  <th scope="row">Who sees your screen</th>
+                  <td>The whole screen goes to your chosen model by default; Private mode sends one app’s windows</td>
+                  <td>Nobody, with local models. No telemetry, no account</td>
+                  <td>Depends on the connection. Gemini Live shares your main screen and mic the whole time it listens, even when you’re silent</td>
+                </tr>
+                <tr>
+                  <th scope="row">What stops a risky action</th>
+                  <td>A safety gate in code: a separate decision model rates each action and asks before sending, deleting, paying or entering a password</td>
+                  <td>Fixed rules in code: asks before sending, deleting, paying, installing, typing in a terminal, or anything with a password or card number; also asks when the model is unsure</td>
+                  <td>Local review: by default asks before any model-proposed click, text entry, screen recording or most key combinations; built-in commands run directly</td>
+                </tr>
+                <tr>
+                  <th scope="row">Can you turn it off</th>
+                  <td>Yes, entirely, in Settings</td>
+                  <td>Yes, with <code>--yolo</code> or <code>--allow-risky</code></td>
+                  <td>Yes: “Ask for clicks only” or “Never ask”</td>
+                </tr>
+                <tr>
+                  <th scope="row">Practice run</th>
+                  <td>Yes, Dry-run mode</td>
+                  <td>Yes, <code>--dry-run</code></td>
+                  <td>None found in the docs</td>
+                </tr>
+                <tr>
+                  <th scope="row">Point only</th>
+                  <td>Guide mode, never clicks</td>
+                  <td>Show me mode, never clicks</td>
+                  <td>Can point to a control on request</td>
+                </tr>
+                <tr>
+                  <th scope="row">Emergency stop</th>
+                  <td><kbd>Esc</kbd> twice within one second</td>
+                  <td><kbd>Esc</kbd> twice, the Stop button, or say “stop”</td>
+                  <td>Stop in the bar or tray; <kbd>Esc</kbd> during a task</td>
+                </tr>
+                <tr>
+                  <th scope="row">Languages</th>
+                  <td>Speech-to-text language is configurable; internal commands stay English</td>
+                  <td>README in many languages; voice and action quality outside English isn’t documented</td>
+                  <td>Installers ship English and Korean interfaces; others need a source build. Simple commands work in many languages</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="freefall" aria-labelledby="freefall-h">
+          <h2 id="freefall-h">Freefall</h2>
+          <div class="tag-row"><span class="tag tag--third">Third-party project</span><span class="tag tag--untested">Not tested by us</span></div>
+          <p>A macOS menu-bar app that listens and watches the screen at the same time, and may start acting before you finish talking. Your chosen model plans the steps; a faster decision model handles quick calls such as “was that meant for me?” and “is this step risky?”.</p>
+          <dl class="project-facts">
+            <dt>Repository</dt><dd><a href="https://github.com/walidboulanouar/freefall" rel="noopener">github.com/walidboulanouar/freefall</a></dd>
+            <dt>Created</dt><dd>2026-12-15</dd>
+            <dt>Latest</dt><dd>v0.2.0 (2026-12-15)</dd>
+            <dt>License</dt><dd>MIT</dd>
+          </dl>
+          <h3>Worth knowing</h3>
+          <ul>
+            <li><strong>Four modes.</strong> Dry-run plans and sends no input. Background, the default, acts inside the target app without moving your pointer. Drive uses the real mouse and keyboard and must be allowed in Settings. Guide explains, points and draws, and refuses every acting command.</li>
+            <li><strong>What it asks about.</strong> By default it asks only before sending a message or email, deleting, buying or paying, and entering credentials; everything else runs without a prompt. Settings can turn confirmations off entirely.</li>
+            <li><strong>Where data goes.</strong> The whole screen goes to your chosen model by default; Private mode captures one app. If you save an OpenAI key, OpenAI also receives the action and frame for a safety check on each click or typed text. Password fields are never read or sent.</li>
+            <li><strong>Unsigned builds.</strong> The Mac DMG isn’t signed with an Apple Developer ID yet, so the first launch needs “Open Anyway” in System Settings › Privacy &amp; Security. The one-line installer checks the SHA-256 before clearing the quarantine flag. The Windows installer isn’t signed either.</li>
+            <li><strong>Usable by other agents.</strong> Its MCP server lets Claude Code, Codex, Cursor and others watch the screen and send commands through the same safety gate.</li>
+          </ul>
+          <p class="asset-note">Sources: <a href="https://github.com/walidboulanouar/freefall#readme" rel="noopener">README</a>, <a href="https://github.com/walidboulanouar/freefall/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a></p>
+        </section>
+
+        <section id="localdive" aria-labelledby="localdive-h">
+          <h2 id="localdive-h">localdive</h2>
+          <div class="tag-row"><span class="tag tag--third">Third-party project</span><span class="tag tag--untested">Not tested by us</span></div>
+          <p>Built to run entirely on your own computer: listening, seeing the screen and choosing the next step all use local models, with no account and no telemetry by default. Instead of writing free text, its decision model scores a short list of possible actions and picks one by probability.</p>
+          <dl class="project-facts">
+            <dt>Repository</dt><dd><a href="https://github.com/EschatiaLabs/localdive" rel="noopener">github.com/EschatiaLabs/localdive</a></dd>
+            <dt>Created</dt><dd>2026-12-15</dd>
+            <dt>Latest</dt><dd>v0.1.0 (2026-12-15)</dd>
+            <dt>License</dt><dd>Apache 2.0</dd>
+          </dl>
+          <h3>Worth knowing</h3>
+          <ul>
+            <li><strong>Hardware matters.</strong> It needs Ollama 0.12.11 or later and Python 3.11 or later. Model profiles scale with memory: tiny for about 8 GB of RAM, balanced for 16 GB, and max for a 24 GB GPU or an Apple silicon Mac with 32 GB.</li>
+            <li><strong>Fixed confirmation rules.</strong> Sending, submitting, posting, deleting, paying, buying, transferring, installing, typing into a terminal, closing unsaved work, and anything with a password or card number need your yes. It also asks when the decision model’s confidence is below a set threshold. <code>--yolo</code> or <code>--allow-risky</code> skips these checks.</li>
+            <li><strong>Screen text can’t give orders.</strong> The project treats on-screen text as untrusted data that can’t start a new task, to guard against instructions hidden in web pages.</li>
+            <li><strong>Always listening by default.</strong> Once started it stays in the background with the microphone open, much like Skydive. Mute it from the tray or switch to push-to-talk. The project suggests headphones, since speakers can make it hear itself.</li>
+            <li><strong>Platform limits.</strong> Linux needs an X11 session; Wayland is limited. On Windows, controlling an elevated app requires running localdive elevated too.</li>
+            <li><strong>Remote models change the picture.</strong> Point it at a remote server and screenshots and prompts go to that server.</li>
+          </ul>
+          <p class="asset-note">Sources: <a href="https://github.com/EschatiaLabs/localdive#readme" rel="noopener">README</a>, <a href="https://github.com/EschatiaLabs/localdive/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a>, <a href="https://github.com/EschatiaLabs/localdive/blob/main/docs/models.md" rel="noopener">docs/models.md</a></p>
+        </section>
+
+        <section id="opensky" aria-labelledby="opensky-h">
+          <h2 id="opensky-h">Opensky</h2>
+          <div class="tag-row"><span class="tag tag--third">Third-party project</span><span class="tag tag--untested">Not tested by us</span></div>
+          <p>A cross-platform desktop app with ready-made installers for Mac, Windows and Linux. Use your ChatGPT plan through Codex, stream your screen to Gemini Live, or go fully offline with Ollama and Whisper.</p>
+          <dl class="project-facts">
+            <dt>Repository</dt><dd><a href="https://github.com/saadkamal/opensky" rel="noopener">github.com/saadkamal/opensky</a></dd>
+            <dt>Created</dt><dd>2026-12-14</dd>
+            <dt>Latest</dt><dd>v0.7.0 (2026-12-15)</dd>
+            <dt>License</dt><dd>MIT</dd>
+          </dl>
+          <h3>Worth knowing</h3>
+          <ul>
+            <li><strong>0.7.0 added local review.</strong> When the model proposes a click, text entry, screen recording, copying a screen region or most key combinations, Opensky shows it first and you choose Allow once or Cancel. You can relax this to “Ask for clicks only” or “Never ask”; switching providers restores “Ask for every action”. Earlier versions lacked this layer, and some comparisons online still describe them.</li>
+            <li><strong>Candid about the risks.</strong> Its security notes say a model can misread a request, pick the wrong window or follow malicious instructions on a page, and review can’t guarantee an app handles an action safely. Stop cancels pending work but can’t undo a click or keystroke that already landed.</li>
+            <li><strong>Gemini Live keeps sharing.</strong> While it listens, your mic and main screen stream to Google continuously, even when you’re silent.</li>
+            <li><strong>Works without a model.</strong> Built-in commands such as <code>open downloads</code> and <code>scroll down</code> run locally with no account or API key.</li>
+            <li><strong>Interface languages.</strong> The 0.7.0 installers ship English and Korean; other languages, including Chinese, need a source build. The Mac app supports Apple silicon only.</li>
+          </ul>
+          <p class="asset-note">Sources: <a href="https://github.com/saadkamal/opensky#readme" rel="noopener">README</a>, <a href="https://github.com/saadkamal/opensky/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a></p>
+        </section>
+
+        <section id="choose" aria-labelledby="choose-h">
+          <h2 id="choose-h">Where to start</h2>
+          <p><span class="tag tag--advice">Our advice</span></p>
+          <p class="muted">Starting points drawn from each project’s docs, not test results.</p>
+          <div class="picker" data-picker hidden>
+            <div class="picker__needs" role="group" aria-label="What matters most to you?"></div>
+            <ol class="picker__projects">
+              <li data-project="freefall"><a href="#freefall">Freefall</a></li>
+              <li data-project="localdive"><a href="#localdive">localdive</a></li>
+              <li data-project="opensky"><a href="#opensky">Opensky</a></li>
+            </ol>
+            <p class="picker__why" aria-live="polite"></p>
+          </div>
+          <ul data-needs>
+            <li data-match="localdive" data-partial="freefall opensky"><strong>Your screen and voice must stay on your computer:</strong> start with localdive, which is local by default. Freefall and Opensky can use local models too, with some setup.</li>
+            <li data-match="opensky localdive" data-partial="freefall"><strong>You’re on Windows or Linux:</strong> Opensky has signed installers; localdive installs with Scoop or Homebrew; Freefall is still a preview there.</li>
+            <li data-match="freefall opensky"><strong>You already pay for ChatGPT:</strong> Freefall and Opensky can both use your plan’s allowance through Codex, with no separate API bill.</li>
+            <li data-match="freefall localdive"><strong>You want to see the plan before anything happens:</strong> Freefall’s Dry-run and localdive’s <code>--dry-run</code> show what they would do and touch nothing.</li>
+            <li data-match="freefall localdive"><strong>You only want it to point:</strong> Freefall’s Guide mode and localdive’s Show me mode never click, like <a href="./cases/edit-a-slide-chart.html#step-2">asking where first</a> in our Skydive case.</li>
+          </ul>
+        </section>
+
+        <section id="criteria" aria-labelledby="criteria-h">
+          <h2 id="criteria-h">What we list</h2>
+          <p>New projects like these appear every day. We only list ones that meet all of these:</p>
+          <ul>
+            <li>An open-source license and public code.</li>
+            <li>Published security or privacy notes that say where your screen and voice go.</li>
+            <li>A way to stop it at any time, and a check before risky actions.</li>
+            <li>An update within the last 30 days.</li>
+          </ul>
+          <p>We sort by name, not by GitHub stars; fast-growing stars say nothing about safety. We don’t list projects that only have a demo video and no code, or that ask you to turn off system security features to run.</p>
+        </section>
+
+        <section id="untested" aria-labelledby="untested-h">
+          <h2 id="untested-h">Not yet tested</h2>
+          <p class="muted">We haven’t checked any of this ourselves. Once we do, we’ll update this page with versions, OS details and dates.</p>
+          <ul class="checklist">
+            <li><span>Install all three on a spare computer and record the steps and system prompts</span><span class="tag tag--untested">Untested</span></li>
+            <li><span>Compare them on the same low-risk task, such as our chart case</span><span class="tag tag--untested">Untested</span></li>
+            <li><span>How well voice commands work in languages other than English</span><span class="tag tag--untested">Untested</span></li>
+            <li><span>Whether the check appears as documented before sending or deleting</span><span class="tag tag--untested">Untested</span></li>
+            <li><span>How quickly the emergency stop actually stops it</span><span class="tag tag--untested">Untested</span></li>
+          </ul>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">Sources</h2>
+          <p class="muted">Checked on 2026-12-16. These projects change quickly, so go by their latest docs.</p>
+          <ul class="sources">
+            <li>
+              <a href="https://github.com/walidboulanouar/freefall" rel="noopener">Freefall: README and SECURITY.md</a>
+              <span>Platforms, install and signing, the four modes, what it asks about, where data goes, MCP.</span>
+            </li>
+            <li>
+              <a href="https://github.com/EschatiaLabs/localdive" rel="noopener">localdive: README, SECURITY.md and docs/models.md</a>
+              <span>Platforms, requirements, model profiles, fixed confirmation rules, privacy, always-on listening.</span>
+            </li>
+            <li>
+              <a href="https://github.com/saadkamal/opensky" rel="noopener">Opensky: README and SECURITY.md</a>
+              <span>Platforms, install and signing, connections, local review in 0.7.0, what each connection sends, interface languages.</span>
+            </li>
+            <li>
+              <a href="./index.html#fact-access">This guide: who can use Skydive</a>
+              <span>Skydive eligibility, checked against the OpenAI Help Center.</span>
+            </li>
+          </ul>
+        </section>
+
+        <nav aria-label="Keep reading">
+          <div class="next">
+            <a href="./index.html#tasks"><small>Back home</small><strong>Browse Skydive cases by task</strong></a>
+            <a href="../zh/open-source-alternatives.html" hreflang="zh-CN" lang="zh-CN"><small>中文版</small><strong>开源替代项目</strong></a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <p><strong>Skydive Wiki (unofficial)</strong></p>
+        <p>Not affiliated with OpenAI. ChatGPT and Skydive are OpenAI product names. For reference only — OpenAI’s documentation is the authority.</p>
+        <p>The third-party projects on this page aren’t affiliated with this guide or with OpenAI.</p>
+        <p>Facts checked: 2026-12-16</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Browse</h2>
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./index.html#tasks">By task</a></li>
+          <li><a href="./index.html#facts">Before you start</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Language</h2>
+        <ul>
+          <li><a href="./open-source-alternatives.html" aria-current="page">English</a></li>
+          <li><a href="../zh/open-source-alternatives.html" hreflang="zh-CN" lang="zh-CN">中文</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>用 ChatGPT Skydive 问某个设置在哪里：以深色模式为例 · Skydive Wiki（非官方）</title>
+  <meta name="description" content="不让它代劳，只让它指给你看：问 Skydive 深色模式在哪里打开，它会在屏幕上指出开关或用文字说明，你再决定自己点还是让它点。指令取自 OpenAI 官方示例。" />
+  <link rel="alternate" hreflang="zh-CN" href="./show-me-where.html" />
+  <link rel="alternate" hreflang="en" href="../../en/cases/show-me-where.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Skydive Wiki" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="问 Skydive 某个设置在哪里" />
+  <meta property="og:description" content="先让它指给你看，再决定要不要让它动手。指令取自 OpenAI 官方示例。" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="live" class="live" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="../index.html" aria-label="Skydive Wiki 首页（非官方）">
+        <span class="brand__name">Skydive Wiki</span>
+        <span class="brand__note">非官方</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../index.html#find">开始前</a></li>
+          <li><a href="../index.html#tasks" aria-current="true">按任务找</a></li>
+          <li><a href="../index.html#demo">官方演示</a></li>
+          <li><a href="../open-source-alternatives.html">开源替代</a></li>
+        </ul>
+      </nav>
+      <a class="search-link" href="../index.html#search" aria-label="搜索"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.7 10.7 14 14"/></svg><span>搜索</span></a>
+      <a class="lang-switch" href="../../en/cases/show-me-where.html" hreflang="en" lang="en" aria-label="Read this case in English" title="Read this case in English"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap case-hero">
+      <nav class="crumbs" aria-label="面包屑">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#cat-learn">让它指给你看</a></li>
+          <li aria-current="page">问某个设置在哪里</li>
+        </ol>
+      </nav>
+      <h1>问它某个设置在哪里</h1>
+      <p class="case-hero__lead">不知道某个开关藏在哪个菜单里？直接问 Skydive。它会在屏幕上指出来，或者用文字告诉你怎么找。看明白了自己点，想省事再让它点。</p>
+      <div class="case-hero__tags">
+        <span class="tag tag--verified">指令取自官方示例</span>
+        <span class="tag tag--untested">本站待实测</span>
+      </div>
+      <dl class="case-meta">
+        <div><dt>任务类别</dt><dd>让它指给你看</dd></div>
+        <div><dt>风险</dt><dd>低：只问不改；让它动手时只改一个开关</dd></div>
+        <div><dt>用时</dt><dd>待实测</dd></div>
+        <div><dt>事实核对</dt><dd>2026-12-16</dd></div>
+      </dl>
+    </div>
+
+    <div class="wrap case-layout">
+      <aside class="case-toc" aria-label="本页目录">
+        <h2>本页目录</h2>
+        <ol>
+          <li><a href="#fit">适用场景</a></li>
+          <li><a href="#steps">怎么问</a></li>
+          <li><a href="#more">其他问法</a></li>
+          <li><a href="#untested">待实测</a></li>
+          <li><a href="#sources">来源</a></li>
+        </ol>
+        <details>
+          <summary>本页目录</summary>
+          <ol>
+            <li><a href="#fit">适用场景</a></li>
+            <li><a href="#steps">怎么问</a></li>
+            <li><a href="#more">其他问法</a></li>
+            <li><a href="#untested">待实测</a></li>
+            <li><a href="#sources">来源</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <article class="prose">
+        <section id="fit" aria-labelledby="fit-h">
+          <h2 id="fit-h">适用场景</h2>
+          <div class="split">
+            <div>
+              <h3><span aria-hidden="true">✓</span>比较合适</h3>
+              <ul>
+                <li>知道想要什么效果，但不知道在哪个菜单里。</li>
+                <li>想学会，下次自己就能找到。</li>
+                <li>刚开始用 Skydive，想先看看它怎么理解你的屏幕，再决定要不要让它动手（本站建议）。</li>
+              </ul>
+            </div>
+            <div>
+              <h3><span aria-hidden="true">✕</span>不太合适</h3>
+              <ul>
+                <li>屏幕上开着你不想让它看到的内容。它看到的就是你屏幕上显示的内容，先关掉或挪开。</li>
+                <li>你要找的设置在另一个应用里，而那个应用没打开（本站建议：先打开，让它出现在屏幕上）。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="steps" aria-labelledby="steps-h">
+          <h2 id="steps-h">怎么问</h2>
+          <ol class="steps">
+            <li class="step" id="step-1">
+              <h3>打开你要问的那个应用</h3>
+              <div class="step__tags"><span class="tag tag--advice">本站建议</span></div>
+              <p>Skydive 只能看到你此刻屏幕上能看到的内容。让目标应用的窗口出现在前面，它更容易找准位置。</p>
+            </li>
+            <li class="step" id="step-2">
+              <h3>问它在哪里</h3>
+              <div class="step__tags"><span class="tag tag--verified">官方示例</span><span class="tag tag--untested">中文指令待实测</span></div>
+              <p>按快捷键打开 Skydive，说出或打出问题。它可以在屏幕上指出那个开关，也可以用文字告诉你去哪里找。</p>
+              <div class="say">
+                <div class="say__bar"><span>你可以这样说</span><button class="copy" type="button" data-copy="say-1" hidden>复制</button></div>
+                <p class="say__text" id="say-1">深色模式在哪里打开？</p>
+                <p class="say__orig" lang="en">官方英文原句：“Where do I turn on dark mode?”</p>
+              </div>
+            </li>
+            <li class="step" id="step-3">
+              <h3>自己点，或者让它点</h3>
+              <div class="step__tags"><span class="tag tag--verified">官方示例</span><span class="tag tag--untested">中文指令待实测</span></div>
+              <p>看清楚位置后可以自己点。想让它代劳就接着问，它会用自己的光标去改。</p>
+              <div class="say">
+                <div class="say__bar"><span>你可以这样说</span><button class="copy" type="button" data-copy="say-2" hidden>复制</button></div>
+                <p class="say__text" id="say-2">你帮我打开吧。</p>
+                <p class="say__orig" lang="en">官方英文原句：“Can you turn it on for me?”</p>
+              </div>
+              <div class="callout callout--soft">
+                <p>它操作时你动鼠标或打字，可能让它暂停，但有些操作可能还会继续。想马上停下，选 Stop，或在 1 秒内按两次 <kbd>Esc</kbd>。<span class="tag tag--verified">官方已核实</span></p>
+              </div>
+            </li>
+            <li class="step" id="step-4">
+              <h3>清掉屏幕上的标注</h3>
+              <div class="step__tags"><span class="tag tag--verified">官方已核实</span></div>
+              <p>指示箭头、圈画或便签不再需要时，可以让它清掉；也可以把指针移到圈画上，点左上角出现的 X 自己删除。</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="more" aria-labelledby="more-h">
+          <h2 id="more-h">其他问法</h2>
+          <ul>
+            <li>官方举过的另一个例子：让它教你在修图软件里怎么用图层蒙版，它可以在屏幕上圈出该点的位置。<span class="tag tag--verified">官方已核实</span></li>
+            <li>它可以用屏幕上的文字回答你，比一来一回的语音更快。觉得字看不清，可以直接让它改文字或背景的颜色。<span class="tag tag--verified">官方已核实</span></li>
+            <li>它的点击和输入太快、跟不上的话，可以在设置里把动作速度调慢。详见<a href="./first-launch.html#settings">第一次打开 · 可以调的设置</a>。<span class="tag tag--verified">官方已核实</span></li>
+            <li>同样的问法也能用在别的菜单上，比如<a href="./edit-a-slide-chart.html#step-2">修改幻灯片图表</a>案例里的“图表类型在哪里改”。</li>
+          </ul>
+        </section>
+
+        <section id="untested" aria-labelledby="untested-h">
+          <h2 id="untested-h">待实测</h2>
+          <p class="muted">下面这些本站还没有在真机上验证。实测后会更新本页，并附上录屏、应用版本、macOS 版本和日期。</p>
+          <ul class="checklist">
+            <li><span>中文提问是否和英文原句一样有效</span><span class="tag tag--untested">待实测</span></li>
+            <li><span>问“深色模式”时，它找的是 macOS 系统设置，还是当前应用自己的设置</span><span class="tag tag--untested">待实测</span></li>
+            <li><span>什么时候用指示箭头，什么时候用文字回答</span><span class="tag tag--untested">待实测</span></li>
+          </ul>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">来源</h2>
+          <p class="muted">以下页面均为英文，核对于 2026-12-16。官方页面可能更新，请以最新内容为准。</p>
+          <ul class="sources">
+            <li>
+              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener" hreflang="en">OpenAI 帮助中心：Using Skydive on your Mac</a>
+              <span>深色模式的两句官方示例、只能看到屏幕上的内容、接管与停止、清除标注。</span>
+            </li>
+            <li>
+              <a href="https://openai.com/index/meet-skydive/" rel="noopener" hreflang="en">OpenAI：Meet Skydive（2026-12-14）</a>
+              <span>图层蒙版的例子、屏幕文字回答、修改文字和背景颜色。</span>
+            </li>
+            <li>
+              <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener" hreflang="en">ChatGPT Learn：Skydive</a>
+              <span>在屏幕上显示文字、标注和绘图；Mouse speed。</span>
+            </li>
+          </ul>
+        </section>
+
+        <nav aria-label="继续阅读">
+          <div class="next">
+            <a href="./edit-a-slide-chart.html"><small>下一个案例</small><strong>修改幻灯片里的图表</strong></a>
+            <a href="../index.html#tasks"><small>返回首页</small><strong>按任务浏览其他案例</strong></a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <p><strong>Skydive Wiki（非官方）</strong></p>
+        <p>本站与 OpenAI 无关联。ChatGPT 和 Skydive 是 OpenAI 的产品名称。内容仅供参考，请以 OpenAI 官方说明为准。</p>
+        <p>事实核对日期：2026-12-16</p>
+      </div>
+      <nav aria-label="页脚导航">
+        <h2>浏览</h2>
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#tasks">按任务找</a></li>
+          <li><a href="../index.html#facts">开始前要确认的事</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>语言</h2>
+        <ul>
+          <li><a href="../../en/cases/show-me-where.html" hreflang="en" lang="en">English</a></li>
+          <li><a href="./show-me-where.html" aria-current="page">中文</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

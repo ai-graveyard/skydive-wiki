@@ -1,0 +1,11 @@
+dist/
+.wrangler/
+node_modules/
+__pycache__/
+.DS_Store
+.env
+.env.*
+*.log
+aeo-monitor/data/
+aeo-monitor/reports/
+
