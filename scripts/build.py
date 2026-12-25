@@ -12,16 +12,25 @@ URL map (Cloudflare static assets, html_handling auto-trailing-slash):
 
 Only standard library. Internal files (SOURCES.md, .DS_Store) are not copied.
 """
-import json
+import datetime as dt
+import hashlib
 from html import unescape
+from html.parser import HTMLParser
+import json
 import posixpath
 import re
 import shutil
+import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ORIGIN = "https://skydive.wiki"
 DEFAULT_LASTMOD = "2026-12-17"
+
+# Time-limited claims checked during build so expired promos trigger a warning.
+PROMOS = [
+    ("Holiday Promo (Plus & Business Standard 1 hr/week free)", "2027-01-02"),
+]
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
@@ -36,16 +45,26 @@ ZH_ALT = "zh/open-source-alternatives.html"
 
 # Keep sitemap dates tied to content edits, independent of rebuild time.
 LASTMOD = {
-    EN_HOME: "2026-12-23",
-    ZH_HOME: "2026-12-23",
+    EN_HOME: "2026-12-25",
+    ZH_HOME: "2026-12-25",
+    "en/cases/first-launch.html": "2026-12-25",
+    "zh/cases/first-launch.html": "2026-12-25",
     "en/cases/usage-and-credits.html": "2026-12-23",
     "zh/cases/usage-and-credits.html": "2026-12-23",
     "en/cases/missing-from-sidebar.html": "2026-12-23",
     "zh/cases/missing-from-sidebar.html": "2026-12-23",
-    EN_CASE: "2026-12-22",
-    ZH_CASE: "2026-12-22",
-    EN_ALT: "2026-12-22",
-    ZH_ALT: "2026-12-22",
+    "en/cases/show-me-where.html": "2026-12-16",
+    "zh/cases/show-me-where.html": "2026-12-16",
+    "en/cases/custom-instructions.html": "2026-12-25",
+    "zh/cases/custom-instructions.html": "2026-12-25",
+    "en/cases/safety-and-privacy.html": "2026-12-25",
+    "zh/cases/safety-and-privacy.html": "2026-12-25",
+    "en/cases/cross-app-research.html": "2026-12-25",
+    "zh/cases/cross-app-research.html": "2026-12-25",
+    EN_CASE: "2026-12-25",
+    ZH_CASE: "2026-12-25",
+    EN_ALT: "2026-12-25",
+    ZH_ALT: "2026-12-25",
 }
 
 # source page in src/ -> file in dist/
@@ -57,13 +76,16 @@ PAGES = {
     EN_ALT: EN_ALT,
     ZH_ALT: ZH_ALT,
 }
-ASSETS = [
+STATIC_ASSETS = [
     "favicon.ico",
+    "favicon.svg",
     "llms.txt",
     "assets/og-image.png",
+    "assets/official/skydive-macos-dock-hover.jpg",
+]
+FINGERPRINTED_ASSETS = [
     "assets/site.css",
     "assets/site.js",
-    "assets/official/skydive-macos-dock-hover.jpg",
 ]
 
 # source page -> language versions; x-default is always the English version
@@ -76,7 +98,15 @@ VERSIONS = {
     ZH_ALT: {"en": EN_ALT, "zh-CN": ZH_ALT},
 }
 
-GUIDES = ["first-launch", "missing-from-sidebar", "usage-and-credits", "show-me-where"]
+GUIDES = [
+    "first-launch",
+    "missing-from-sidebar",
+    "usage-and-credits",
+    "show-me-where",
+    "custom-instructions",
+    "safety-and-privacy",
+    "cross-app-research",
+]
 for slug in GUIDES:
     en, zh = f"en/cases/{slug}.html", f"zh/cases/{slug}.html"
     PAGES[en], PAGES[zh] = en, zh
@@ -88,6 +118,18 @@ REDIRECTS = [
     ("/en/index.html", "/", 301),
     ("/index.html", "/", 301),
 ]
+
+ABOUT_SKYDIVE = {
+    "@type": "SoftwareApplication",
+    "name": "ChatGPT Skydive",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 26+, Windows 10 (2004+), Windows 11",
+    "creator": {
+        "@type": "Organization",
+        "name": "OpenAI",
+        "url": "https://openai.com/",
+    },
+}
 
 
 def clean_path(site_path):
@@ -101,55 +143,175 @@ def clean_path(site_path):
     return "/" + site_path
 
 
-def rewrite_ref(ref, page):
+# Exported for aeo-monitor/monitor.py so both stay in sync.
+PUBLIC_PAGES = [clean_path(p) for p in PAGES]
+
+
+def rewrite_ref(ref, page, asset_map=None):
     if not ref or ref.startswith(("/", "#", "http://", "https://", "mailto:", "data:")):
+        if asset_map and ref in asset_map:
+            return asset_map[ref]
         return ref
     path, hash_, frag = ref.partition("#")
     resolved = posixpath.normpath(posixpath.join(posixpath.dirname(page), path))
-    return clean_path(resolved) + (hash_ + frag if hash_ else "")
+    out = clean_path(resolved)
+    if asset_map and out in asset_map:
+        out = asset_map[out]
+    return out + (hash_ + frag if hash_ else "")
+
+
+def strip_tags(fragment):
+    text = re.sub(r"<svg\b[^>]*>.*?</svg>", " ", fragment, flags=re.S)
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", unescape(text)).strip()
 
 
 def json_ld_script(data):
     payload = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
-    return '<script type="application/ld+json">' + payload + '</script>'
+    return '<script type="application/ld+json">' + payload + "</script>"
 
 
 def page_lang(page):
     return "zh-CN" if page.startswith("zh/") else "en"
 
 
-def build_head(page, html):
+def short_hash(data_bytes):
+    return hashlib.sha256(data_bytes).hexdigest()[:8]
+
+
+def extract_faq_ld(html):
+    """Build FAQPage JSON-LD from visible #facts cards on the home page."""
+    sec = re.search(r'<section id="facts"[^>]*>(.*?)</section>', html, re.S)
+    if not sec:
+        return None
+    items = []
+    for art in re.findall(r'<article[^>]*class="fact"[^>]*>(.*?)</article>', sec.group(1), re.S):
+        q_m = re.search(r"<h3[^>]*>(.*?)</h3>", art, re.S)
+        if not q_m:
+            continue
+        question = strip_tags(q_m.group(1))
+        # Remove the tag pill and source citation line from answer body.
+        body = re.sub(r'<span class="tag[^"]*"[^>]*>.*?</span>', "", art, flags=re.S)
+        body = re.sub(r"<h3[^>]*>.*?</h3>", "", body, count=1, flags=re.S)
+        body = re.sub(r'<p class="fact__src"[^>]*>.*?</p>', "", body, flags=re.S)
+        answer = strip_tags(body)
+        if question and answer:
+            items.append({
+                "@type": "Question",
+                "name": question,
+                "acceptedAnswer": {"@type": "Answer", "text": answer},
+            })
+    if not items:
+        return None
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": items,
+    }
+
+
+def extract_howto_ld(page, html):
+    """Build HowTo JSON-LD from visible <ol class="steps"> blocks on guide/case pages."""
+    ol = re.search(r'<ol class="steps"[^>]*>(.*?)</ol>', html, re.S)
+    if not ol:
+        return None
+    h1_m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+    desc_m = re.search(r'<meta name="description" content="([^"]*)"', html)
+    steps = []
+    for m in re.finditer(r'<li class="step"(?:\s+id="([^"]*)")?[^>]*>(.*?)</li>', ol.group(1), re.S):
+        step_id, inner = m.group(1), m.group(2)
+        h3_m = re.search(r"<h3[^>]*>(.*?)</h3>", inner, re.S)
+        if not h3_m:
+            continue
+        name = strip_tags(h3_m.group(1))
+        body = re.sub(r"<h3[^>]*>.*?</h3>", "", inner, count=1, flags=re.S)
+        # Keep visible qualifiers (especially advice and untested prompts) in HowToStep.
+        body = re.sub(
+            r'<div class="step__tags"[^>]*>(.*?)</div>',
+            lambda tag: "[" + strip_tags(tag.group(1)) + "] ",
+            body, flags=re.S,
+        )
+        body = re.sub(r"<button[^>]*>.*?</button>", "", body, flags=re.S)
+        text = strip_tags(body)
+        if not (name and text):
+            continue
+        step_obj = {"@type": "HowToStep", "name": name, "text": text}
+        if step_id:
+            step_obj["url"] = ORIGIN + clean_path(page) + "#" + step_id
+        steps.append(step_obj)
+    if not steps:
+        return None
+    data = {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": strip_tags(h1_m.group(1)) if h1_m else clean_path(page),
+        "inLanguage": page_lang(page),
+        "step": steps,
+    }
+    if desc_m:
+        data["description"] = unescape(desc_m.group(1).strip())
+    return data
+
+
+def build_head(page, html, search_index_url):
     versions = VERSIONS[page]
     url = ORIGIN + clean_path(page)
+    lang = page_lang(page)
+    lastmod = LASTMOD.get(page, DEFAULT_LASTMOD)
     lines = ['<link rel="canonical" href="%s" />' % url]
-    for lang, target in versions.items():
-        lines.append('<link rel="alternate" hreflang="%s" href="%s%s" />' % (lang, ORIGIN, clean_path(target)))
+    for alt_lang, target in versions.items():
+        lines.append('<link rel="alternate" hreflang="%s" href="%s%s" />' % (alt_lang, ORIGIN, clean_path(target)))
     lines.append('<link rel="alternate" hreflang="x-default" href="%s%s" />' % (ORIGIN, clean_path(versions["en"])))
-    lines.append('<link rel="icon" href="/favicon.ico" />')
+    lines.append('<link rel="icon" href="/favicon.svg" type="image/svg+xml" />')
+    lines.append('<link rel="icon" href="/favicon.ico" sizes="any" />')
+    lines.append('<meta name="search-index" content="%s" />' % search_index_url)
+
     if page in (EN_HOME, ZH_HOME):
+        search_target = url + "?q={search_term_string}"
         lines.append(json_ld_script({
             "@context": "https://schema.org",
             "@type": "WebSite",
             "name": "Skydive Wiki",
             "url": url,
-            "inLanguage": page_lang(page),
-            "dateModified": LASTMOD.get(page, DEFAULT_LASTMOD),
+            "inLanguage": lang,
+            "dateModified": lastmod,
+            "about": ABOUT_SKYDIVE,
+            "potentialAction": {
+                "@type": "SearchAction",
+                "target": {
+                    "@type": "EntryPoint",
+                    "urlTemplate": search_target,
+                },
+                "query-input": "required name=search_term_string",
+            },
         }))
+        faq = extract_faq_ld(html)
+        if faq:
+            lines.append(json_ld_script(faq))
     else:
         title_m = re.search(r"<title>(.*?)</title>", html, re.S)
+        h1_m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
         desc_m = re.search(r'<meta name="description" content="([^"]*)"', html)
-        webpage = {
+        article = {
             "@context": "https://schema.org",
-            "@type": "WebPage",
+            "@type": "TechArticle",
             "url": url,
-            "inLanguage": page_lang(page),
-            "dateModified": LASTMOD.get(page, DEFAULT_LASTMOD),
+            "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+            "inLanguage": lang,
+            "dateModified": lastmod,
+            "about": ABOUT_SKYDIVE,
+            "isPartOf": {"@type": "WebSite", "name": "Skydive Wiki", "url": ORIGIN + "/"},
         }
+        if h1_m:
+            article["headline"] = strip_tags(h1_m.group(1))
         if title_m:
-            webpage["name"] = unescape(title_m.group(1).strip())
+            article["name"] = unescape(title_m.group(1).strip())
         if desc_m:
-            webpage["description"] = unescape(desc_m.group(1).strip())
-        lines.append(json_ld_script(webpage))
+            article["description"] = unescape(desc_m.group(1).strip())
+        lines.append(json_ld_script(article))
+        howto = extract_howto_ld(page, html)
+        if howto:
+            lines.append(json_ld_script(howto))
     return lines
 
 
@@ -168,20 +330,25 @@ def breadcrumb_json(page, html):
             "name": "".join(li.itertext()).strip(), "item": ORIGIN + path,
         })
     data = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
-    payload = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
-    return '  <script type="application/ld+json">' + payload + '</script>\n'
+    return "  " + json_ld_script(data) + "\n"
 
 
-def transform_page(page, html):
+def transform_page(page, html, asset_map, search_index_url):
     html = re.sub(r'\n\s*<link rel="alternate" hreflang="[^"]+" href="[^"]*" />', "", html)
     indent = "  "
-    head = "\n".join(indent + line for line in build_head(page, html))
+    head = "\n".join(indent + line for line in build_head(page, html, search_index_url))
     html = re.sub(r'(<meta name="description" content="[^"]*" />)', lambda m: m.group(1) + "\n" + head, html, count=1)
+    html = html.replace(
+        '<meta name="theme-color" content="#ffffff" />',
+        '<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />\n'
+        + indent + '<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)" />',
+        1,
+    )
     if 'property="og:type"' in html:
         zh = page_lang(page) == "zh-CN"
         image_alt = (
-            "Skydive Wiki 非官方中英文指南，介绍 ChatGPT Skydive 在 Mac 上的语音操控功能"
-            if zh else "Skydive Wiki — unofficial bilingual guide to ChatGPT Skydive on Mac"
+            "Skydive Wiki 非官方中英文指南，介绍 ChatGPT Skydive 在 Mac 与 Windows 上的语音操控功能"
+            if zh else "Skydive Wiki — unofficial bilingual guide to ChatGPT Skydive on Mac and Windows"
         )
         og_extra = [
             '<meta property="og:url" content="%s%s" />' % (ORIGIN, clean_path(page)),
@@ -194,9 +361,208 @@ def transform_page(page, html):
             '<meta property="og:site_name"',
         ]
         html = html.replace('<meta property="og:site_name"', ("\n" + indent).join(og_extra), 1)
-    html = re.sub(r'((?:href|src|action)=")([^"]*)(")', lambda m: m.group(1) + rewrite_ref(m.group(2), page) + m.group(3), html)
-    html = re.sub(r'("url": ")([^"]*)(")', lambda m: m.group(1) + rewrite_ref(m.group(2), page) + m.group(3), html)
+    html = re.sub(
+        r'((?:href|src|action)=")([^"]*)(")',
+        lambda m: m.group(1) + rewrite_ref(m.group(2), page, asset_map) + m.group(3),
+        html,
+    )
+    html = re.sub(
+        r'("url": ")([^"]*)(")',
+        lambda m: m.group(1) + rewrite_ref(m.group(2), page, asset_map) + m.group(3),
+        html,
+    )
     return html.replace("</head>", breadcrumb_json(page, html) + "</head>", 1)
+
+
+def build_search_index_json(home_page, home_html):
+    """Extract the home page's #search-index and normalize URLs to site-root paths."""
+    m = re.search(r'<script type="application/json" id="search-index">(.*?)</script>', home_html, re.S)
+    if not m:
+        return "[]"
+    items = json.loads(m.group(1))
+    base = clean_path(home_page)
+    for item in items:
+        url = item.get("url") or ""
+        if url.startswith("#"):
+            item["url"] = base + url
+        elif url:
+            item["url"] = rewrite_ref(url, home_page)
+    return json.dumps(items, ensure_ascii=False, separators=(",", ":"))
+
+
+class _MainTextExtractor(HTMLParser):
+    """Convert <main> HTML into clean Markdown-flavored plain text for llms-full.txt."""
+
+    SKIP_TAGS = {"svg", "script", "style", "button", "aside", "form"}
+    BLOCK_TAGS = {"p", "li", "h1", "h2", "h3", "h4", "tr", "dt", "dd", "figcaption"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.in_main = False
+        self.skip_depth = 0
+        self.lines = []
+        self.buf = []
+        self.in_li = False
+        self.external_href = None
+        self.heading_level = 0
+        self.row_cells = None
+        self.in_cell = False
+
+    def _flush(self, prefix=""):
+        text = re.sub(r"\s+", " ", "".join(self.buf)).strip()
+        self.buf = []
+        if text:
+            self.lines.append(prefix + text)
+
+    def handle_starttag(self, tag, attrs):
+        attr = dict(attrs)
+        if tag == "main":
+            self.in_main = True
+            return
+        if not self.in_main:
+            return
+        cls = set((attr.get("class") or "").split())
+        if self.skip_depth > 0:
+            self.skip_depth += 1
+            return
+        if (
+            tag in self.SKIP_TAGS
+            or attr.get("aria-hidden") == "true"
+            or "crumbs" in cls
+            or "next" in cls
+            or "topics" in cls
+            or "search" in cls
+            or "scene__frame" in cls
+            or "picker" in cls
+            or (tag == "nav" and attr.get("aria-label") in ("Keep reading", "继续阅读", "Breadcrumb", "面包屑"))
+        ):
+            self.skip_depth = 1
+            return
+        if tag == "a":
+            href = attr.get("href") or ""
+            self.external_href = href if href.startswith(("https://", "http://")) else None
+        elif tag in ("h1", "h2", "h3", "h4"):
+            self._flush()
+            self.heading_level = int(tag[1])
+        elif tag == "tr":
+            self._flush()
+            self.row_cells = []
+        elif tag in ("th", "td") and self.row_cells is not None:
+            self.buf = []
+            self.in_cell = True
+        elif tag == "li":
+            self._flush()
+            self.in_li = True
+        elif tag == "br":
+            self.buf.append(" ")
+        elif tag in ("p", "dt", "dd", "figcaption"):
+            self._flush()
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self._flush()
+            self.in_main = False
+            return
+        if not self.in_main:
+            return
+        if self.skip_depth > 0:
+            self.skip_depth -= 1
+            return
+        # Preserve external source destinations next to their visible labels.
+        if tag == "a" and self.external_href:
+            self.buf.append(" <" + self.external_href + "> ")
+            self.external_href = None
+        elif tag in ("span", "a", "strong", "code", "kbd"):
+            self.buf.append(" ")
+        elif tag in ("h1", "h2", "h3", "h4"):
+            prefix = "#" * min(self.heading_level + 1, 5) + " "
+            self._flush(prefix)
+            self.heading_level = 0
+        elif tag in ("th", "td") and self.row_cells is not None:
+            cell = re.sub(r"\s+", " ", "".join(self.buf)).strip()
+            self.buf = []
+            self.row_cells.append(cell)
+            self.in_cell = False
+        elif tag == "tr" and self.row_cells is not None:
+            if any(self.row_cells):
+                self.lines.append("| " + " | ".join(self.row_cells) + " |")
+            self.row_cells = None
+        elif tag == "li":
+            self._flush("- ")
+            self.in_li = False
+        elif tag == "dt":
+            self._flush("**")
+            if self.lines and self.lines[-1].startswith("**"):
+                self.lines[-1] += ":**"
+        elif tag in ("p", "dd", "figcaption"):
+            self._flush()
+
+    def handle_data(self, data):
+        if self.in_main and self.skip_depth == 0:
+            self.buf.append(data)
+
+
+def build_llms_full(built_pages):
+    """Compile a full plain-text/Markdown mirror of all pages for LLM ingestion."""
+    sections = [
+        "# Skydive Wiki (Unofficial) — Full Content Mirror",
+        "",
+        "> Canonical origin: %s/" % ORIGIN,
+        "> Unofficial bilingual guide to ChatGPT Skydive (Mac & Windows desktop voice control, not skydiving). Not affiliated with or endorsed by OpenAI.",
+        "",
+    ]
+    for src, html in built_pages.items():
+        url = ORIGIN + clean_path(src)
+        title_m = re.search(r"<title>(.*?)</title>", html, re.S)
+        title = unescape(title_m.group(1).strip()) if title_m else url
+        extractor = _MainTextExtractor()
+        extractor.feed(html)
+        sections.append("---")
+        sections.append("")
+        sections.append("## %s" % title)
+        sections.append("URL: %s | Language: %s | Last modified: %s" % (url, page_lang(src), LASTMOD.get(src, DEFAULT_LASTMOD)))
+        sections.append("")
+        sections.extend(extractor.lines)
+        sections.append("")
+    return "\n".join(sections).strip() + "\n"
+
+
+def build_headers():
+    return """/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/assets/site.*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/site.*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/search-*.json
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/official/*
+  Cache-Control: public, max-age=604800
+
+/assets/og-image.png
+  Cache-Control: public, max-age=604800
+
+/favicon.svg
+  Cache-Control: public, max-age=604800
+
+/favicon.ico
+  Cache-Control: public, max-age=604800
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+"""
 
 
 LEGACY_EN_HOME = """<!DOCTYPE html>
@@ -215,15 +581,19 @@ LEGACY_EN_HOME = """<!DOCTYPE html>
 """ % {"origin": ORIGIN}
 
 
-NOT_FOUND = """<!DOCTYPE html>
+def not_found_html(css_url):
+    return """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page not found · 页面不存在 · Skydive Wiki (Unofficial)</title>
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#ffffff" />
-  <link rel="stylesheet" href="/assets/site.css" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="%(css)s" />
   <style>
     .choose { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 48px var(--gutter); }
     .choose h1 { font-size: clamp(36px, 6vw, 64px); letter-spacing: -0.04em; }
@@ -247,7 +617,7 @@ NOT_FOUND = """<!DOCTYPE html>
   </main>
 </body>
 </html>
-"""
+""" % {"css": css_url}
 
 
 def sitemap():
@@ -266,6 +636,94 @@ def sitemap():
     return "\n".join(out) + "\n"
 
 
+def validate_build(built_pages):
+    """Run automated integrity checks over dist/: links, anchors, JSON-LD, hreflang, and promo dates."""
+    errors = []
+    warnings = []
+
+    # Map public URL path -> HTML text and set of element IDs.
+    url_to_ids = {}
+    for src, html in built_pages.items():
+        pub = clean_path(src)
+        url_to_ids[pub] = set(re.findall(r'\bid="([^"]+)"', html))
+
+    def target_exists(path):
+        if path in url_to_ids:
+            return True
+        if (OUT / path.lstrip("/")).is_file():
+            return True
+        if (OUT / (path.lstrip("/") + ".html")).is_file():
+            return True
+        if (OUT / path.lstrip("/") / "index.html").is_file():
+            return True
+        return False
+
+    for src, html in built_pages.items():
+        pub = clean_path(src)
+
+        # 1. JSON-LD validation
+        ld_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+        if not ld_blocks:
+            errors.append(f"{pub}: missing JSON-LD")
+        for idx, raw in enumerate(ld_blocks, 1):
+            try:
+                obj = json.loads(raw)
+                if "@context" not in obj or "@type" not in obj:
+                    errors.append(f"{pub}: JSON-LD #{idx} missing @context or @type")
+            except json.JSONDecodeError as e:
+                errors.append(f"{pub}: invalid JSON-LD #{idx}: {e}")
+
+        # 2. Internal href/src & anchor validation
+        for attr, ref in re.findall(r'(href|src)="([^"]*)"', html):
+            if not ref or ref.startswith(("http://", "https://", "mailto:", "data:")):
+                continue
+            path, hash_, frag = ref.partition("#")
+            target_path = pub if not path else path
+            if not target_exists(target_path):
+                errors.append(f"{pub}: broken {attr} -> {ref}")
+                continue
+            if hash_ and frag:
+                ids = url_to_ids.get(target_path)
+                if ids is not None and frag not in ids:
+                    errors.append(f"{pub}: broken anchor {ref} (missing id={frag!r} on {target_path})")
+
+        # 3. hreflang symmetry check
+        if src not in VERSIONS:
+            errors.append(f"{pub}: missing VERSIONS entry")
+        else:
+            for alt_lang, alt_src in VERSIONS[src].items():
+                if alt_src not in PAGES:
+                    errors.append(f"{pub}: hreflang {alt_lang} points to unknown page {alt_src}")
+
+        # 4. LASTMOD explicit coverage & visible fact-check date consistency
+        if src not in LASTMOD:
+            errors.append(f"{pub}: missing explicit LASTMOD entry in scripts/build.py")
+        else:
+            footer_m = re.search(r"(?:Facts checked:|事实核对日期：)\s*(\d{4}-\d{2}-\d{2})", html)
+            if footer_m and footer_m.group(1) != LASTMOD[src]:
+                warnings.append(
+                    f"{pub}: footer date {footer_m.group(1)} != LASTMOD {LASTMOD[src]}"
+                )
+
+    # 5. llms.txt coverage check (every public page should be indexed in src/llms.txt)
+    llms_text = (SRC / "llms.txt").read_text(encoding="utf-8")
+    for src in PAGES:
+        full_url = ORIGIN + clean_path(src)
+        if full_url not in llms_text:
+            errors.append(f"src/llms.txt: missing link to {full_url}")
+
+    # 6. Promo freshness check
+    today = dt.date.today()
+    for label, expires in PROMOS:
+        exp_date = dt.date.fromisoformat(expires)
+        if today > exp_date:
+            warnings.append(f"EXPIRED PROMO: {label} ended on {expires} — please update pages and build.py")
+        elif (exp_date - today).days <= 10:
+            warnings.append(f"EXPIRING SOON ({(exp_date - today).days}d left): {label} ends on {expires}")
+
+    return errors, warnings
+
+
 def write(rel, text):
     dest = OUT / rel
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -275,19 +733,63 @@ def write(rel, text):
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
+
+    # Fingerprint CSS and JS assets
+    asset_map = {}
+    for asset in FINGERPRINTED_ASSETS:
+        data = (SRC / asset).read_bytes()
+        h = short_hash(data)
+        p = Path(asset)
+        hashed_rel = str(p.with_name(f"{p.stem}.{h}{p.suffix}"))
+        dest = OUT / hashed_rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(data)
+        asset_map["/" + asset] = "/" + hashed_rel
+
+    # Generate fingerprinted standalone search indices for EN and ZH
+    search_urls = {}
+    for lang, home_src in (("en", EN_HOME), ("zh-CN", ZH_HOME)):
+        idx_json = build_search_index_json(home_src, (SRC / home_src).read_text(encoding="utf-8"))
+        idx_bytes = idx_json.encode("utf-8")
+        slug = "zh" if lang == "zh-CN" else "en"
+        rel = f"assets/search-{slug}.{short_hash(idx_bytes)}.json"
+        dest = OUT / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(idx_bytes)
+        search_urls[lang] = "/" + rel
+
+    # Transform and write HTML pages
+    built_pages = {}
     for src, dest in PAGES.items():
-        write(dest, transform_page(src, (SRC / src).read_text(encoding="utf-8")))
-    for asset in ASSETS:
+        raw = (SRC / src).read_text(encoding="utf-8")
+        rendered = transform_page(src, raw, asset_map, search_urls[page_lang(src)])
+        built_pages[src] = rendered
+        write(dest, rendered)
+
+    # Copy non-fingerprinted static assets
+    for asset in STATIC_ASSETS:
         (OUT / asset).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(SRC / asset, OUT / asset)
+
     write(EN_HOME, LEGACY_EN_HOME)
     write("_redirects", "".join("%s %s %d\n" % r for r in REDIRECTS))
-    write("404.html", NOT_FOUND)
+    write("_headers", build_headers())
+    write("404.html", not_found_html(asset_map["/assets/site.css"]))
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % ORIGIN)
     write("sitemap.xml", sitemap())
+    write("llms-full.txt", build_llms_full(built_pages))
+
+    errors, warnings = validate_build(built_pages)
     for f in sorted(OUT.rglob("*")):
         if f.is_file():
             print(f.relative_to(OUT))
+    for w in warnings:
+        print(f"WARNING: {w}", file=sys.stderr)
+    if errors:
+        for e in errors:
+            print(f"ERROR: {e}", file=sys.stderr)
+        sys.exit(1)
+    print(f"Build OK: {len(built_pages)} pages validated, 0 errors.", file=sys.stderr)
 
 
 if __name__ == "__main__":

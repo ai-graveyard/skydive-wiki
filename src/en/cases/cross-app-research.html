@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Collect Web Info into a Spreadsheet with ChatGPT Skydive | Skydive Wiki (Unofficial)</title>
+  <meta name="description" content="Use ChatGPT Skydive as cross-app glue: pull product specs or prices from the browser into Excel, Numbers or Google Sheets while steering and re-sorting mid-task." />
+  <link rel="alternate" hreflang="en" href="./cross-app-research.html" />
+  <link rel="alternate" hreflang="zh-CN" href="../../zh/cases/cross-app-research.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Skydive Wiki" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Collect web info into a spreadsheet with Skydive" />
+  <meta property="og:description" content="Side-by-side browser and spreadsheet workflow with mid-task steering and copyable prompts." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="live" class="live" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="../index.html" aria-label="Skydive Wiki home (unofficial)">
+        <span class="brand__name">Skydive Wiki</span>
+        <span class="brand__note">Unofficial</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#find">Start here</a></li>
+          <li><a href="../index.html#tasks" aria-current="true">By task</a></li>
+          <li><a href="../index.html#demo">Demo</a></li>
+          <li><a href="../open-source-alternatives.html">Alternatives</a></li>
+        </ul>
+      </nav>
+      <a class="search-link" href="../index.html#search" aria-label="Search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.7 10.7 14 14"/></svg><span>Search</span></a>
+      <a class="lang-switch" href="../../zh/cases/cross-app-research.html" hreflang="zh-CN" lang="zh-CN" aria-label="阅读本页的中文版" title="阅读本页的中文版"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap case-hero">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#cat-web">Web &amp; research</a></li>
+          <li aria-current="page">Collect web info into a spreadsheet</li>
+        </ol>
+      </nav>
+      <h1>Collect web info into a spreadsheet</h1>
+      <p class="case-hero__lead">One of Skydive’s most practical strengths is moving data between apps that have no integration—reading specs or prices in a browser, formatting a table in Excel, Numbers or Google Sheets, and letting you steer mid-task.</p>
+      <div class="case-hero__tags">
+        <span class="tag tag--advice">Workflow is our advice</span>
+        <span class="tag tag--untested">Not yet tested by us</span>
+      </div>
+      <dl class="case-meta">
+        <div><dt>Task</dt><dd>Web &amp; research · Tables</dd></div>
+        <div><dt>Platforms</dt><dd>Mac &amp; Windows</dd></div>
+        <div><dt>Risk</dt><dd>Low: public sites &amp; local sheet</dd></div>
+        <div><dt>Facts checked</dt><dd>2026-12-25</dd></div>
+      </dl>
+    </div>
+
+    <div class="wrap case-layout">
+      <aside class="case-toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#task">The task</a></li>
+          <li><a href="#fit">When to use it</a></li>
+          <li><a href="#before">Before you start</a></li>
+          <li><a href="#steps">6 steps</a></li>
+          <li><a href="#cautions">Cautions</a></li>
+          <li><a href="#untested">Not yet tested</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <details>
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#task">The task</a></li>
+            <li><a href="#fit">When to use it</a></li>
+            <li><a href="#before">Before you start</a></li>
+            <li><a href="#steps">6 steps</a></li>
+            <li><a href="#cautions">Cautions</a></li>
+            <li><a href="#untested">Not yet tested</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <article class="prose">
+        <section id="task" aria-labelledby="task-h">
+          <h2 id="task-h">The task</h2>
+          <p class="lead">You want to pull product models, starting prices and key specs from public web pages into a clean comparison table without manually switching windows and reformatting.</p>
+          <p>This workflow takes advantage of Skydive’s live video stream and mid-task interruption: put the browser and spreadsheet side by side, watch it populate cells, and speak up if you want an extra column or a different sort order.</p>
+        </section>
+
+        <section id="fit" aria-labelledby="fit-h">
+          <h2 id="fit-h">When to use it</h2>
+          <div class="split">
+            <div>
+              <h3><span aria-hidden="true">✓</span>Good fit</h3>
+              <ul>
+                <li>Comparing 3–10 products, plans or vendors from trusted official sites.</li>
+                <li>Populating a desktop spreadsheet (Numbers, Excel, Google Sheets) and formatting headers in one go.</li>
+                <li>Iterating live—adding a column or changing sort order while watching.</li>
+              </ul>
+            </div>
+            <div>
+              <h3><span aria-hidden="true">✕</span>Skip it for</h3>
+              <ul>
+                <li>Scraping hundreds of rows (a script or a normal ChatGPT web-search CSV is faster and uses far less quota).</li>
+                <li>Logged-in private portals, customer data or confidential internal pages.</li>
+                <li>Untrusted sites with arbitrary user comments (risk of on-screen prompt injection; see <a href="./safety-and-privacy.html">Safety guide</a>).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="before" aria-labelledby="before-h">
+          <h2 id="before-h">Before you start</h2>
+          <ul class="checklist">
+            <li>
+              <span>Place your browser and a blank spreadsheet <strong>side by side</strong> on the same display so Skydive wastes less time (and usage) switching windows.</span>
+              <span class="tag tag--advice">Our advice</span>
+            </li>
+            <li>
+              <span>Close unrelated browser tabs, email and chat windows.</span>
+              <span class="tag tag--advice">Our advice</span>
+            </li>
+            <li>
+              <span>If appending to an existing workbook, save a copy first and work on the copy.</span>
+              <span class="tag tag--advice">Our advice</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="steps" aria-labelledby="steps-h">
+          <h2 id="steps-h">6 steps</h2>
+          <ol class="steps">
+            <li class="step" id="step-1">
+              <h3>Open Skydive</h3>
+              <div class="step__tags"><span class="tag tag--verified">Verified</span></div>
+              <p>Press your shortcut (<kbd>Control</kbd> + <kbd>Space</kbd> on Mac; <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd> on Windows) and verify Action speed is set to <strong>Balanced</strong> or <strong>Deliberate</strong>.</p>
+            </li>
+            <li class="step" id="step-2">
+              <h3>State the source, columns and target app in one sentence</h3>
+              <div class="step__tags"><span class="tag tag--advice">Our advice</span><span class="tag tag--untested">Untested</span></div>
+              <p>Because Skydive may begin acting before you finish speaking, give the full structure upfront.</p>
+              <div class="say">
+                <div class="say__bar"><span>Sample prompt</span><button class="copy" type="button" data-copy="ca-1" hidden>Copy</button></div>
+                <p class="say__text" id="ca-1">In the browser on the left, open Apple’s website, look up the starting prices and chip specs for each MacBook Air size, and fill them into the spreadsheet on the right with columns: Model, Size, Chip, Starting Price.</p>
+              </div>
+            </li>
+            <li class="step" id="step-3">
+              <h3>Interrupt and refine while it works</h3>
+              <div class="step__tags"><span class="tag tag--verified">Interruption verified</span><span class="tag tag--advice">Prompt is our advice</span></div>
+              <p>No need to wait until every row is finished—speak up mid-run to add a column or adjust formatting.</p>
+              <div class="say">
+                <div class="say__bar"><span>Mid-task steer</span><button class="copy" type="button" data-copy="ca-2" hidden>Copy</button></div>
+                <p class="say__text" id="ca-2">Hold on, add a Base Memory column, bold the header row, and sort by starting price from low to high.</p>
+              </div>
+            </li>
+            <li class="step" id="step-4">
+              <h3>Switch to typing for exact URLs or model codes</h3>
+              <div class="step__tags"><span class="tag tag--verified">Mode switch verified</span><span class="tag tag--advice">Our advice</span></div>
+              <p>Voice recognition can stumble on SKUs or exact URLs. Press <kbd>Command</kbd> + <kbd>D</kbd> on Mac (or click the microphone toggle) to type exact strings without restarting the session.</p>
+            </li>
+            <li class="step" id="step-5">
+              <h3>Mute or quit immediately once done</h3>
+              <div class="step__tags"><span class="tag tag--verified">Verified</span></div>
+              <p>Mute via the microphone icon—or fully quit from the Dock / taskbar—before you spend time reviewing the sheet. Background listening still counts toward usage even when you’re silent.</p>
+            </li>
+            <li class="step" id="step-6">
+              <h3>Verify every number against the source page</h3>
+              <div class="step__tags"><span class="tag tag--advice">Our advice</span></div>
+              <p>Double-check prices, currencies and specs manually so misread footnotes or regional pricing don’t slip into your table.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="cautions" aria-labelledby="cautions-h">
+          <h2 id="cautions-h">Cautions</h2>
+          <ul>
+            <li><strong>Hard stop anytime:</strong> If it targets the wrong cell or window, select <strong>Stop</strong> or press <kbd>Esc</kbd> twice within 1 second outside the Skydive text box.<span class="tag tag--verified">Verified</span></li>
+            <li><strong>Watch your allowance:</strong> Multi-page browsing takes longer; if the 50% pause appears, decide whether finishing the table is worth the remaining quota.<span class="tag tag--verified">Verified</span></li>
+            <li><strong>Untrusted pages:</strong> Run this only on official or trusted sites to minimize prompt-injection risk.<span class="tag tag--advice">Our advice</span></li>
+          </ul>
+        </section>
+
+        <section id="untested" aria-labelledby="untested-h">
+          <h2 id="untested-h">Not yet tested</h2>
+          <ul class="checklist">
+            <li><span>Speed and accuracy of side-by-side layout across Excel, Numbers and Google Sheets</span><span class="tag tag--untested">Untested</span></li>
+            <li><span>Typical allowance consumed for a 5-row cross-app table</span><span class="tag tag--untested">Untested</span></li>
+          </ul>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">Sources</h2>
+          <p class="muted">Core mechanics (cross-app control, mid-task steering, Command + D, stopping and background metering) checked on 2026-12-25; workflow and sample prompts are our own.</p>
+          <ul class="sources">
+            <li>
+              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener">OpenAI Help Center: Using Skydive on your Mac</a>
+              <span>Shortcuts, voice/typing switch, Stop and double-Esc, 50% usage pause and background metering.</span>
+            </li>
+            <li>
+              <a href="https://openai.com/index/meet-skydive/" rel="noopener">OpenAI: Meet Skydive (2026-12-14)</a>
+              <span>Cross-app desktop actions and live interruption.</span>
+            </li>
+          </ul>
+        </section>
+
+        <nav aria-label="Keep reading">
+          <div class="next">
+            <a href="./edit-a-slide-chart.html"><small>Another case</small><strong>Change a chart in your slides</strong></a>
+            <a href="./custom-instructions.html"><small>Save your default spreadsheet app</small><strong>Custom instructions &amp; templates</strong></a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <p><strong>Skydive Wiki (unofficial)</strong></p>
+        <p>Not affiliated with OpenAI. ChatGPT and Skydive are OpenAI product names. For reference only — OpenAI’s documentation is the authority.</p>
+        <p>Facts checked: 2026-12-25</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Browse</h2>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#tasks">By task</a></li>
+          <li><a href="../index.html#facts">Before you start</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Language</h2>
+        <ul>
+          <li><a href="./cross-app-research.html" aria-current="page">English</a></li>
+          <li><a href="../../zh/cases/cross-app-research.html" hreflang="zh-CN" lang="zh-CN">中文</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

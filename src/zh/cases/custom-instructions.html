@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChatGPT Skydive 自定义指令与实用模板 · Skydive Wiki（非官方）</title>
+  <meta name="description" content="学会配置 ChatGPT Skydive 的 Custom instructions（自定义指令），提前设定常用软件、保存路径与高风险操作边界。附四套可一键复制的实用模板与速度档位搭配建议。" />
+  <link rel="alternate" hreflang="zh-CN" href="./custom-instructions.html" />
+  <link rel="alternate" hreflang="en" href="../../en/cases/custom-instructions.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Skydive Wiki" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="Skydive 自定义指令与实用模板" />
+  <meta property="og:description" content="一次写好默认应用、文件夹和安全边界，附四套可复制模板。设置路径核对自 OpenAI 官方说明。" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="live" class="live" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="../index.html" aria-label="Skydive Wiki 首页（非官方）">
+        <span class="brand__name">Skydive Wiki</span>
+        <span class="brand__note">非官方</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../index.html#find">开始前</a></li>
+          <li><a href="../index.html#tasks" aria-current="true">按任务找</a></li>
+          <li><a href="../index.html#demo">官方演示</a></li>
+          <li><a href="../open-source-alternatives.html">开源替代</a></li>
+        </ul>
+      </nav>
+      <a class="search-link" href="../index.html#search" aria-label="搜索"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.7 10.7 14 14"/></svg><span>搜索</span></a>
+      <a class="lang-switch" href="../../en/cases/custom-instructions.html" hreflang="en" lang="en" aria-label="Read this guide in English" title="Read this guide in English"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap case-hero">
+      <nav class="crumbs" aria-label="面包屑">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#cat-setup">上手与设置</a></li>
+          <li aria-current="page">自定义指令与实用模板</li>
+        </ol>
+      </nav>
+      <h1>Skydive 自定义指令与实用模板</h1>
+      <p class="case-hero__lead">不用每次打开都重复交代“用哪个邮箱、文件存哪、删除前先问我”。把这些偏好写进 Custom instructions，一次设置，后续会话持续生效。</p>
+      <div class="case-hero__tags">
+        <span class="tag tag--verified">设置入口官方已核实</span>
+        <span class="tag tag--advice">模板为本站建议</span>
+        <span class="tag tag--untested">实效待实测</span>
+      </div>
+      <dl class="case-meta">
+        <div><dt>任务类别</dt><dd>上手与设置</dd></div>
+        <div><dt>平台</dt><dd>Mac 与 Windows</dd></div>
+        <div><dt>风险</dt><dd>低：辅助规范习惯</dd></div>
+        <div><dt>事实核对</dt><dd>2026-12-25</dd></div>
+      </dl>
+    </div>
+
+    <div class="wrap case-layout">
+      <aside class="case-toc" aria-label="本页目录">
+        <h2>本页目录</h2>
+        <ol>
+          <li><a href="#where">在哪里设置</a></li>
+          <li><a href="#templates">四套可复制模板</a></li>
+          <li><a href="#speeds">配合速度档位使用</a></li>
+          <li><a href="#cautions">注意事项</a></li>
+          <li><a href="#untested">待实测</a></li>
+          <li><a href="#sources">来源</a></li>
+        </ol>
+        <details>
+          <summary>本页目录</summary>
+          <ol>
+            <li><a href="#where">在哪里设置</a></li>
+            <li><a href="#templates">四套可复制模板</a></li>
+            <li><a href="#speeds">配合速度档位使用</a></li>
+            <li><a href="#cautions">注意事项</a></li>
+            <li><a href="#untested">待实测</a></li>
+            <li><a href="#sources">来源</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <article class="prose">
+        <section id="where" aria-labelledby="where-h">
+          <h2 id="where-h">在哪里设置</h2>
+          <ol class="steps">
+            <li class="step" id="step-1">
+              <h3>打开 Skydive 设置</h3>
+              <div class="step__tags"><span class="tag tag--verified">官方已核实</span></div>
+              <p>在 ChatGPT 桌面应用里进入 <strong>Settings › Integrations › Skydive</strong>。在 Windows 上，也可以直接右键点击任务栏里的 Skydive 图标并选择 <strong>Settings</strong>。</p>
+            </li>
+            <li class="step" id="step-2">
+              <h3>编辑 Custom instructions</h3>
+              <div class="step__tags"><span class="tag tag--verified">官方已核实</span></div>
+              <p>点击 <strong>Custom instructions</strong> 旁边的 <strong>Edit</strong>，写下你希望它长期遵守的软件偏好、文件路径或操作边界。OpenAI 官方给出的示例是：如果你更习惯用 Apple Mail 而不是 Gmail，可以直接写：</p>
+              <div class="say">
+                <div class="say__bar"><span>官方示例</span><button class="copy" type="button" data-copy="ci-official" hidden>复制</button></div>
+                <p class="say__text" id="ci-official">Use Apple Mail for email.</p>
+              </div>
+            </li>
+            <li class="step" id="step-3">
+              <h3>保持简短、分条书写</h3>
+              <div class="step__tags"><span class="tag tag--advice">本站建议</span></div>
+              <p>指令越具体、越短，越容易稳定遵循。每次只挑 3–5 条最常重复的规则，不必写成一整篇长文。</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="templates" aria-labelledby="templates-h">
+          <h2 id="templates-h">四套可复制模板</h2>
+          <p class="muted"><span class="tag tag--advice">本站建议</span> <span class="tag tag--untested">遵循度待实测</span> 以下模板为本站整理的常见写法，英文表达通常与官方示例风格更接近；你可以按需删改后合并粘贴。</p>
+
+          <h3>1. 安全护栏（推荐新手默认开启）</h3>
+          <p>明确哪些动作必须等你确认，减少误删、误发或误点终端命令的风险。</p>
+          <div class="say">
+            <div class="say__bar"><span>安全护栏模板</span><button class="copy" type="button" data-copy="ci-safe" hidden>复制</button></div>
+            <p class="say__text" id="ci-safe">Always ask before sending emails or messages, submitting forms, deleting files, running terminal commands, or making purchases. Prefer saving a copy before modifying an existing file.</p>
+            <p class="say__orig">中文版参考：发送邮件或消息、提交表单、删除文件、执行终端命令或付款前一律先征求确认；修改已有文件前优先另存副本。</p>
+          </div>
+
+          <h3>2. “只指不动”教练模式</h3>
+          <p>适合刚学专业软件或不想让 AI 直接乱点菜单时，让它默认先在屏幕上圈出位置。</p>
+          <div class="say">
+            <div class="say__bar"><span>教练模式模板</span><button class="copy" type="button" data-copy="ci-coach" hidden>复制</button></div>
+            <p class="say__text" id="ci-coach">By default, point to buttons or annotate on screen and wait for me to click. Only click or type for me when I explicitly say "do it for me" or "go ahead".</p>
+            <p class="say__orig">中文版参考：默认只在屏幕上指出按钮或标注位置并等待我操作；只有当我明确说“你帮我点”或“继续操作”时才代为点击和输入。</p>
+          </div>
+
+          <h3>3. 常用软件与导出目录</h3>
+          <p>把你常用的浏览器、邮箱、表格软件和保存目录提前写清，减少来回确认。按自己的系统把中括号内容替换掉。</p>
+          <div class="say">
+            <div class="say__bar"><span>默认环境模板</span><button class="copy" type="button" data-copy="ci-apps" hidden>复制</button></div>
+            <p class="say__text" id="ci-apps">Use [Apple Mail / Outlook] for email, [Safari / Chrome] for browsing, and [Numbers / Excel / Google Sheets] for spreadsheets. Save exported files to [Desktop/Reports] unless I specify another folder.</p>
+            <p class="say__orig">中文版参考：邮件用 [Apple Mail / Outlook]，浏览器用 [Safari / Chrome]，表格用 [Numbers / Excel / Google Sheets]。除非另有说明，导出文件统一保存到 [桌面/Reports]。</p>
+          </div>
+
+          <h3>4. 省额度精简工作流</h3>
+          <p>减少冗长的语音寒暄，让它在屏幕用简洁文字反馈，做完直接停下方便你静音。</p>
+          <div class="say">
+            <div class="say__bar"><span>省额度模板</span><button class="copy" type="button" data-copy="ci-concise" hidden>复制</button></div>
+            <p class="say__text" id="ci-concise">Keep responses brief and prefer short on-screen text over long spoken explanations. Stop promptly once the requested step is done so I can review.</p>
+            <p class="say__orig">中文版参考：回答尽量简短，优先用屏幕短文字而不是长篇语音解释；完成指定步骤后立即停下等我检查。</p>
+          </div>
+        </section>
+
+        <section id="speeds" aria-labelledby="speeds-h">
+          <h2 id="speeds-h">配合速度档位使用</h2>
+          <p><span class="tag tag--verified">官方已核实</span> <span class="tag tag--advice">本站建议</span></p>
+          <ul>
+            <li><strong>Action speed / Mouse speed（动作速度）：</strong>有 <code>Deliberate</code>（慢）、<code>Balanced</code>（默认）和 <code>Fast</code> 三档。刚配合新模板跑任务时，建议选 <strong>Deliberate</strong> 方便看清每一步；熟悉且低风险任务再切 <strong>Fast</strong>。调整动作速度不会改变模型速度。</li>
+            <li><strong>Model speed（模型速度）：</strong>全员默认 <code>Default</code>；仅 Pro 500 可切 <code>Fastest</code>，但付费 credits 消耗高达 Default 的 10 倍，且需等下次停止 Skydive 后才生效。日常绝大多数任务用 Default 即可。</li>
+          </ul>
+        </section>
+
+        <section id="cautions" aria-labelledby="cautions-h">
+          <h2 id="cautions-h">注意事项</h2>
+          <div class="callout">
+            <p><strong>自定义指令是“软引导”，不是绝对安全锁。</strong><span class="tag tag--advice">本站建议</span> 即使写明“禁止删除或发送”，模型仍可能误解界面或受屏幕上的恶意文字干扰。关键操作时仍要盯着屏幕，随时准备点 <strong>Stop</strong> 或在输入框外连按两次 <kbd>Esc</kbd>。详见<a href="./safety-and-privacy.html">安全、隐私与防提示注入</a>。</p>
+          </div>
+        </section>
+
+        <section id="untested" aria-labelledby="untested-h">
+          <h2 id="untested-h">待实测</h2>
+          <ul class="checklist">
+            <li><span>中文自定义指令与英文自定义指令在遵循稳定度上的差异</span><span class="tag tag--untested">待实测</span></li>
+            <li><span>自定义指令的字数上限以及修改后是否需要重启 Skydive 才生效</span><span class="tag tag--untested">待实测</span></li>
+          </ul>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">来源</h2>
+          <p class="muted">设置入口与官方示例核对于 2026-12-25；四套模板为本站整理建议。</p>
+          <ul class="sources">
+            <li>
+              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener" hreflang="en">OpenAI 帮助中心：Using Skydive on your Mac</a>
+              <span>Custom instructions 设置方法、Apple Mail 官方示例、Action speed 与 Model speed。</span>
+            </li>
+            <li>
+              <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener" hreflang="en">ChatGPT Learn：Skydive</a>
+              <span>Settings › Integrations › Skydive 路径、Windows 任务栏右键入口与速度生效时机。</span>
+            </li>
+          </ul>
+        </section>
+
+        <nav aria-label="继续阅读">
+          <div class="next">
+            <a href="./safety-and-privacy.html"><small>保护屏幕与账号</small><strong>安全、隐私与防提示注入</strong></a>
+            <a href="./cross-app-research.html"><small>试试高阶玩法</small><strong>跨应用收集资料到表格</strong></a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <p><strong>Skydive Wiki（非官方）</strong></p>
+        <p>本站与 OpenAI 无关联。ChatGPT 和 Skydive 是 OpenAI 的产品名称。内容仅供参考，请以 OpenAI 官方说明为准。</p>
+        <p>事实核对日期：2026-12-25</p>
+      </div>
+      <nav aria-label="页脚导航">
+        <h2>浏览</h2>
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#tasks">按任务找</a></li>
+          <li><a href="../index.html#facts">开始前要确认的事</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>语言</h2>
+        <ul>
+          <li><a href="../../en/cases/custom-instructions.html" hreflang="en" lang="en">English</a></li>
+          <li><a href="./custom-instructions.html" aria-current="page">中文</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

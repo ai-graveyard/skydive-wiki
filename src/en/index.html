@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ChatGPT Skydive for Mac: The Complete Guide | Skydive Wiki (Unofficial)</title>
-  <meta name="description" content="Check ChatGPT Skydive requirements, Mac permissions, shortcuts and usage limits. Browse examples, OpenAI sources and untested third-party alternatives." />
+  <title>ChatGPT Skydive Guide (Mac &amp; Windows) | Skydive Wiki (Unofficial)</title>
+  <meta name="description" content="Check ChatGPT Skydive requirements for Mac and Windows, permissions, shortcuts, usage limits and Holiday Promo. Browse examples, OpenAI sources and untested third-party alternatives." />
   <link rel="alternate" hreflang="en" href="./index.html" />
   <link rel="alternate" hreflang="zh-CN" href="../zh/index.html" />
   <meta property="og:type" content="website" />
@@ -42,7 +42,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
         <p class="hero__eyebrow">An unofficial guide to ChatGPT Skydive · Desktop voice control, not skydiving</p>
-        <h1 id="hero-title">Say it. Watch your Mac do it.</h1>
+        <h1 id="hero-title">Say it. Watch your desktop do it.</h1>
         <p class="hero__lead">
           Skydive is the computer-control feature in the ChatGPT desktop app for Mac (and, since 2026-12-18, Windows). You speak or type, and it watches your screen to click, type and move between apps. <strong>Everything you need to know about Skydive, in one place</strong>: who can use it, how to open and stop it, what it costs and what it can do — drawn from OpenAI’s own docs, with every source cited and anything untested marked.
         </p>
@@ -76,18 +76,27 @@
           <ul>
             <li><a href="#fact-access">Who can use it</a></li>
             <li><a href="#find">Where to open it</a></li>
-            <li><a href="./cases/first-launch.html">First-time setup</a></li>
+            <li><a href="./cases/first-launch.html">Mac &amp; Windows setup</a></li>
             <li><a href="#fact-permissions">Permissions</a></li>
             <li><a href="#fact-stop">How to stop it</a></li>
-            <li><a href="./cases/edit-a-slide-chart.html">Edit a slide chart with Skydive</a></li>
+            <li><a href="./cases/custom-instructions.html">Custom instructions</a></li>
+            <li><a href="./cases/safety-and-privacy.html">Safety &amp; prompt injection</a></li>
+            <li><a href="./cases/cross-app-research.html">Web to spreadsheet</a></li>
+            <li><a href="./cases/edit-a-slide-chart.html">Edit a slide chart</a></li>
             <li><a href="./cases/usage-and-credits.html">Usage and credits</a></li>
-            <li><a href="#fact-usage">Data and privacy</a></li>
             <li><a href="./cases/missing-from-sidebar.html">Can’t find it</a></li>
-            <li><a href="#tasks">What it can do</a></li>
-            <li><a href="#demo">Official demo</a></li>
             <li><a href="./open-source-alternatives.html">Open-source alternatives</a></li>
           </ul>
         </nav>
+
+        <aside class="updates" aria-label="Recent updates">
+          <p class="updates__title">Recent updates (as of 2026-12-25)</p>
+          <ul>
+            <li><time datetime="2026-12-25">2026-12-25</time><span>Added <strong>Windows setup &amp; shortcut</strong> details, <a href="./cases/custom-instructions.html">Custom instructions templates</a>, <a href="./cases/safety-and-privacy.html">Safety &amp; prompt injection</a>, and <a href="./cases/cross-app-research.html">Web-to-spreadsheet workflow</a>; refreshed open-source alternatives (Freefall v0.3.1, Opensky v0.9.x, plus <strong>DeskDive</strong>).</span></li>
+            <li><time datetime="2026-12-18">2026-12-18</time><span>OpenAI expanded Skydive to the <strong>Windows</strong> desktop app (Windows 10 2004+ / Windows 11), default shortcut <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd>.</span></li>
+            <li><time datetime="2027-01-02">Ends Jan 2</time><span><strong>Holiday Promo</strong> (1 hr/week free for Plus &amp; Business Standard) ends 2027-01-02 at 10:00 a.m. PT.</span></li>
+          </ul>
+        </aside>
       </div>
     </section>
 
@@ -141,7 +150,7 @@
           <h2 id="find-title">Look for this icon</h2>
           <div class="find__row">
             <svg class="glyph glyph--lg" viewBox="107 108 809 809" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M 603.735230 168.269149 C 672.363228 149.957148 748.612213 167.718147 802.444214 221.551147 C 856.279213 275.387146 874.038258 351.640144 855.726258 420.262146 L 855.726227 420.270050 C 905.904228 470.543049 928.643240 545.455070 908.939240 618.997070 C 889.237240 692.535072 832.083229 746.043070 763.494232 764.497070 L 763.494385 764.497162 C 745.042385 833.084160 691.538338 890.238155 617.996338 909.940155 C 544.460335 929.644155 469.542359 906.897155 419.266358 856.729156 L 419.266205 856.729126 C 350.638207 875.041126 274.389210 857.280098 220.555210 803.449096 C 166.722210 749.613098 148.959221 673.358146 167.272221 604.736145 L 167.272175 604.736114 C 117.097176 554.459114 94.357271 479.549080 114.060171 406.007080 C 133.763170 332.469078 190.920181 278.961080 259.506180 260.507080 L 259.506180 260.507110 C 277.959179 191.922111 331.461174 134.765120 405.005173 115.062121 C 478.547173 95.354721 553.457169 118.099125 603.735169 168.269123 L 603.735230 168.269149 Z M376.9266 449.1719A61.7136 61.7136 0 0 1 456.2294 372.9819L628.8486 432.9067A61.7136 61.7136 0 0 1 628.9554 549.4705L581.6157 566.0018Q568.2635 570.6644 564.6983 584.3506L552.0582 632.8744A61.7136 61.7136 0 0 1 433.2738 635.2071Z" /></svg>
-            <p>In the ChatGPT desktop app for Mac, Skydive sits at the bottom of the sidebar, next to your profile. After that you can also open it from the same icon in your Dock, or with your shortcut (<kbd>Control</kbd> + <kbd>Space</kbd> by default).</p>
+            <p>In the ChatGPT desktop app, Skydive sits at the bottom of the sidebar, next to your profile. You can also open it from your Mac Dock (or Windows taskbar), or press your shortcut: <kbd>Control</kbd> + <kbd>Space</kbd> on Mac, <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd> on Windows.</p>
           </div>
           <div class="find__tags">
             <span class="tag tag--asset">OpenAI icon</span>
@@ -165,14 +174,14 @@
         <div class="section__head">
           <p class="section__kicker">Start here · Four checks</p>
           <h2 id="facts-title">Check these four things first</h2>
-          <p>Checked against OpenAI’s own pages on 2026-12-23 (updated for Windows support and the Holiday Promo). Skydive is still rolling out, so go by what your app shows and OpenAI’s latest documentation.</p>
+          <p>Checked against OpenAI’s own pages on 2026-12-25 (updated with Windows setup &amp; shortcuts, safety guide and refreshed open-source alternatives). Skydive is still rolling out, so go by what your app shows and OpenAI’s latest documentation.</p>
         </div>
         <div class="facts">
           <article id="fact-access" class="fact">
             <span class="tag tag--verified">Verified</span>
             <h3>Who can use it</h3>
             <ul>
-              <li>ChatGPT desktop app for Mac (<strong>macOS 26 or later</strong>) or <strong>Windows</strong> (Windows 11, or Windows 10 version 2004 / build 19041 or later — added 2026-12-18).</li>
+              <li>ChatGPT desktop app for Mac (<strong>macOS 26 or later</strong>, Apple silicon) or <strong>Windows</strong> (Windows 11, or Windows 10 version 2004 / build 19041 or later — added 2026-12-18).</li>
               <li>Included with Pro 100, Pro 200 and Pro 500, except in the EEA, the UK and Switzerland.</li>
               <li>ChatGPT Business Premium seats can use it anywhere ChatGPT is available.</li>
               <li><strong>Holiday Promo (through 2027-01-02, 10:00 a.m. PT):</strong> Plus (outside the EEA, UK and Switzerland) and Business Standard seats get up to <strong>1 hour per week free</strong> at Default speed.</li>
@@ -185,11 +194,11 @@
             <span class="tag tag--verified">Verified</span>
             <h3>Permissions it needs</h3>
             <ul>
-              <li><strong>Screen Recording</strong>, so it can see your screen and find controls.</li>
-              <li><strong>Accessibility</strong>, or Device Control and Data Access, so it can click and type. The name depends on your macOS version.</li>
+              <li><strong>Screen Recording</strong>, so it can see your screen and find controls (required on Mac and Windows).</li>
+              <li><strong>Accessibility</strong>, or Device Control and Data Access (Mac), so it can click and type. The name depends on your macOS version.</li>
               <li><strong>Microphone</strong> (optional). Skip it if you’ll only type.</li>
             </ul>
-            <p>You can change these later in System Settings › Privacy &amp; Security. Full steps: <a href="./cases/first-launch.html">First launch</a>.</p>
+            <p>Change these later in macOS System Settings › Privacy &amp; Security, or via Windows Settings / the taskbar icon. Full steps: <a href="./cases/first-launch.html">First launch (Mac &amp; Windows)</a>.</p>
             <p class="fact__src">Sources: <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener">OpenAI Help Center</a>, <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener">ChatGPT Learn</a></p>
           </article>
           <article id="fact-stop" class="fact">
@@ -212,7 +221,7 @@
               <li>If safety checks flag a concern, a transcript, a text summary of the screen and a record of actions may be retained.</li>
               <li>Running out of allowance doesn’t stop a task; it can keep going on credits.</li>
             </ul>
-            <p>Hours per plan and how credits are charged: <a href="./cases/usage-and-credits.html">Usage, limits and credits</a>.</p>
+            <p>Hours per plan and credit rates: <a href="./cases/usage-and-credits.html">Usage, limits and credits</a>. Prompt-injection defenses and limits: <a href="./cases/safety-and-privacy.html">Safety &amp; privacy guide</a>.</p>
             <p class="fact__src">Sources: <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener">OpenAI Help Center</a>, <a href="https://openai.com/index/meet-skydive/" rel="noopener">Meet Skydive</a></p>
           </article>
         </div>
@@ -229,9 +238,9 @@
         <div class="tasks">
           <a class="task" href="#cat-setup">
             <span class="task__num">01</span>
-            <h3>Get set up</h3>
-            <p>Eligibility, the three macOS permissions, the shortcut, and what to do if you can’t find it.</p>
-            <span class="task__count">1 overview · 3 guides</span>
+            <h3>Setup, rules &amp; safety</h3>
+            <p>Mac &amp; Windows permissions, shortcuts, custom instructions, prompt-injection safety, usage and troubleshooting.</p>
+            <span class="task__count">1 overview · 5 guides</span>
           </a>
           <a class="task" href="#cat-learn">
             <span class="task__num">02</span>
@@ -243,7 +252,7 @@
             <span class="task__num">03</span>
             <h3>Docs &amp; slides</h3>
             <p>Charts, formatting, tables — for when you know the result but not the menus.</p>
-            <span class="task__count">1 case · 1 planned</span>
+            <span class="task__count">2 cases</span>
           </a>
           <a class="task" href="#cat-files">
             <span class="task__num">04</span>
@@ -260,8 +269,8 @@
           <a class="task" href="#cat-web">
             <span class="task__num">06</span>
             <h3>Web &amp; research</h3>
-            <p>Move between the browser and a document to collect and organize notes.</p>
-            <span class="task__count">1 planned</span>
+            <p>Move between the browser and a spreadsheet to collect, sort and refine live.</p>
+            <span class="task__count">1 case</span>
           </a>
         </div>
       </div>
@@ -302,10 +311,12 @@
         </div>
         <div class="library">
           <div id="cat-setup" class="library__group">
-            <div><h3>01 Get set up</h3><p>Eligibility, permissions, where to find it</p></div>
+            <div><h3>01 Setup, rules &amp; safety</h3><p>Eligibility, Mac &amp; Windows setup, templates and safety</p></div>
             <ul class="case-list">
               <li><a class="case-row" href="#facts"><span class="case-row__text"><span class="case-row__title">Four things to check before you start</span><span class="case-row__desc">Who can use it, permissions, how to stop, usage and data</span></span><span class="tag tag--verified">Verified</span><span class="case-row__arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg></span></a></li>
-              <li><a class="case-row" href="./cases/first-launch.html"><span class="case-row__text"><span class="case-row__title">First launch: permissions and shortcut</span><span class="case-row__desc">Five setup steps, and the difference between mute, stop, minimize and quit</span></span><span class="tag tag--verified">Verified</span><span class="case-row__arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg></span></a></li>
+              <li><a class="case-row" href="./cases/first-launch.html"><span class="case-row__text"><span class="case-row__title">First launch: Mac &amp; Windows permissions and shortcuts</span><span class="case-row__desc">Mac setup, Windows taskbar &amp; Ctrl+Shift+Space, and mute, stop, minimize vs quit</span></span><span class="tag tag--verified">Verified</span><span class="case-row__arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg></span></a></li>
+              <li><a class="case-row" href="./cases/custom-instructions.html"><span class="case-row__text"><span class="case-row__title">Custom instructions &amp; workflow templates</span><span class="case-row__desc">Four copyable presets for safety guardrails, coach mode, default apps and saving usage</span></span><span class="tag tag--advice">Our advice</span><span class="case-row__arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg></span></a></li>
+              <li><a class="case-row" href="./cases/safety-and-privacy.html"><span class="case-row__text"><span class="case-row__title">Safety, privacy &amp; prompt injection</span><span class="case-row__desc">Data retention, on-screen prompt injection, multi-monitor habits and when not to use Skydive</span></span><span class="tag tag--verified">Policy verified</span><span class="case-row__arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg></span></a></li>
               <li><a class="case-row" href="./cases/usage-and-credits.html"><span class="case-row__text"><span class="case-row__title">Usage, limits and credits</span><span class="case-row__desc">Weekly hours per plan, and how credits are charged after the limit</span></span><span class="tag tag--verified">Verified</span><span class="case-row__arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg></span></a></li>
               <li><a class="case-row" href="./cases/missing-from-sidebar.html"><span class="case-row__text"><span class="case-row__title">Skydive is missing from the sidebar</span><span class="case-row__desc">Five checks, in order</span></span><span class="tag tag--verified">Verified</span><span class="case-row__arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg></span></a></li>
             </ul>
@@ -320,7 +331,7 @@
             <div><h3>03 Docs &amp; slides</h3><p>Charts, formatting, tables</p></div>
             <ul class="case-list">
               <li><a class="case-row" href="./cases/edit-a-slide-chart.html"><span class="case-row__text"><span class="case-row__title">Change a chart in your slides</span><span class="case-row__desc">Have it point the way, or switch to a bar chart and move the legend</span></span><span class="tag tag--untested">Untested</span><span class="case-row__arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg></span></a></li>
-              <li><div class="case-row case-row--planned"><span class="case-row__text"><span class="case-row__title">Clean up a spreadsheet’s formatting</span></span><span class="tag tag--planned">Planned</span></div></li>
+              <li><a class="case-row" href="./cases/cross-app-research.html"><span class="case-row__text"><span class="case-row__title">Collect web info into a spreadsheet</span><span class="case-row__desc">Pull specs/prices from a browser into Excel, Numbers or Sheets and refine mid-run</span></span><span class="tag tag--untested">Untested</span><span class="case-row__arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg></span></a></li>
             </ul>
           </div>
           <div id="cat-files" class="library__group">
@@ -337,15 +348,15 @@
             </ul>
           </div>
           <div id="cat-web" class="library__group">
-            <div><h3>06 Web &amp; research</h3><p>Between the browser and a document</p></div>
+            <div><h3>06 Web &amp; research</h3><p>Between the browser and a spreadsheet</p></div>
             <ul class="case-list">
-              <li><div class="case-row case-row--planned"><span class="case-row__text"><span class="case-row__title">Collect notes from several web pages into a doc</span></span><span class="tag tag--planned">Planned</span></div></li>
+              <li><a class="case-row" href="./cases/cross-app-research.html"><span class="case-row__text"><span class="case-row__title">Collect web info into a spreadsheet</span><span class="case-row__desc">Side-by-side browser &amp; Excel / Numbers / Sheets workflow with live steering</span></span><span class="tag tag--untested">Untested</span><span class="case-row__arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg></span></a></li>
             </ul>
           </div>
           <div id="cat-alt" class="library__group">
             <div><h3>See also: open-source alternatives</h3><p>Third-party, not OpenAI</p></div>
             <ul class="case-list">
-              <li><a class="case-row" href="./open-source-alternatives.html"><span class="case-row__text"><span class="case-row__title">Freefall, localdive and Opensky compared</span><span class="case-row__desc">Options when you can’t use Skydive: who sees your screen, what stops a risky click, how to stop it</span></span><span class="tag tag--third">Third-party project</span><span class="case-row__arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg></span></a></li>
+              <li><a class="case-row" href="./open-source-alternatives.html"><span class="case-row__text"><span class="case-row__title">DeskDive, Freefall, localdive &amp; Opensky compared</span><span class="case-row__desc">Options when you can’t use Skydive: who sees your screen, what stops a risky click, how to stop it (updated 2026-12-25)</span></span><span class="tag tag--third">Third-party project</span><span class="case-row__arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg></span></a></li>
             </ul>
           </div>
         </div>
@@ -396,7 +407,7 @@
         <p><strong>Skydive Wiki (unofficial)</strong></p>
         <p>Not affiliated with OpenAI. ChatGPT and Skydive are OpenAI product names. For reference only — OpenAI’s documentation is the authority.</p>
         <p>Skydive icon and screenshot © OpenAI, used only to show where to find the feature.</p>
-        <p>Facts checked: 2026-12-23</p>
+        <p>Facts checked: 2026-12-25</p>
       </div>
       <nav aria-label="Footer">
         <h2>Browse</h2>
@@ -420,30 +431,28 @@
 
   <script type="application/json" id="search-index">
   [
-    {"title": "Where to find Skydive", "desc": "The icon next to your profile at the bottom of the sidebar, the same icon in the Dock, or Control + Space.", "cat": "Find it · Verified", "url": "#find", "keywords": "icon where open find sidebar dock shortcut missing launch"},
+    {"title": "Where to find Skydive", "desc": "The icon next to your profile at the bottom of the sidebar, Mac Dock / Windows taskbar, or Control + Space (Mac) / Ctrl + Shift + Space (Windows).", "cat": "Find it · Verified", "url": "#find", "keywords": "icon where open find sidebar dock taskbar shortcut missing launch ctrl shift space"},
     {"title": "Change a chart in your slides", "desc": "Have Skydive show you where to change the chart type, or switch it to a bar chart and move the legend.", "cat": "Case · Docs & slides", "url": "./cases/edit-a-slide-chart.html", "keywords": "slides presentation deck chart bar line legend keynote powerpoint google slides"},
+    {"title": "Collect web info into a spreadsheet", "desc": "Side-by-side browser & Excel / Numbers / Google Sheets workflow with mid-task steering and sorting.", "cat": "Case · Web & tables", "url": "./cases/cross-app-research.html", "keywords": "web research browser spreadsheet excel numbers google sheets table cross-app compare sort steer"},
+    {"title": "Custom instructions & workflow templates", "desc": "Four copyable Custom instructions presets: safety guardrails, coach mode, default apps & folders, and concise usage-saving rules.", "cat": "Guide · Setup & rules", "url": "./cases/custom-instructions.html", "keywords": "custom instructions templates presets prompt guardrails coach default apps folder action speed"},
+    {"title": "Safety, privacy & prompt injection", "desc": "Data retention policy, defending against on-screen prompt injection, multi-monitor habits, and when not to use Skydive.", "cat": "Guide · Setup & safety", "url": "./cases/safety-and-privacy.html", "keywords": "safety privacy prompt injection security multi-monitor figma anti-cheat games limits confidential"},
     {"title": "Case steps: ask where, then let it act", "desc": "Six steps with copyable prompts from OpenAI’s example.", "cat": "Case · Docs & slides", "url": "./cases/edit-a-slide-chart.html#steps", "keywords": "steps prompts what to say voice typing command d"},
     {"title": "Take over or stop", "desc": "Stop, Esc twice within a second, pausing with your mouse, and what may keep running.", "cat": "Case · Docs & slides", "url": "./cases/edit-a-slide-chart.html#stop", "keywords": "stop pause take over cancel escape esc interrupt"},
-    {"title": "Cautions", "desc": "It may start before you finish talking; the review pause covers only certain actions.", "cat": "Case · Docs & slides", "url": "./cases/edit-a-slide-chart.html#cautions", "keywords": "caution risk safety review pause privacy backup copy"},
-    {"title": "Who can use Skydive", "desc": "macOS 26+ or Windows 10 (2004+)/11; Pro (except EEA, UK, Switzerland); Business Premium; Holiday Promo for Plus & Business Standard through 2027-01-02.", "cat": "Before you start · Verified", "url": "#fact-access", "keywords": "eligibility plan subscription pro plus business premium standard region eea uk switzerland macos 26 windows 10 11 holiday promo free trial update availability"},
-    {"title": "Permissions it needs", "desc": "Screen Recording, Accessibility (or Device Control and Data Access), optional Microphone.", "cat": "Before you start · Verified", "url": "#fact-permissions", "keywords": "permissions screen recording accessibility microphone device control privacy security system settings"},
+    {"title": "Who can use Skydive", "desc": "macOS 26+ (Apple silicon) or Windows 10 (2004+)/11; Pro (except EEA, UK, Switzerland); Business Premium; Holiday Promo for Plus & Business Standard through 2027-01-02.", "cat": "Before you start · Verified", "url": "#fact-access", "keywords": "eligibility plan subscription pro plus business premium standard region eea uk switzerland macos 26 apple silicon windows 10 11 holiday promo free trial update availability"},
+    {"title": "Permissions it needs", "desc": "Screen Recording (Mac & Windows), Accessibility / Device Control (Mac), optional Microphone.", "cat": "Before you start · Verified", "url": "#fact-permissions", "keywords": "permissions screen recording accessibility microphone device control privacy security system settings windows"},
     {"title": "How to stop it", "desc": "Stop, or Esc twice within one second; it asks for review before certain actions.", "cat": "Before you start · Verified", "url": "#fact-stop", "keywords": "stop pause esc escape review delete send take over"},
     {"title": "Usage and data", "desc": "Shares allowance with ChatGPT Work and Codex; video and audio aren’t retained or used for training.", "cat": "Before you start · Verified", "url": "#fact-usage", "keywords": "usage limits allowance credits privacy data training retention listening codex"},
     {"title": "OpenAI launch livestream", "desc": "A real demo by OpenAI, 23:13, on YouTube.", "cat": "Real demo", "url": "#demo", "keywords": "video demo livestream recording youtube"},
     {"title": "What our labels mean", "desc": "Verified, our advice, illustration, untested and third-party.", "cat": "About this guide", "url": "#labels", "keywords": "labels illustration untested verified sources unofficial third-party"},
-    {"title": "Open-source alternatives", "desc": "Freefall, localdive and Opensky: platforms, where data goes, risky-action checks and how to stop them. Not tested by us.", "cat": "Third-party", "url": "./open-source-alternatives.html", "keywords": "open source alternative free opensky freefall localdive windows linux offline local ollama github not eligible region"},
-    {"title": "Freefall", "desc": "A macOS menu-bar app with Dry-run and Guide modes; Windows and Linux in preview.", "cat": "Third-party · Alternatives", "url": "./open-source-alternatives.html#freefall", "keywords": "freefall open source alternative mac dry-run guide mcp"},
-    {"title": "localdive", "desc": "Runs fully local by default; fixed rules gate risky actions.", "cat": "Third-party · Alternatives", "url": "./open-source-alternatives.html#localdive", "keywords": "localdive open source alternative local offline ollama privacy windows linux"},
-    {"title": "Opensky", "desc": "Installers for Mac, Windows and Linux; since 0.7.0, model actions ask first by default.", "cat": "Third-party · Alternatives", "url": "./open-source-alternatives.html#opensky", "keywords": "opensky open source alternative windows linux codex gemini live ollama whisper"},
-    {"title": "First launch: permissions and shortcut", "desc": "Five setup steps; mute, stop, minimize and quit; custom instructions and action speed.", "cat": "Guide · Get set up", "url": "./cases/first-launch.html", "keywords": "shortcut control space first launch setup install permissions mute microphone quit close minimize custom instructions action speed mouse speed input source conflict"},
-    {"title": "Skydive is missing from the sidebar", "desc": "Check device, plan and account, update the app, then quit and reopen.", "cat": "Guide · Get set up", "url": "./cases/missing-from-sidebar.html", "keywords": "missing not showing sidebar update install cannot find check for updates windows workspace"},
-    {"title": "Usage, limits and credits", "desc": "Weekly hours per plan; Holiday Promo (1 hr/week free for Plus & Business Standard through 2027-01-02); 50% pause; 50 credits/min after the limit.", "cat": "Guide · Get set up", "url": "./cases/usage-and-credits.html", "keywords": "usage limit allowance credits billing cost price hours weekly holiday promo plus business standard free trial out of usage automatic reload fastest pro 500"},
-    {"title": "Ask where a setting is", "desc": "Dark mode example: have it point on screen, then decide whether to click yourself.", "cat": "Case · Show me where", "url": "./cases/show-me-where.html", "keywords": "dark mode setting where show me learn tutorial layer masks"},
-    {"title": "Clean up a spreadsheet’s formatting", "desc": "", "cat": "Docs & slides", "url": "", "keywords": "spreadsheet excel numbers format table"},
-    {"title": "Tidy Downloads: move, don’t delete", "desc": "", "cat": "Files", "url": "", "keywords": "files finder downloads rename organize delete"},
-    {"title": "Organize your week’s calendar", "desc": "", "cat": "Calendar & email", "url": "", "keywords": "calendar schedule meeting events"},
-    {"title": "Draft an email and review it before sending", "desc": "", "cat": "Calendar & email", "url": "", "keywords": "email mail draft send"},
-    {"title": "Collect notes from several web pages into a doc", "desc": "", "cat": "Web & research", "url": "", "keywords": "browser web research notes safari chrome"}
+    {"title": "Open-source alternatives", "desc": "DeskDive, Freefall, localdive and Opensky: platforms, where data goes, risky-action checks and how to stop them. Updated 2026-12-25; not tested by us.", "cat": "Third-party", "url": "./open-source-alternatives.html", "keywords": "open source alternative free deskdive opensky freefall localdive windows linux offline local ollama github not eligible region"},
+    {"title": "DeskDive", "desc": "Single ~14–17 MB Rust binary across Linux, Mac (Apple & Intel) and Windows; physical-input confirm gate and MCP.", "cat": "Third-party · Alternatives", "url": "./open-source-alternatives.html#deskdive", "keywords": "deskdive rust open source alternative linux intel mac windows mcp confirm"},
+    {"title": "Freefall", "desc": "v0.3.1 adds password-manager blackouts and mandatory sensitive-action prompts; Dry-run and Guide modes; Windows/Linux previews.", "cat": "Third-party · Alternatives", "url": "./open-source-alternatives.html#freefall", "keywords": "freefall open source alternative mac dry-run guide mcp password blackout"},
+    {"title": "localdive", "desc": "v0.2.5 runs fully local by default (Ollama / Deixis); 127.0.0.1 control channel and fixed rules.", "cat": "Third-party · Alternatives", "url": "./open-source-alternatives.html#localdive", "keywords": "localdive open source alternative local offline ollama deixis privacy windows linux"},
+    {"title": "Opensky", "desc": "Cross-platform installers; v0.8–v0.9.x fixed Windows signing and added numbered UI controls plus local review.", "cat": "Third-party · Alternatives", "url": "./open-source-alternatives.html#opensky", "keywords": "opensky open source alternative windows linux codex gemini live ollama whisper"},
+    {"title": "First launch: Mac & Windows permissions and shortcuts", "desc": "Mac setup, Windows taskbar & Ctrl+Shift+Space; mute, stop, minimize and quit; custom instructions and action speed.", "cat": "Guide · Setup & rules", "url": "./cases/first-launch.html", "keywords": "shortcut control space ctrl shift space first launch setup install permissions windows mac taskbar mute microphone quit close minimize custom instructions action speed mouse speed input source conflict"},
+    {"title": "Skydive is missing from the sidebar", "desc": "Check device, plan and account, update the app, then quit and reopen.", "cat": "Guide · Setup & rules", "url": "./cases/missing-from-sidebar.html", "keywords": "missing not showing sidebar update install cannot find check for updates windows workspace"},
+    {"title": "Usage, limits and credits", "desc": "Weekly hours per plan; Holiday Promo (1 hr/week free for Plus & Business Standard through 2027-01-02); 50% pause; 50 credits/min after the limit.", "cat": "Guide · Setup & rules", "url": "./cases/usage-and-credits.html", "keywords": "usage limit allowance credits billing cost price hours weekly holiday promo plus business standard free trial out of usage automatic reload fastest pro 500"},
+    {"title": "Ask where a setting is", "desc": "Dark mode example: have it point on screen, then decide whether to click yourself.", "cat": "Case · Show me where", "url": "./cases/show-me-where.html", "keywords": "dark mode setting where show me learn tutorial layer masks"}
   ]
   </script>
   <script src="../assets/site.js" defer></script>

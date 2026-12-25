@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChatGPT Skydive Custom Instructions &amp; Workflow Templates | Skydive Wiki (Unofficial)</title>
+  <meta name="description" content="Configure ChatGPT Skydive’s Custom instructions once for preferred apps, export folders and safety guardrails. Includes four copyable templates and action-speed tips." />
+  <link rel="alternate" hreflang="en" href="./custom-instructions.html" />
+  <link rel="alternate" hreflang="zh-CN" href="../../zh/cases/custom-instructions.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Skydive Wiki" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Skydive Custom instructions &amp; workflow templates" />
+  <meta property="og:description" content="Set default apps, folders and guardrails once. Four copyable presets plus speed-setting tips." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="live" class="live" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="../index.html" aria-label="Skydive Wiki home (unofficial)">
+        <span class="brand__name">Skydive Wiki</span>
+        <span class="brand__note">Unofficial</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#find">Start here</a></li>
+          <li><a href="../index.html#tasks" aria-current="true">By task</a></li>
+          <li><a href="../index.html#demo">Demo</a></li>
+          <li><a href="../open-source-alternatives.html">Alternatives</a></li>
+        </ul>
+      </nav>
+      <a class="search-link" href="../index.html#search" aria-label="Search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.7 10.7 14 14"/></svg><span>Search</span></a>
+      <a class="lang-switch" href="../../zh/cases/custom-instructions.html" hreflang="zh-CN" lang="zh-CN" aria-label="阅读本页的中文版" title="阅读本页的中文版"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap case-hero">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#cat-setup">Get set up</a></li>
+          <li aria-current="page">Custom instructions &amp; templates</li>
+        </ol>
+      </nav>
+      <h1>Skydive Custom instructions &amp; templates</h1>
+      <p class="case-hero__lead">Stop repeating which email app you prefer, where exports belong, or when to pause. Put persistent rules into Custom instructions once so every session starts with your defaults.</p>
+      <div class="case-hero__tags">
+        <span class="tag tag--verified">Settings verified</span>
+        <span class="tag tag--advice">Templates are our advice</span>
+        <span class="tag tag--untested">Adherence untested</span>
+      </div>
+      <dl class="case-meta">
+        <div><dt>Task</dt><dd>Get set up</dd></div>
+        <div><dt>Platforms</dt><dd>Mac &amp; Windows</dd></div>
+        <div><dt>Risk</dt><dd>Low: workflow preferences</dd></div>
+        <div><dt>Facts checked</dt><dd>2026-12-25</dd></div>
+      </dl>
+    </div>
+
+    <div class="wrap case-layout">
+      <aside class="case-toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#where">Where to set them</a></li>
+          <li><a href="#templates">Four copyable templates</a></li>
+          <li><a href="#speeds">Pairing with speed settings</a></li>
+          <li><a href="#cautions">Cautions</a></li>
+          <li><a href="#untested">Not yet tested</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <details>
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#where">Where to set them</a></li>
+            <li><a href="#templates">Four copyable templates</a></li>
+            <li><a href="#speeds">Pairing with speed settings</a></li>
+            <li><a href="#cautions">Cautions</a></li>
+            <li><a href="#untested">Not yet tested</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <article class="prose">
+        <section id="where" aria-labelledby="where-h">
+          <h2 id="where-h">Where to set them</h2>
+          <ol class="steps">
+            <li class="step" id="step-1">
+              <h3>Open Skydive settings</h3>
+              <div class="step__tags"><span class="tag tag--verified">Verified</span></div>
+              <p>In the ChatGPT desktop app, go to <strong>Settings › Integrations › Skydive</strong>. On Windows, you can also right-click the Skydive icon on the taskbar and select <strong>Settings</strong>.</p>
+            </li>
+            <li class="step" id="step-2">
+              <h3>Edit Custom instructions</h3>
+              <div class="step__tags"><span class="tag tag--verified">Verified</span></div>
+              <p>Select <strong>Edit</strong> next to <strong>Custom instructions</strong> and enter your persistent preferences. OpenAI’s own example for preferring Apple Mail over Gmail:</p>
+              <div class="say">
+                <div class="say__bar"><span>OpenAI example</span><button class="copy" type="button" data-copy="ci-official" hidden>Copy</button></div>
+                <p class="say__text" id="ci-official">Use Apple Mail for email.</p>
+              </div>
+            </li>
+            <li class="step" id="step-3">
+              <h3>Keep rules short and concrete</h3>
+              <div class="step__tags"><span class="tag tag--advice">Our advice</span></div>
+              <p>Three to five short, specific sentences are easier to follow consistently than a long essay. Pick only the habits you would otherwise repeat every session.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="templates" aria-labelledby="templates-h">
+          <h2 id="templates-h">Four copyable templates</h2>
+          <p class="muted"><span class="tag tag--advice">Our advice</span> <span class="tag tag--untested">Untested</span> Mix and match the blocks that fit your workflow.</p>
+
+          <h3>1. Safe defaults (recommended for new users)</h3>
+          <p>Spells out high-impact boundaries before anything irreversible runs.</p>
+          <div class="say">
+            <div class="say__bar"><span>Safety guardrail preset</span><button class="copy" type="button" data-copy="ci-safe" hidden>Copy</button></div>
+            <p class="say__text" id="ci-safe">Always ask before sending emails or messages, submitting forms, deleting files, running terminal commands, or making purchases. Prefer saving a copy before modifying an existing file.</p>
+          </div>
+
+          <h3>2. Coach / guide-first mode</h3>
+          <p>Useful when learning unfamiliar software (such as video editors or design tools) so Skydive points first instead of clicking.</p>
+          <div class="say">
+            <div class="say__bar"><span>Coach preset</span><button class="copy" type="button" data-copy="ci-coach" hidden>Copy</button></div>
+            <p class="say__text" id="ci-coach">By default, point to buttons or annotate on screen and wait for me to click. Only click or type for me when I explicitly say "do it for me" or "go ahead".</p>
+          </div>
+
+          <h3>3. Preferred apps &amp; export folder</h3>
+          <p>Replace the bracketed choices with your actual tools and folder path.</p>
+          <div class="say">
+            <div class="say__bar"><span>Default apps preset</span><button class="copy" type="button" data-copy="ci-apps" hidden>Copy</button></div>
+            <p class="say__text" id="ci-apps">Use [Apple Mail / Outlook] for email, [Safari / Chrome] for browsing, and [Numbers / Excel / Google Sheets] for spreadsheets. Save exported files to [Desktop/Reports] unless I specify another folder.</p>
+          </div>
+
+          <h3>4. Usage-saving concise mode</h3>
+          <p>Reduces voice back-and-forth so sessions consume less of your shared allowance.</p>
+          <div class="say">
+            <div class="say__bar"><span>Concise preset</span><button class="copy" type="button" data-copy="ci-concise" hidden>Copy</button></div>
+            <p class="say__text" id="ci-concise">Keep responses brief and prefer short on-screen text over long spoken explanations. Stop promptly once the requested step is done so I can review.</p>
+          </div>
+        </section>
+
+        <section id="speeds" aria-labelledby="speeds-h">
+          <h2 id="speeds-h">Pairing with speed settings</h2>
+          <p><span class="tag tag--verified">Verified</span> <span class="tag tag--advice">Our advice</span></p>
+          <ul>
+            <li><strong>Action speed / Mouse speed:</strong> Choose between <code>Deliberate</code> (slower), <code>Balanced</code> (default) and <code>Fast</code>. Start on <strong>Deliberate</strong> while testing a new workflow so every click is easy to follow; changing Action speed does not change Model speed.</li>
+            <li><strong>Model speed:</strong> Everyone defaults to <code>Default</code>; only Pro 500 can switch to <code>Fastest</code>, which burns credits at 10× the rate and takes effect the next time you stop Skydive.</li>
+          </ul>
+        </section>
+
+        <section id="cautions" aria-labelledby="cautions-h">
+          <h2 id="cautions-h">Cautions</h2>
+          <div class="callout">
+            <p><strong>Custom instructions are soft guidance, not a hard security boundary.</strong><span class="tag tag--advice">Our advice</span> Even if you write “never delete or send”, a model can still misread a screen or be misled by malicious on-screen text. Keep watching during sensitive work and stay ready to select <strong>Stop</strong> or press <kbd>Esc</kbd> twice outside the text field. See <a href="./safety-and-privacy.html">Safety, privacy &amp; prompt injection</a>.</p>
+          </div>
+        </section>
+
+        <section id="untested" aria-labelledby="untested-h">
+          <h2 id="untested-h">Not yet tested</h2>
+          <ul class="checklist">
+            <li><span>How strictly Skydive follows custom safety instructions across different apps</span><span class="tag tag--untested">Untested</span></li>
+            <li><span>Character limit and whether edits apply immediately or on the next session</span><span class="tag tag--untested">Untested</span></li>
+          </ul>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">Sources</h2>
+          <p class="muted">Settings paths and official example checked on 2026-12-25; templates are our practical suggestions.</p>
+          <ul class="sources">
+            <li>
+              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener">OpenAI Help Center: Using Skydive on your Mac</a>
+              <span>Custom instructions setup, the Apple Mail example, Action speed and Model speed.</span>
+            </li>
+            <li>
+              <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener">ChatGPT Learn: Skydive</a>
+              <span>Settings › Integrations › Skydive path, Windows taskbar right-click access, and when Model speed applies.</span>
+            </li>
+          </ul>
+        </section>
+
+        <nav aria-label="Keep reading">
+          <div class="next">
+            <a href="./safety-and-privacy.html"><small>Protect your screen and accounts</small><strong>Safety, privacy &amp; prompt injection</strong></a>
+            <a href="./cross-app-research.html"><small>Try a multi-app workflow</small><strong>Collect web info into a spreadsheet</strong></a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <p><strong>Skydive Wiki (unofficial)</strong></p>
+        <p>Not affiliated with OpenAI. ChatGPT and Skydive are OpenAI product names. For reference only — OpenAI’s documentation is the authority.</p>
+        <p>Facts checked: 2026-12-25</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Browse</h2>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#tasks">By task</a></li>
+          <li><a href="../index.html#facts">Before you start</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Language</h2>
+        <ul>
+          <li><a href="./custom-instructions.html" aria-current="page">English</a></li>
+          <li><a href="../../zh/cases/custom-instructions.html" hreflang="zh-CN" lang="zh-CN">中文</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

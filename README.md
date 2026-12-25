@@ -1,13 +1,13 @@
 # Skydive Wiki (Unofficial)
 
-An unofficial, zero-dependency, bilingual (English / Simplified Chinese) guide to **ChatGPT Skydive** — OpenAI's Mac voice-control feature (not skydiving, and not affiliated with or endorsed by OpenAI).
+An unofficial, zero-dependency, bilingual (English / Simplified Chinese) guide to **ChatGPT Skydive** — OpenAI's desktop voice-control feature for Mac and Windows (not skydiving, and not affiliated with or endorsed by OpenAI).
 
-本站是 **ChatGPT Skydive** 的非官方双语（英文 / 简体中文）静态指南，介绍 Mac 语音操控能力、权限、快捷键、用量、任务案例与第三方开源替代方案，与 OpenAI 无关联。
+本站是 **ChatGPT Skydive** 的非官方双语（英文 / 简体中文）静态指南，介绍 Mac 与 Windows 桌面语音操控能力、权限、快捷键、用量、任务案例与第三方开源替代方案，与 OpenAI 无关联。
 
 ## Structure
 
-- `src/` — Source HTML (EN & ZH), CSS, JS, `llms.txt`, and static assets (`src/assets/official/` holds provenance notes in `SOURCES.md`, which is excluded from `dist/`).
-- `scripts/build.py` — Standard-library-only build script that generates `dist/` with canonical URLs, `hreflang`, Open Graph / Twitter metadata, JSON-LD (`WebSite` / `WebPage` / `BreadcrumbList`), `sitemap.xml`, `robots.txt`, `llms.txt`, `404.html`, and `_redirects`.
+- `src/` — Source HTML (EN & ZH), CSS (with automatic dark mode), JS (inline & modal search with CJK bigram fallback), `llms.txt`, `favicon.svg`, and static assets (`src/assets/official/` holds provenance notes in `SOURCES.md`, which is excluded from `dist/`).
+- `scripts/build.py` — Standard-library-only build & validation script that generates `dist/` with canonical URLs, `hreflang`, Open Graph / Twitter metadata, JSON-LD (`WebSite` + `SearchAction` / `FAQPage` / `TechArticle` / `HowTo` / `BreadcrumbList`), fingerprinted CSS/JS/search indices, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `404.html`, `_redirects`, and `_headers`, then validates links, anchors, and JSON-LD.
 - `dist/` — Generated static site output (gitignored) ready for Cloudflare Static Assets (`wrangler.jsonc`).
 - `aeo-monitor/` — Standard-library-only AEO monitoring toolkit (`monitor.py` and `prompts.json`) for crawler snapshots, API answer checks, manual check sheets, and Markdown reports.
 
@@ -26,7 +26,7 @@ Then open `http://localhost:8000/` (English) or `http://localhost:8000/zh/` (Sim
 
 ## AEO Monitor
 
-`aeo-monitor/monitor.py` covers all 14 published pages and 31 bilingual prompts:
+`aeo-monitor/monitor.py` covers all 20 published pages and 37 bilingual prompts:
 
 ```bash
 # Offline pipeline test (no API keys or network required)
@@ -36,8 +36,8 @@ python3 aeo-monitor/monitor.py --data /tmp/aeo-test report --reports /tmp/aeo-te
 # Live crawler snapshot (no API keys required)
 python3 aeo-monitor/monitor.py site
 
-# API checks (reads OPENAI_API_KEY / PERPLEXITY_API_KEY / GEMINI_API_KEY from env only)
-python3 aeo-monitor/monitor.py ask --engines openai,perplexity,gemini --samples 3
+# API checks (reads OPENAI_API_KEY / PERPLEXITY_API_KEY / GEMINI_API_KEY from env only; supports --concurrency and --resume)
+python3 aeo-monitor/monitor.py ask --engines openai,perplexity,gemini --samples 3 --resume
 
 # Generate manual check sheet (Doubao, Kimi, Yuanbao) and weekly dashboard CSV
 python3 aeo-monitor/monitor.py manual --engines doubao,kimi,yuanbao
@@ -57,9 +57,10 @@ npx wrangler deploy
 
 - Configure `http → https` and `www → apex` 301 redirects in Cloudflare and verify with `monitor.py site`.
 - Review `src/assets/official/SOURCES.md` against OpenAI's brand guidelines before formal publication.
-- Replace `untested` labels as scenarios are verified on a real Mac.
-- Write the 5 planned cases listed on the home pages (`case-row--planned`).
-- Run baseline AEO checks (`ask`, `manual`, and `dashboard.csv`) once deployed and API keys are configured.
+- Replace `untested` labels as scenarios are verified on a real Mac or Windows PC.
+- Write the remaining 3 planned cases listed on the home pages (`case-row--planned`).
+- Update or archive Holiday Promo mentions after 2027-01-02 10:00 a.m. PT (`scripts/build.py` warns automatically).
+- Run baseline AEO checks (`ask`, `manual`, and `dashboard.csv`) once API keys are configured.
 
 ## License
 

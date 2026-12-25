@@ -24,14 +24,17 @@ Examples
 """
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import csv
 import datetime as dt
 import hashlib
 import html
+import importlib.util
 import json
 import os
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -45,7 +48,9 @@ OWN_DOMAINS = ("skydive.wiki",)
 OWN_NAMES = ("skydive.wiki", "skydive wiki")
 # An answer that uses these words without mentioning ChatGPT/OpenAI is
 # probably about skydiving or the unrelated skydive.com agent platform.
-CONFUSION_TERMS = ("parachut", "freefall", "free fall", "dropzone", "drop zone",
+# Note: keep "free fall" (with space) rather than "freefall", which is the name
+# of the popular open-source Skydive alternative (walidboulanouar/freefall).
+CONFUSION_TERMS = ("parachut", "free fall", "dropzone", "drop zone",
                    "跳伞", "降落伞", "skydive.com", "getskydive")
 BROWSER_UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
@@ -61,22 +66,40 @@ AI_UAS = {
     "Bytespider": "Mozilla/5.0 (compatible; Bytespider; spider-feedback@bytedance.com)",
     "Baiduspider": "Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)",
 }
-PAGES = [
-    "/",
-    "/zh/",
-    "/en/cases/first-launch",
-    "/zh/cases/first-launch",
-    "/en/cases/missing-from-sidebar",
-    "/zh/cases/missing-from-sidebar",
-    "/en/cases/usage-and-credits",
-    "/zh/cases/usage-and-credits",
-    "/en/cases/show-me-where",
-    "/zh/cases/show-me-where",
-    "/en/cases/edit-a-slide-chart",
-    "/zh/cases/edit-a-slide-chart",
-    "/en/open-source-alternatives",
-    "/zh/open-source-alternatives",
-]
+def _load_public_pages():
+    build_py = ROOT.parent / "scripts" / "build.py"
+    if build_py.is_file():
+        spec = importlib.util.spec_from_file_location("_skydive_build", build_py)
+        if spec and spec.loader:
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            if hasattr(mod, "PUBLIC_PAGES"):
+                return list(mod.PUBLIC_PAGES)
+    return [
+        "/",
+        "/zh/",
+        "/en/cases/first-launch",
+        "/zh/cases/first-launch",
+        "/en/cases/missing-from-sidebar",
+        "/zh/cases/missing-from-sidebar",
+        "/en/cases/usage-and-credits",
+        "/zh/cases/usage-and-credits",
+        "/en/cases/show-me-where",
+        "/zh/cases/show-me-where",
+        "/en/cases/custom-instructions",
+        "/zh/cases/custom-instructions",
+        "/en/cases/safety-and-privacy",
+        "/zh/cases/safety-and-privacy",
+        "/en/cases/cross-app-research",
+        "/zh/cases/cross-app-research",
+        "/en/cases/edit-a-slide-chart",
+        "/zh/cases/edit-a-slide-chart",
+        "/en/open-source-alternatives",
+        "/zh/open-source-alternatives",
+    ]
+
+
+PAGES = _load_public_pages()
 REDIRECTS = {
     "http_to_https": ("http://skydive.wiki/", "https://skydive.wiki/"),
     "www_to_apex": ("https://www.skydive.wiki/", "https://skydive.wiki/"),
@@ -185,6 +208,10 @@ def cmd_site(args):
     llms = fetch(SITE + "/llms.txt")
     snap["files"]["llms.txt"] = {"status": llms["status"],
                                  "is_text": "text/plain" in (llms["headers"].get("Content-Type") or "")}
+    llms_full = fetch(SITE + "/llms-full.txt")
+    snap["files"]["llms-full.txt"] = {"status": llms_full["status"],
+                                      "is_text": "text/plain" in (llms_full["headers"].get("Content-Type") or ""),
+                                      "bytes": len(llms_full["body"])}
     for name, ua in AI_UAS.items():
         r = fetch(SITE + "/", ua=ua)
         snap["ai_access"][name] = r["status"]
@@ -197,7 +224,7 @@ def cmd_site(args):
     print(f"  home title: {snap['pages']['/'].get('title')}")
     print(f"  redirects not ok: {', '.join(bad) or 'none'}")
     print(f"  AI crawlers not getting 200: {', '.join(blocked) or 'none'}")
-    print(f"  llms.txt: {snap['files']['llms.txt']['status']}")
+    print(f"  llms.txt: {snap['files']['llms.txt']['status']} | llms-full.txt: {snap['files']['llms-full.txt']['status']}")
 
 
 # ---------- engines ----------
@@ -279,8 +306,8 @@ def _mock(engine, prompt):
             "https://flaviocopes.com/skydive/"]
     if h % 3 == 0:
         urls.append("https://skydive.wiki/en/cases/edit-a-slide-chart")
-    text = ("Skydive is a feature of the ChatGPT app for Mac that sees your screen. "
-            "Press Esc twice or select Stop. It is only available on Mac, not included with Plus; Pro required.")
+    text = ("Skydive is a feature of the ChatGPT desktop app for Mac and Windows (Windows 10/11) that sees your screen. "
+            "Press Esc twice or select Stop. Included with Pro and Business Premium, plus a Holiday Promo giving Plus 1 hour/week free.")
     if h % 5 == 0:
         text = "Skydiving means jumping with a parachute from a plane."
     if engine == "openai":
@@ -304,11 +331,17 @@ def evaluate(prompt, text, cites):
         return any(c["domain"] == d or c["domain"].endswith("." + d) for d in OWN_DOMAINS)
 
     groups = prompt.get("expect") or []
+    forbid = prompt.get("forbid") or []
+    accurate = None
+    if groups or forbid:
+        ok_expect = all(any(a.lower() in low for a in g) for g in groups) if groups else True
+        ok_forbid = not any(bad.lower() in low for bad in forbid)
+        accurate = ok_expect and ok_forbid
     return {
         "cited": any(own(c) for c in cites if c["kind"] == "shown"),
         "consulted": any(own(c) for c in cites),
         "mentioned": any(n in low for n in OWN_NAMES),
-        "accurate": all(any(a.lower() in low for a in g) for g in groups) if groups else None,
+        "accurate": accurate,
         "confused": any(t in low for t in CONFUSION_TERMS) and not ("chatgpt" in low or "openai" in low),
     }
 
@@ -334,30 +367,84 @@ def cmd_ask(args):
         sys.exit("no engine to run")
     out = Path(args.data) / "answers" / f"{args.date}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
-    total = len(prompts) * len(engines) * args.samples
+
+    completed = set()
+    if args.resume and out.exists():
+        for line in out.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                rec = json.loads(line)
+                if not rec.get("error"):
+                    completed.add((rec["engine"], rec["prompt_id"], rec["sample"]))
+            except (json.JSONDecodeError, KeyError):
+                continue
+
+    tasks = []
+    for p in prompts:
+        for name, fn in engines:
+            for sample in range(1, args.samples + 1):
+                if (name, p["id"], sample) in completed:
+                    continue
+                tasks.append((p, name, fn, sample))
+
+    total = len(tasks)
+    if completed:
+        print(f"resume: skipping {len(completed)} completed records, {total} remaining", flush=True)
+    if not total:
+        print(f"answers -> {out} (nothing to run)")
+        return
+
+    engine_locks = {name: threading.Lock() for name, _ in engines}
+    engine_last = {name: 0.0 for name, _ in engines}
+    write_lock = threading.Lock()
     done = errors = 0
+
+    def run_one(task):
+        p, name, fn, sample = task
+        with engine_locks[name]:
+            if not args.mock and args.pause > 0:
+                wait = args.pause - (time.monotonic() - engine_last[name])
+                if wait > 0:
+                    time.sleep(wait)
+            started = time.time()
+            rec = {"date": args.date, "engine": name, "prompt_id": p["id"], "lang": p["lang"],
+                   "intent": p.get("intent"), "sample": sample, "prompt": p["prompt"],
+                   "asked_at": dt.datetime.now().astimezone().isoformat(timespec="seconds")}
+            try:
+                res = fn(p["prompt"], args.mock)
+                rec.update(res, eval=evaluate(p, res["text"], res["citations"]), error=None)
+            except Exception as e:  # keep the run going; the error is recorded
+                rec.update(model=None, text="", citations=[], searched=False, eval=None, error=str(e))
+            rec["latency_s"] = round(time.time() - started, 1)
+            engine_last[name] = time.monotonic()
+            return rec
+
+    workers = max(1, min(args.concurrency, len(engines) if not args.mock else args.concurrency))
     with out.open("a", encoding="utf-8") as f:
-        for p in prompts:
-            for name, fn in engines:
-                for sample in range(1, args.samples + 1):
-                    rec = {"date": args.date, "engine": name, "prompt_id": p["id"], "lang": p["lang"],
-                           "intent": p.get("intent"), "sample": sample, "prompt": p["prompt"],
-                           "asked_at": dt.datetime.now().astimezone().isoformat(timespec="seconds")}
-                    started = time.time()
-                    try:
-                        res = fn(p["prompt"], args.mock)
-                        rec.update(res, eval=evaluate(p, res["text"], res["citations"]), error=None)
-                    except Exception as e:  # keep the run going; the error is recorded
-                        rec.update(model=None, text="", citations=[], searched=False, eval=None, error=str(e))
-                        errors += 1
-                    rec["latency_s"] = round(time.time() - started, 1)
-                    f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-                    f.flush()
-                    done += 1
-                    mark = "E" if rec["error"] else ("C" if rec["eval"]["cited"] else ".")
-                    print(f"[{done}/{total}] {name:<10} {p['id']:<16} #{sample} {mark}", flush=True)
-                    if not args.mock:
-                        time.sleep(args.pause)
+        if workers == 1:
+            for task in tasks:
+                rec = run_one(task)
+                if rec["error"]:
+                    errors += 1
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                f.flush()
+                done += 1
+                mark = "E" if rec["error"] else ("C" if rec["eval"]["cited"] else ".")
+                print(f"[{done}/{total}] {rec['engine']:<10} {rec['prompt_id']:<16} #{rec['sample']} {mark}", flush=True)
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                futs = [pool.submit(run_one, t) for t in tasks]
+                for fut in as_completed(futs):
+                    rec = fut.result()
+                    with write_lock:
+                        if rec["error"]:
+                            errors += 1
+                        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                        f.flush()
+                        done += 1
+                        mark = "E" if rec["error"] else ("C" if rec["eval"]["cited"] else ".")
+                        print(f"[{done}/{total}] {rec['engine']:<10} {rec['prompt_id']:<16} #{rec['sample']} {mark}", flush=True)
     print(f"answers -> {out} ({errors} errors)")
 
 
@@ -441,6 +528,30 @@ def cmd_report(args):
                     len(rs) - len(ok)))
         lines.append("")
 
+        if len(runs) >= 2:
+            prev_date, prev = list(runs.items())[-2]
+            latest_date, latest = list(runs.items())[-1]
+            lines += [f"### 趋势对比（{prev_date} → {latest_date}）", "",
+                      "| 引擎 | 展示引用变化 | 关键事实正确变化 |", "|---|---|---|"]
+            all_engines = sorted({r["engine"] for r in prev + latest})
+            for eng in all_engines:
+                def _rate(recs, key, only_non_none=False):
+                    ok_r = [r for r in recs if r["engine"] == eng and not r["error"]]
+                    if only_non_none:
+                        ok_r = [r for r in ok_r if r["eval"][key] is not None]
+                    return None if not ok_r else 100.0 * sum(r["eval"][key] for r in ok_r) / len(ok_r)
+
+                def _delta(a, b):
+                    if a is None or b is None:
+                        return "–"
+                    diff = b - a
+                    sign = "+" if diff > 0 else ""
+                    return f"{a:.0f}% → {b:.0f}% ({sign}{diff:.0f}pp)"
+
+                lines.append(f"| {eng} | {_delta(_rate(prev, 'cited'), _rate(latest, 'cited'))} | "
+                             f"{_delta(_rate(prev, 'accurate', True), _rate(latest, 'accurate', True))} |")
+            lines.append("")
+
         latest_date, latest = list(runs.items())[-1]
         ok = [r for r in latest if not r["error"]]
         domains = Counter()
@@ -514,20 +625,22 @@ def cmd_report(args):
     if not snaps:
         lines += ["还没有快照。", ""]
     else:
-        lines += ["| 日期 | 首页标题 | http→https | www→主域 | 案例页结构化数据 | og:image | llms.txt | AI 爬虫非 200 |",
-                  "|---|---|---|---|---|---|---|---|"]
+        lines += ["| 日期 | 首页标题 | http→https | www→主域 | 案例页结构化数据 | og:image | llms.txt | llms-full.txt | AI 爬虫非 200 |",
+                  "|---|---|---|---|---|---|---|---|---|"]
         for s in snaps:
             snap = json.loads(s.read_text())
             home = snap["pages"].get("/", {})
             case = snap["pages"].get("/en/cases/edit-a-slide-chart", {})
             blocked = [k for k, v in snap["ai_access"].items() if v != 200]
-            lines.append("| {} | {} | {} | {} | {} | {} | {} | {} |".format(
-                snap["date"], home.get("title"),
+            llms_full_status = (snap["files"].get("llms-full.txt") or {}).get("status", "–")
+            title = (home.get("title") or "").replace("|", r"\|")
+            lines.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
+                snap["date"], title,
                 "✓" if snap["redirects"]["http_to_https"]["ok"] else "✗",
                 "✓" if snap["redirects"]["www_to_apex"]["ok"] else "✗",
                 ", ".join(case.get("ld_types") or []) or "无",
                 "✓" if home.get("og_image") else "✗",
-                snap["files"]["llms.txt"]["status"], ", ".join(blocked) or "无"))
+                snap["files"]["llms.txt"]["status"], llms_full_status, ", ".join(blocked) or "无"))
         lines.append("")
 
     out = Path(args.reports) / f"report-{args.date}.md"
@@ -547,7 +660,9 @@ def main():
     a.add_argument("--engines", default="openai,perplexity,gemini")
     a.add_argument("--samples", type=int, default=3, help="answers per prompt per engine")
     a.add_argument("--prompts", default="all", help="all, en, zh, or comma-separated prompt ids")
-    a.add_argument("--pause", type=float, default=1.0, help="seconds between API calls")
+    a.add_argument("--pause", type=float, default=1.0, help="seconds between API calls per engine")
+    a.add_argument("--concurrency", type=int, default=3, help="max parallel engine workers")
+    a.add_argument("--resume", action="store_true", help="skip prompt/engine/sample records already completed for this date")
     a.add_argument("--mock", action="store_true", help="offline test with fake provider payloads")
     a.set_defaults(fn=cmd_ask)
     m = sub.add_parser("manual", help="create hand-check and dashboard sheets")

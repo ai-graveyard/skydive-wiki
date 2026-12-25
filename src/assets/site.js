@@ -29,7 +29,13 @@
       copy: "复制", copiedShort: "已复制",
       none: "没有找到匹配的内容。可以换个说法，例如“权限”“停止”“图表”。",
       found: function (n) { return "找到 " + n + " 条结果"; },
-      planned: "规划中"
+      planned: "规划中",
+      searchTitle: "搜索全站指南",
+      searchPlaceholder: "搜索任务、权限、快捷键或问题",
+      searchBtn: "搜索",
+      close: "关闭搜索",
+      tryLabel: "试试",
+      chips: ["权限", "停止", "图表", "用量"]
     },
     en: {
       play: "Play illustration", pause: "Pause illustration",
@@ -37,7 +43,13 @@
       copy: "Copy", copiedShort: "Copied",
       none: "No matches. Try another word, such as “permissions”, “stop” or “chart”.",
       found: function (n) { return n + (n === 1 ? " result" : " results"); },
-      planned: "Planned"
+      planned: "Planned",
+      searchTitle: "Search Skydive Wiki",
+      searchPlaceholder: "Search tasks, permissions, shortcuts or issues",
+      searchBtn: "Search",
+      close: "Close search",
+      tryLabel: "Try",
+      chips: ["permissions", "stop", "chart", "usage"]
     }
   }[lang];
 
@@ -220,18 +232,7 @@
     select(list.children[0], buttons[0]);
   });
 
-  /* Site search (client-side; index lives in the page as JSON so it works from file://) */
-  var form = doc.getElementById("site-search");
-  var indexEl = doc.getElementById("search-index");
-  if (!form || !indexEl) return;
-
-  var input = form.querySelector("input[type=search]");
-  var box = doc.getElementById("search-results");
-  var status = box.querySelector(".search-results__status");
-  var list = box.querySelector("ol");
-  var index = [];
-  try { index = JSON.parse(indexEl.textContent); } catch (err) { return; }
-
+  /* Site search (shared engine: inline on home, native <dialog> modal on subpages) */
   function norm(s) { return (s || "").toLowerCase().normalize("NFKC"); }
 
   function escapeHtml(s) {
@@ -241,55 +242,114 @@
   }
 
   function highlight(text, pattern) {
+    if (!pattern) return escapeHtml(text);
     // Match original text only. Escape each piece before adding markup.
     return text.split(pattern).map(function (part, i) {
       return i % 2 ? "<mark>" + escapeHtml(part) + "</mark>" : escapeHtml(part);
     }).join("");
   }
 
-  function search(terms) {
-    return index
-      .map(function (item) {
-        var title = norm(item.title);
-        var hay = title + " " + norm(item.desc) + " " + norm(item.keywords) + " " + norm(item.cat);
-        var score = 0;
-        for (var i = 0; i < terms.length; i++) {
-          if (hay.indexOf(terms[i]) === -1) return null;
-          score += title.indexOf(terms[i]) !== -1 ? 3 : 1;
-        }
-        if (item.url) score += 1;
-        return { item: item, score: score };
-      })
-      .filter(Boolean)
-      .sort(function (a, b) { return b.score - a.score; })
-      .map(function (r) { return r.item; });
-  }
-
-  function render(q) {
-    window.clearTimeout(timer);
-    var query = q.trim();
-    if (!query) { box.hidden = true; list.innerHTML = ""; return; }
-    // Accept Mac key symbols and spacing variants of the default shortcut.
-    var words = norm(query).replace(/(?:\b(?:control|ctrl)|⌃)\s*(?:\+\s*)?(?:space(?:bar)?\b|空格键?)/g, " control space ");
-    // Separate brand names from adjacent Chinese text, e.g. "Skydive权限" or "找不到Skydive".
-    words = words.replace(/\b(chatgpt|skydive|wiki)\b/g, " $1 ");
+  function tokenizeQuery(query) {
+    // Match the shortcuts as written on the Mac and Windows guides.
+    var words = norm(query).replace(
+      /(?:\b(?:control|ctrl)|⌃)\s*(?:\+\s*)?(?:(shift|⇧)\s*(?:\+\s*)?)?(?:space(?:bar)?\b|空格键?)/g,
+      function (_, shift) { return shift ? " ctrl shift space " : " control space "; }
+    );
+    // Separate brand names and ASCII runs from adjacent Chinese text, e.g. "Skydive权限" or "找不到Skydive".
+    words = words.replace(/([\u4e00-\u9fff])([a-z0-9]+)/g, "$1 $2").replace(/([a-z0-9]+)([\u4e00-\u9fff])/g, "$1 $2");
+    words = words.replace(/[？?！!，,。、：:；;（）()]+/g, " ");
     var terms = Array.from(new Set(words.split(/\s+/).filter(Boolean)));
     var topic = terms.filter(function (t) { return !/^(chatgpt|skydive|wiki)$/.test(t); });
-    // Product names are optional in a topic query such as "Skydive permissions".
-    var results = search(topic.length ? topic : ["skydive"]);
+    return { terms: terms, topic: topic.length ? topic : ["skydive"] };
+  }
+
+  function cjkBigrams(terms) {
+    var grams = [];
+    terms.forEach(function (t) {
+      if (/^[\u4e00-\u9fff]{3,}$/.test(t)) {
+        for (var i = 0; i < t.length - 1; i++) grams.push(t.slice(i, i + 2));
+      } else {
+        grams.push(t);
+      }
+    });
+    return Array.from(new Set(grams));
+  }
+
+  function runSearch(index, query) {
+    var parsed = tokenizeQuery(query);
+    if (!parsed.terms.length) return { results: [], terms: [] };
+    function exact(terms) {
+      return index
+        .map(function (item) {
+          var title = norm(item.title);
+          var hay = title + " " + norm(item.desc) + " " + norm(item.keywords) + " " + norm(item.cat);
+          var score = 0;
+          for (var i = 0; i < terms.length; i++) {
+            if (hay.indexOf(terms[i]) === -1) return null;
+            score += title.indexOf(terms[i]) !== -1 ? 3 : 1;
+          }
+          if (item.url) score += 1;
+          return { item: item, score: score };
+        })
+        .filter(Boolean)
+        .sort(function (a, b) { return b.score - a.score; })
+        .map(function (r) { return r.item; });
+    }
+
+    var results = exact(parsed.topic);
+    var matchTerms = parsed.terms;
     if (!results.length) {
+      var hasLongCjk = parsed.topic.some(function (t) { return /[\u4e00-\u9fff]{3,}/.test(t); });
+      var stopRe = /^(怎么|如何|什么|为什么|可以|能不能|请问|一下|怎么用)$/;
+      var rawTokens = hasLongCjk ? cjkBigrams(parsed.topic) : parsed.topic;
+      var filtered = rawTokens.filter(function (t) { return !stopRe.test(t); });
+      var tokens = filtered.length ? filtered : rawTokens;
+      if (hasLongCjk || tokens.length >= 2) {
+        var minHits = hasLongCjk && tokens.length >= 4 ? 2 : 1;
+        results = index
+          .map(function (item) {
+            var title = norm(item.title);
+            var hay = title + " " + norm(item.desc) + " " + norm(item.keywords) + " " + norm(item.cat);
+            var hits = 0;
+            var score = 0;
+            for (var i = 0; i < tokens.length; i++) {
+              if (hay.indexOf(tokens[i]) !== -1) {
+                hits++;
+                score += title.indexOf(tokens[i]) !== -1 ? 3 : 1;
+              }
+            }
+            if (hits < minHits) return null;
+            if (item.url) score += 1;
+            return { item: item, score: score + hits * 2 };
+          })
+          .filter(Boolean)
+          .sort(function (a, b) { return b.score - a.score; })
+          .map(function (r) { return r.item; });
+        matchTerms = Array.from(new Set(parsed.terms.concat(tokens)));
+      }
+    }
+    return { results: results, terms: matchTerms };
+  }
+
+  function renderResults(index, q, box, status, list) {
+    var query = q.trim();
+    if (!query) { box.hidden = true; list.innerHTML = ""; return; }
+    var hit = runSearch(index, query);
+    if (!hit.results.length) {
       box.hidden = false;
       status.textContent = T.none;
       list.innerHTML = "";
       return;
     }
-    var alternatives = terms.sort(function (a, b) { return b.length - a.length; })
+    var alternatives = hit.terms
+      .filter(Boolean)
+      .sort(function (a, b) { return b.length - a.length; })
       .map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
-    var pattern = new RegExp("(" + alternatives.join("|") + ")", "gi");
+    var pattern = alternatives.length ? new RegExp("(" + alternatives.join("|") + ")", "gi") : null;
     box.hidden = false;
-    status.textContent = T.found(results.length);
-    list.innerHTML = results.map(function (r) {
-      var meta = escapeHtml(r.cat) + " · " + highlight(r.desc, pattern);
+    status.textContent = T.found(hit.results.length);
+    list.innerHTML = hit.results.map(function (r) {
+      var meta = escapeHtml(r.cat) + (r.desc ? " · " + highlight(r.desc, pattern) : "");
       var badge = r.url ? "" : '<span class="tag tag--planned">' + T.planned + "</span>";
       var inner = '<span class="result__title">' + highlight(r.title, pattern) + "</span>" + badge +
         '<span class="result__meta">' + meta + "</span>";
@@ -299,116 +359,253 @@
     }).join("");
   }
 
-  // Keep shared links in sync with submitted searches, without putting drafts in the URL.
-  function updateSearchUrl(query) {
-    var url = new URL(window.location.href);
-    if (!query && !url.searchParams.has("q")) return;
-    if (query) url.searchParams.set("q", query);
-    else url.searchParams.delete("q");
-    url.hash = "";
-    try { history.replaceState(history.state, "", url); } catch (err) { /* file:// may refuse */ }
+  var form = doc.getElementById("site-search");
+  var indexEl = doc.getElementById("search-index");
+
+  if (form && indexEl) {
+    var input = form.querySelector("input[type=search]");
+    var box = doc.getElementById("search-results");
+    var status = box.querySelector(".search-results__status");
+    var list = box.querySelector("ol");
+    var index = [];
+    try { index = JSON.parse(indexEl.textContent); } catch (err) { return; }
+
+    function render(q) {
+      window.clearTimeout(timer);
+      renderResults(index, q, box, status, list);
+    }
+
+    // Keep shared links in sync with submitted searches, without putting drafts in the URL.
+    function updateSearchUrl(query) {
+      var url = new URL(window.location.href);
+      if (!query && !url.searchParams.has("q")) return;
+      if (query) url.searchParams.set("q", query);
+      else url.searchParams.delete("q");
+      url.hash = "";
+      try { history.replaceState(history.state, "", url); } catch (err) { /* file:// may refuse */ }
+    }
+
+    var timer;
+    input.addEventListener("input", function () {
+      updateSearchUrl("");
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () { render(input.value); }, 120);
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      scrollRun++;
+      render(input.value);
+      updateSearchUrl(input.value.trim());
+      var first = list.querySelector("a");
+      if (first) first.focus();
+    });
+
+    Array.prototype.forEach.call(doc.querySelectorAll("[data-query]"), function (b) {
+      b.hidden = false;
+      b.addEventListener("click", function () {
+        input.value = b.getAttribute("data-query");
+        updateSearchUrl(input.value);
+        render(input.value);
+        input.focus();
+      });
+    });
+
+    doc.addEventListener("keydown", function (e) {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      var tag = (doc.activeElement && doc.activeElement.tagName) || "";
+      if (/INPUT|TEXTAREA|SELECT/.test(tag) || (doc.activeElement && doc.activeElement.isContentEditable)) return;
+      e.preventDefault();
+      focusSearch(true);
+    });
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    // Centre the search box in the area below the sticky header.
+    function scrollToSearch(animate) {
+      var root = doc.documentElement;
+      var pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      // The form includes the results, which can be taller than the viewport.
+      var rect = input.getBoundingClientRect();
+      var from = window.scrollY;
+      var max = root.scrollHeight - window.innerHeight;
+      var to = Math.max(0, Math.min(max, from + rect.top + rect.height / 2 - (pad + window.innerHeight) / 2));
+      var distance = to - from;
+      var run = ++scrollRun;
+      if (!animate || reduceMotion || Math.abs(distance) < 2) {
+        window.scrollTo({ top: to, behavior: "instant" });
+        return;
+      }
+      var duration = Math.min(900, Math.max(350, Math.abs(distance) * 0.4));
+      var start = null;
+      function stop() { scrollRun++; }
+      function cleanup() {
+        window.removeEventListener("wheel", stop);
+        window.removeEventListener("touchstart", stop);
+      }
+      window.addEventListener("wheel", stop, { passive: true });
+      window.addEventListener("touchstart", stop, { passive: true });
+      function step(now) {
+        if (run !== scrollRun) return cleanup();
+        if (start === null) start = now;
+        var t = Math.min(1, (now - start) / duration);
+        // "instant" overrides the stylesheet's scroll-behavior: smooth on every frame.
+        window.scrollTo({ top: from + distance * easeInOutCubic(t), behavior: "instant" });
+        if (t < 1) window.requestAnimationFrame(step);
+        else cleanup();
+      }
+      window.requestAnimationFrame(step);
+    }
+
+    function focusSearch(animate) {
+      input.focus({ preventScroll: true });
+      scrollToSearch(animate);
+    }
+
+    Array.prototype.forEach.call(doc.querySelectorAll(".search-link"), function (a) {
+      a.addEventListener("click", function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        focusSearch(true);
+      });
+    });
+
+    // Keep the static directory available until search is ready.
+    var fallback = doc.getElementById("search-fallback");
+    if (fallback) fallback.hidden = true;
+    form.hidden = false;
+
+    var initial = new URLSearchParams(window.location.search).get("q");
+    if (initial) { input.value = initial; render(initial); }
+    function followSearchAnchor() {
+      if (window.location.hash === "#search") focusSearch(false);
+    }
+    window.addEventListener("hashchange", followSearchAnchor);
+    // Let native fragment navigation finish before moving focus into the field.
+    window.addEventListener("load", function () {
+      if (window.location.hash === "#search") window.requestAnimationFrame(followSearchAnchor);
+    }, { once: true });
+    return;
   }
 
-  var timer;
-  input.addEventListener("input", function () {
-    updateSearchUrl("");
-    window.clearTimeout(timer);
-    timer = window.setTimeout(function () { render(input.value); }, 120);
-  });
+  /* Subpages: native <dialog> instant search backed by fingerprinted /assets/search-*.json */
+  var indexMeta = doc.querySelector('meta[name="search-index"]');
+  var searchLinks = doc.querySelectorAll(".search-link");
+  if (!indexMeta || !searchLinks.length || typeof HTMLDialogElement === "undefined" || !window.fetch) return;
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    scrollRun++;
-    render(input.value);
-    updateSearchUrl(input.value.trim());
-    var first = list.querySelector("a");
-    if (first) first.focus();
-  });
+  var modalIndex = null;
+  var modalLoading = false;
+  var modalEl = null;
+  var modalInput = null;
+  var modalBox = null;
+  var modalStatus = null;
+  var modalList = null;
+  var modalTimer;
 
-  Array.prototype.forEach.call(doc.querySelectorAll("[data-query]"), function (b) {
-    b.hidden = false;
-    b.addEventListener("click", function () {
-      input.value = b.getAttribute("data-query");
-      updateSearchUrl(input.value);
-      render(input.value);
-      input.focus();
+  function ensureModal() {
+    if (modalEl) return modalEl;
+    modalEl = doc.createElement("dialog");
+    modalEl.className = "search-modal";
+    modalEl.setAttribute("aria-label", T.searchTitle);
+    var chips = T.chips.map(function (c) {
+      return '<button type="button" data-modal-query="' + escapeHtml(c) + '">' + escapeHtml(c) + "</button>";
+    }).join(" ");
+    modalEl.innerHTML =
+      '<div class="search-modal__inner">' +
+        '<div class="search-modal__head">' +
+          "<strong>" + escapeHtml(T.searchTitle) + "</strong>" +
+          '<button type="button" class="search-modal__close" aria-label="' + escapeHtml(T.close) + '">&times;</button>' +
+        "</div>" +
+        '<form class="search" role="search">' +
+          '<div class="search__field">' +
+            '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>' +
+            '<input type="search" autocomplete="off" placeholder="' + escapeHtml(T.searchPlaceholder) + '" aria-label="' + escapeHtml(T.searchTitle) + '" />' +
+            '<button type="submit">' + escapeHtml(T.searchBtn) + "</button>" +
+          "</div>" +
+          '<p class="search__hint">' + escapeHtml(T.tryLabel) + " " + chips + "</p>" +
+          '<div class="search-results" hidden><p class="search-results__status" role="status"></p><ol></ol></div>' +
+        "</form>" +
+      "</div>";
+    doc.body.appendChild(modalEl);
+
+    var mForm = modalEl.querySelector("form");
+    modalInput = modalEl.querySelector("input[type=search]");
+    modalBox = modalEl.querySelector(".search-results");
+    modalStatus = modalBox.querySelector(".search-results__status");
+    modalList = modalBox.querySelector("ol");
+
+    modalEl.querySelector(".search-modal__close").addEventListener("click", function () { modalEl.close(); });
+    modalEl.addEventListener("click", function (e) { if (e.target === modalEl) modalEl.close(); });
+    // A fragment jump in the current document does not unload the dialog.
+    modalList.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      if (e.target.closest("a[href]")) modalEl.close();
+    });
+    modalInput.addEventListener("input", function () {
+      window.clearTimeout(modalTimer);
+      modalTimer = window.setTimeout(function () {
+        if (modalIndex) renderResults(modalIndex, modalInput.value, modalBox, modalStatus, modalList);
+      }, 100);
+    });
+    mForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      // A delayed rerender would remove the link we are about to focus.
+      window.clearTimeout(modalTimer);
+      if (modalIndex) renderResults(modalIndex, modalInput.value, modalBox, modalStatus, modalList);
+      var first = modalList.querySelector("a");
+      if (first) first.focus();
+    });
+    Array.prototype.forEach.call(modalEl.querySelectorAll("[data-modal-query]"), function (b) {
+      b.addEventListener("click", function () {
+        window.clearTimeout(modalTimer);
+        modalInput.value = b.getAttribute("data-modal-query");
+        if (modalIndex) renderResults(modalIndex, modalInput.value, modalBox, modalStatus, modalList);
+        modalInput.focus();
+      });
+    });
+    return modalEl;
+  }
+
+  function openModal(fallbackHref) {
+    if (modalIndex) {
+      ensureModal().showModal();
+      modalInput.focus();
+      return;
+    }
+    // Repeated clicks or key presses must not reopen a dismissed dialog.
+    if (modalLoading) return;
+    modalLoading = true;
+    window.fetch(indexMeta.getAttribute("content"))
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        if (!Array.isArray(data) || !data.length) throw new Error("Invalid search index");
+        modalLoading = false;
+        modalIndex = data;
+        ensureModal().showModal();
+        modalInput.focus();
+      })
+      .catch(function () {
+        modalLoading = false;
+        if (fallbackHref) window.location.href = fallbackHref;
+      });
+  }
+
+  Array.prototype.forEach.call(searchLinks, function (a) {
+    a.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      openModal(a.getAttribute("href"));
     });
   });
 
   doc.addEventListener("keydown", function (e) {
     if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
     var tag = (doc.activeElement && doc.activeElement.tagName) || "";
-    if (/INPUT|TEXTAREA|SELECT/.test(tag) || doc.activeElement.isContentEditable) return;
+    if (/INPUT|TEXTAREA|SELECT/.test(tag) || (doc.activeElement && doc.activeElement.isContentEditable)) return;
+    if (modalEl && modalEl.open) return;
     e.preventDefault();
-    focusSearch(true);
+    openModal(searchLinks[0].getAttribute("href"));
   });
-
-  function easeInOutCubic(t) {
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  }
-
-  // Centre the search box in the area below the sticky header.
-  function scrollToSearch(animate) {
-    var root = doc.documentElement;
-    var pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-    // The form includes the results, which can be taller than the viewport.
-    var rect = input.getBoundingClientRect();
-    var from = window.scrollY;
-    var max = root.scrollHeight - window.innerHeight;
-    var to = Math.max(0, Math.min(max, from + rect.top + rect.height / 2 - (pad + window.innerHeight) / 2));
-    var distance = to - from;
-    var run = ++scrollRun;
-    if (!animate || reduceMotion || Math.abs(distance) < 2) {
-      window.scrollTo({ top: to, behavior: "instant" });
-      return;
-    }
-    var duration = Math.min(900, Math.max(350, Math.abs(distance) * 0.4));
-    var start = null;
-    function stop() { scrollRun++; }
-    function cleanup() {
-      window.removeEventListener("wheel", stop);
-      window.removeEventListener("touchstart", stop);
-    }
-    window.addEventListener("wheel", stop, { passive: true });
-    window.addEventListener("touchstart", stop, { passive: true });
-    function step(now) {
-      if (run !== scrollRun) return cleanup();
-      if (start === null) start = now;
-      var t = Math.min(1, (now - start) / duration);
-      // "instant" overrides the stylesheet's scroll-behavior: smooth on every frame.
-      window.scrollTo({ top: from + distance * easeInOutCubic(t), behavior: "instant" });
-      if (t < 1) window.requestAnimationFrame(step);
-      else cleanup();
-    }
-    window.requestAnimationFrame(step);
-  }
-
-  function focusSearch(animate) {
-    input.focus({ preventScroll: true });
-    scrollToSearch(animate);
-  }
-
-  Array.prototype.forEach.call(doc.querySelectorAll(".search-link"), function (a) {
-    a.addEventListener("click", function (e) {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      focusSearch(true);
-    });
-  });
-
-  // Keep the static directory available until search is ready.
-  var fallback = doc.getElementById("search-fallback");
-  if (fallback) fallback.hidden = true;
-  form.hidden = false;
-
-  var initial = new URLSearchParams(window.location.search).get("q");
-  if (initial) { input.value = initial; render(initial); }
-  function followSearchAnchor() {
-    if (window.location.hash === "#search") focusSearch(false);
-  }
-  window.addEventListener("hashchange", followSearchAnchor);
-  // Let native fragment navigation finish before moving focus into the field.
-  window.addEventListener("load", function () {
-    if (window.location.hash === "#search") window.requestAnimationFrame(followSearchAnchor);
-  }, { once: true });
 })();
