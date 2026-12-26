@@ -5,7 +5,13 @@ __pycache__/
 .DS_Store
 .env
 .env.*
+.dev.vars
+.dev.vars.*
 *.log
 aeo-monitor/data/
 aeo-monitor/reports/
+
+# Historical OpenAI artwork. Keep local originals out of future source releases.
+/src/assets/official/skydive-glyph.svg
+/src/assets/official/skydive-macos-dock-hover.jpg
 

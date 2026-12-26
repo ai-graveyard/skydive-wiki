@@ -70,6 +70,17 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  // Translations share section IDs. Keep both language links usable in a new tab too.
+  var languageLinks = doc.querySelectorAll(".lang-switch, .site-footer a[hreflang][lang]");
+  function syncLanguageLinks() {
+    var hash = window.location.hash;
+    var target = hash && doc.getElementById(hash.slice(1));
+    var section = target && target.closest("main") && !target.closest("[hidden]");
+    languageLinks.forEach(function (link) { link.hash = section ? hash : ""; });
+  }
+  syncLanguageLinks();
+  window.addEventListener("hashchange", syncLanguageLinks);
+
   /* Narrow screens: the nav scrolls sideways; fade the right edge while more items are hidden */
   var nav = doc.querySelector(".site-nav");
   if (nav) {
@@ -83,6 +94,22 @@
     checkNav();
     nav.addEventListener("scroll", checkNav, { passive: true });
     window.addEventListener("resize", checkNav);
+  }
+
+  /* Two prompts from the "Show me where" case. Only the mock window changes. */
+  var example = doc.querySelector(".walkthrough");
+  if (example) {
+    var next = example.querySelector("button");
+    var prompts = example.querySelectorAll(".walkthrough__voice span");
+    var statusText = example.querySelector('[role="status"]');
+    var firstStep = statusText.textContent;
+    next.hidden = false;
+    next.addEventListener("click", function () {
+      var dark = example.classList.toggle("is-dark");
+      prompts[0].hidden = next.children[0].hidden = dark;
+      prompts[1].hidden = next.children[1].hidden = !dark;
+      statusText.textContent = dark ? statusText.dataset.on : firstStep;
+    });
   }
 
   /* Illustration scenes: autoplay unless reduced motion; always pausable (WCAG 2.2.2) */
@@ -385,6 +412,7 @@
       else url.searchParams.delete("q");
       url.hash = "";
       try { history.replaceState(history.state, "", url); } catch (err) { /* file:// may refuse */ }
+      syncLanguageLinks(); // replaceState does not fire hashchange.
     }
 
     var timer;
@@ -429,7 +457,6 @@
     function scrollToSearch(animate) {
       var root = doc.documentElement;
       var pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-      // The form includes the results, which can be taller than the viewport.
       var rect = input.getBoundingClientRect();
       var from = window.scrollY;
       var max = root.scrollHeight - window.innerHeight;

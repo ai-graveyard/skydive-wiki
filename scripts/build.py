@@ -25,6 +25,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ORIGIN = "https://skydive.wiki"
+REPO_URL = "https://github.com/ai-graveyard/skydive-wiki"
 DEFAULT_LASTMOD = "2026-12-17"
 
 # Time-limited claims checked during build so expired promos trigger a warning.
@@ -45,14 +46,14 @@ ZH_ALT = "zh/open-source-alternatives.html"
 
 # Keep sitemap dates tied to content edits, independent of rebuild time.
 LASTMOD = {
-    EN_HOME: "2026-12-25",
-    ZH_HOME: "2026-12-25",
-    "en/cases/first-launch.html": "2026-12-25",
-    "zh/cases/first-launch.html": "2026-12-25",
-    "en/cases/usage-and-credits.html": "2026-12-23",
-    "zh/cases/usage-and-credits.html": "2026-12-23",
-    "en/cases/missing-from-sidebar.html": "2026-12-23",
-    "zh/cases/missing-from-sidebar.html": "2026-12-23",
+    EN_HOME: "2026-12-27",
+    ZH_HOME: "2026-12-27",
+    "en/cases/first-launch.html": "2026-12-27",
+    "zh/cases/first-launch.html": "2026-12-27",
+    "en/cases/usage-and-credits.html": "2026-12-27",
+    "zh/cases/usage-and-credits.html": "2026-12-27",
+    "en/cases/missing-from-sidebar.html": "2026-12-27",
+    "zh/cases/missing-from-sidebar.html": "2026-12-27",
     "en/cases/show-me-where.html": "2026-12-16",
     "zh/cases/show-me-where.html": "2026-12-16",
     "en/cases/custom-instructions.html": "2026-12-25",
@@ -61,8 +62,8 @@ LASTMOD = {
     "zh/cases/safety-and-privacy.html": "2026-12-25",
     "en/cases/cross-app-research.html": "2026-12-25",
     "zh/cases/cross-app-research.html": "2026-12-25",
-    EN_CASE: "2026-12-25",
-    ZH_CASE: "2026-12-25",
+    EN_CASE: "2026-12-27",
+    ZH_CASE: "2026-12-27",
     EN_ALT: "2026-12-25",
     ZH_ALT: "2026-12-25",
 }
@@ -81,12 +82,22 @@ STATIC_ASSETS = [
     "favicon.svg",
     "llms.txt",
     "assets/og-image.png",
-    "assets/official/skydive-macos-dock-hover.jpg",
 ]
 FINGERPRINTED_ASSETS = [
     "assets/site.css",
     "assets/site.js",
+    "assets/day.svg",
+    "assets/night.svg",
 ]
+
+# Old tabs still request these exact paths. Rebuilt from 2d4d662 and checked
+# against two pre-release production snapshots. Never point new HTML at them.
+RETAINED_ASSETS = {
+    "site.d17a41f1.css": "d17a41f145006ce23227a8f6f442ec9f2a422d0045e2474f98de5e4e151667bc",
+    "site.cf719e9c.js": "cf719e9cb58b4951bdc783f29c143dcac75cd9f4fb93a9d3690a9a57b6d1c4ff",
+    "search-en.1cbe68cf.json": "1cbe68cf26ef84d4d7d2f243c02ea25689dde33a2582e3851f887ad8cf424f6f",
+    "search-zh.fe6c807b.json": "fe6c807babd003f5ef380ea7f63e8c185e013853a65f363d22e1e1eb84671a6a",
+}
 
 # source page -> language versions; x-default is always the English version
 VERSIONS = {
@@ -218,7 +229,9 @@ def extract_howto_ld(page, html):
     h1_m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
     desc_m = re.search(r'<meta name="description" content="([^"]*)"', html)
     steps = []
-    for m in re.finditer(r'<li class="step"(?:\s+id="([^"]*)")?[^>]*>(.*?)</li>', ol.group(1), re.S):
+    # A step can contain a list of its own, e.g. the supported plans.
+    step = r'<li class="step"(?:\s+id="([^"]*)")?[^>]*>(.*?)</li>(?=\s*(?:<li class="step"|\Z))'
+    for m in re.finditer(step, ol.group(1), re.S):
         step_id, inner = m.group(1), m.group(2)
         h3_m = re.search(r"<h3[^>]*>(.*?)</h3>", inner, re.S)
         if not h3_m:
@@ -378,8 +391,10 @@ def build_search_index_json(home_page, home_html):
     """Extract the home page's #search-index and normalize URLs to site-root paths."""
     m = re.search(r'<script type="application/json" id="search-index">(.*?)</script>', home_html, re.S)
     if not m:
-        return "[]"
+        sys.exit(f"ERROR: {home_page}: missing search index")
     items = json.loads(m.group(1))
+    if not isinstance(items, list) or not items:
+        sys.exit(f"ERROR: {home_page}: expected a nonempty search index")
     base = clean_path(home_page)
     for item in items:
         url = item.get("url") or ""
@@ -527,42 +542,30 @@ def build_llms_full(built_pages):
     return "\n".join(sections).strip() + "\n"
 
 
-def build_headers():
-    return """/*
+def build_headers(assets):
+    # Workers applies _headers by request path, even on a custom 404.
+    # Only the security headers should match a path absent from this build.
+    rules = ["""/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=()"""]
+    for rel in sorted(assets):
+        if re.fullmatch(r"assets/(?:site\.[0-9a-f]{8}\.(?:css|js)|search-(?:en|zh)\.[0-9a-f]{8}\.json)", rel):
+            rules.append(f"/{rel}\n  Cache-Control: public, max-age=31536000, immutable")
 
-/assets/site.*.css
-  Cache-Control: public, max-age=31536000, immutable
+    for rel in sorted(STATIC_ASSETS):
+        if len("/" + rel) > 2000 or not re.fullmatch(r"[\w./-]+", rel):
+            sys.exit(f"ERROR: unsafe cache rule path: {rel!r}")
+        if rel in ("assets/og-image.png", "favicon.svg", "favicon.ico"):
+            rules.append(f"/{rel}\n  Cache-Control: public, max-age=604800")
+    for rel in ("llms.txt", "llms-full.txt"):
+        rules.append(f"/{rel}\n  Content-Type: text/plain; charset=utf-8\n  Cache-Control: public, max-age=3600")
 
-/assets/site.*.js
-  Cache-Control: public, max-age=31536000, immutable
-
-/assets/search-*.json
-  Cache-Control: public, max-age=31536000, immutable
-
-/assets/official/*
-  Cache-Control: public, max-age=604800
-
-/assets/og-image.png
-  Cache-Control: public, max-age=604800
-
-/favicon.svg
-  Cache-Control: public, max-age=604800
-
-/favicon.ico
-  Cache-Control: public, max-age=604800
-
-/llms.txt
-  Content-Type: text/plain; charset=utf-8
-  Cache-Control: public, max-age=3600
-
-/llms-full.txt
-  Content-Type: text/plain; charset=utf-8
-  Cache-Control: public, max-age=3600
-"""
+    headers = "\n\n".join(rules) + "\n"
+    if len(rules) > 100 or any(len(line) > 2000 for line in headers.splitlines()):
+        sys.exit("ERROR: Workers _headers exceeds 100 rules or 2,000 characters per line")
+    return headers
 
 
 LEGACY_EN_HOME = """<!DOCTYPE html>
@@ -674,7 +677,7 @@ def validate_build(built_pages):
                 errors.append(f"{pub}: invalid JSON-LD #{idx}: {e}")
 
         # 2. Internal href/src & anchor validation
-        for attr, ref in re.findall(r'(href|src)="([^"]*)"', html):
+        for attr, ref in re.findall(r'(href|src|action)="([^"]*)"', html):
             if not ref or ref.startswith(("http://", "https://", "mailto:", "data:")):
                 continue
             path, hash_, frag = ref.partition("#")
@@ -686,6 +689,11 @@ def validate_build(built_pages):
                 ids = url_to_ids.get(target_path)
                 if ids is not None and frag not in ids:
                     errors.append(f"{pub}: broken anchor {ref} (missing id={frag!r} on {target_path})")
+
+        # The external repository link is shared across all static footers.
+        footer = html.partition('<footer class="site-footer">')[2].partition("</footer>")[0]
+        if footer.count(f'href="{REPO_URL}"') != 1:
+            errors.append(f"{pub}: expected one link to {REPO_URL} in the footer")
 
         # Check the actual head, including duplicate links and reciprocal translations.
         head = html.partition("</head>")[0]
@@ -738,23 +746,33 @@ def validate_build(built_pages):
 def write(rel, text):
     dest = OUT / rel
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(text, encoding="utf-8")
+    dest.write_bytes(text.encode("utf-8"))
+
+
+def add_retained_assets(assets):
+    for name, digest in RETAINED_ASSETS.items():
+        src = SRC / "assets" / "retained" / name
+        if src.is_symlink() or not src.is_file():
+            sys.exit(f"ERROR: missing or invalid retained asset: {name}")
+        data = src.read_bytes()
+        if hashlib.sha256(data).hexdigest() != digest or not Path(name).stem.endswith("." + digest[:8]):
+            sys.exit(f"ERROR: retained asset fingerprint mismatch: {name}")
+        rel = "assets/" + name
+        if rel in assets and assets[rel] != data:
+            sys.exit(f"ERROR: conflicting bytes for immutable path: {rel}")
+        assets[rel] = data
 
 
 def main():
-    if OUT.exists():
-        shutil.rmtree(OUT)
-
-    # Fingerprint CSS and JS assets
+    # Prepare immutable paths before touching the previous output directory.
+    assets = {}
     asset_map = {}
     for asset in FINGERPRINTED_ASSETS:
         data = (SRC / asset).read_bytes()
         h = short_hash(data)
         p = Path(asset)
-        hashed_rel = str(p.with_name(f"{p.stem}.{h}{p.suffix}"))
-        dest = OUT / hashed_rel
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(data)
+        hashed_rel = p.with_name(f"{p.stem}.{h}{p.suffix}").as_posix()
+        assets[hashed_rel] = data
         asset_map["/" + asset] = "/" + hashed_rel
 
     # Generate fingerprinted standalone search indices for EN and ZH
@@ -764,10 +782,24 @@ def main():
         idx_bytes = idx_json.encode("utf-8")
         slug = "zh" if lang == "zh-CN" else "en"
         rel = f"assets/search-{slug}.{short_hash(idx_bytes)}.json"
+        assets[rel] = idx_bytes
+        search_urls[lang] = "/" + rel
+
+    add_retained_assets(assets)
+    headers = build_headers(assets)
+    for rel, data in assets.items():
+        if rel in STATIC_ASSETS and (SRC / rel).read_bytes() != data:
+            sys.exit(f"ERROR: conflicting bytes for immutable path: {rel}")
+        dest = OUT / rel
+        if dest.is_symlink() or (dest.exists() and (not dest.is_file() or dest.read_bytes() != data)):
+            sys.exit(f"ERROR: conflicting bytes at {dest}, leaving dist untouched")
+
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    for rel, data in assets.items():
         dest = OUT / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(idx_bytes)
-        search_urls[lang] = "/" + rel
+        dest.write_bytes(data)
 
     # Transform and write HTML pages
     built_pages = {}
@@ -784,7 +816,7 @@ def main():
 
     write(EN_HOME, LEGACY_EN_HOME)
     write("_redirects", "".join("%s %s %d\n" % r for r in REDIRECTS))
-    write("_headers", build_headers())
+    write("_headers", headers)
     write("404.html", not_found_html(asset_map["/assets/site.css"]))
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % ORIGIN)
     write("sitemap.xml", sitemap())

@@ -1,8 +1,8 @@
 # 官方素材来源记录 / Official asset sources
 
-本目录素材的版权和商标权均归 OpenAI 所有。本站是非官方指南，与 OpenAI 无关联，也未获 OpenAI 认可；素材只用于本地审阅样板，说明“在哪里找到 Skydive”。正式发布前须按 OpenAI 品牌规范重新确认，必要时向 partnercomms@openai.com 申请许可。
+以下记录说明历史版本中的 OpenAI 素材来源。初始提交 `9ff4e6b` 已包含两个文件，并在中英文首页和幻灯片图表案例中内嵌了图标。未核实这些素材的再分发许可。当前源码改为链接官方页面，构建不再打包这些素材。旧提交仍包含原件。
 
-All assets here are © OpenAI and may be OpenAI trademarks. This is an unofficial guide, not affiliated with or endorsed by OpenAI. Assets are used only in this local review prototype to show where to find Skydive. Re-check OpenAI's brand guidelines (and request permission if needed) before any publication.
+These OpenAI assets appeared in commit `9ff4e6b`, including inline copies of the glyph on both homepages and both slide chart guides. This record documents provenance only. Redistribution permission has not been verified. The current build links to the official pages and omits the artwork. Earlier commits still contain it. See [OpenAI’s brand guidelines](https://openai.com/brand/).
 
 获取与核对日期 / Retrieved: 2026-12-16
 
@@ -13,7 +13,7 @@ All assets here are © OpenAI and may be OpenAI trademarks. This is an unofficia
 - 页面位置：“Get started”交互演示中 `aria-label="Press the Skydive button next to your profile"` 的按钮内联 SVG；同页步骤 1 “Press the Skydive button” 的屏幕阅读器文字 `Skydive` 后也使用同一图形。
 - 交叉核对：与 OpenAI《Meet Skydive》配图 `skydive-chatgpt-entry-point.png`（alt：“The ChatGPT sidebar showing the Skydive icon and its Open Skydive tooltip.”）中侧边栏的 Skydive 图标形状一致。
 - 原始片段 SHA-256（页面中 `<svg …>…</svg>` 原文）：`bda082b5b490272ca1da02df7c0dd4f4165cba7b263c1f4a47110ef2a17e387b`
-- 处理：`<path>` 原样保留（`fill="currentColor"`，形状、比例未改）；仅添加 `xmlns`、`role="img"`、`aria-label`，删除站点框架属性 `data-astro-cid-*` 和固定的 `width`/`height`。页面中以内联方式使用相同 `<path>`，颜色跟随文字色（与官方页面的用法一致）。
+- 处理：`<path>` 原样保留（`fill="currentColor"`，形状、比例未改），仅添加 `xmlns`、`role="img"`、`aria-label`，删除站点框架属性 `data-astro-cid-*` 和固定的 `width`/`height`。旧版页面曾内嵌相同的 `<path>`。
 - 注意：这是界面中的单色图形，不是程序坞里的彩色 App 图标。OpenAI 没有单独公开彩色 App 图标文件。
 
 ## skydive-macos-dock-hover.jpg

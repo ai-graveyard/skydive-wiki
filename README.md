@@ -17,12 +17,19 @@ Requires only Python 3.9+ (no npm install or build dependencies):
 
 ```bash
 python3 scripts/build.py
-python3 -m http.server 8000 -d dist
+python3 -B -m unittest discover
+python3 -m http.server 8000 --bind 127.0.0.1 -d src
 ```
 
-Then open `http://localhost:8000/` (English) or `http://localhost:8000/zh/` (Simplified Chinese).
+Open `http://127.0.0.1:8000/en/` or `http://127.0.0.1:8000/zh/` for a source preview. The built site needs a server that resolves extensionless URLs to HTML. Python’s file server cannot do that for `dist/`. Subpage search uses the homepage fallback in the source preview.
 
 > Note: Edit files under `src/`, never inside `dist/`. Update `LASTMOD` in `scripts/build.py` when editing page content so `sitemap.xml` and JSON-LD `dateModified` reflect real content updates.
+
+### Assets for older tabs
+
+`src/assets/retained/` holds four original files from the build of `2d4d662`, verified against two production snapshots before the homepage release. Older tabs may still request those URLs, especially when opening search for the first time. The build copies only files pinned by full SHA-256 in `RETAINED_ASSETS` to their original paths under `dist/assets/`. Keep the bytes unchanged. A conflict stops the build before it replaces `dist/`.
+
+Run `python3 -B -m unittest scripts.test_retained_assets` to check retention. For later releases, verify and pin any additional assets that older pages need. Retaining files cannot invalidate a 404 already cached in a browser or change the files available in an earlier deployment.
 
 ## AEO Monitor
 
@@ -56,7 +63,7 @@ npx wrangler deploy
 ## Pre-launch & Ongoing Checklist
 
 - Configure `http → https` and `www → apex` 301 redirects in Cloudflare and verify with `monitor.py site`.
-- Review `src/assets/official/SOURCES.md` against OpenAI's brand guidelines before formal publication.
+- Keep third-party artwork out of the build unless redistribution rights are confirmed. See [the source record](src/assets/official/SOURCES.md) for earlier versions.
 - Replace `untested` labels as scenarios are verified on a real Mac or Windows PC.
 - Write the remaining 3 planned cases listed on the home pages (`case-row--planned`).
 - Update or archive Holiday Promo mentions after 2027-01-02 10:00 a.m. PT (`scripts/build.py` warns automatically).

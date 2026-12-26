@@ -18,7 +18,7 @@ then `report`. Day 0 must be captured before the optimized site is deployed.
 Examples
   python3 monitor.py site
   python3 monitor.py ask --engines openai,perplexity,gemini --samples 3
-  python3 monitor.py ask --mock --data /tmp/aeo-test      # offline pipeline test
+  python3 monitor.py --data /tmp/aeo-test ask --mock      # offline pipeline test
   python3 monitor.py manual --engines doubao,kimi,yuanbao
   python3 monitor.py report
 """
@@ -143,6 +143,10 @@ def fetch(url, ua=BROWSER_UA, follow=True, timeout=30, retries=3):
     return {"status": None, "url": url, "headers": {}, "body": b"", "error": error}
 
 
+class _APIError(RuntimeError):
+    """Only safe diagnostics for the answer log, never response or request text."""
+
+
 def post_json(url, body, headers, retries=3, timeout=180):
     data = json.dumps(body).encode()
     last = None
@@ -153,14 +157,15 @@ def post_json(url, body, headers, retries=3, timeout=180):
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
-            detail = e.read().decode("utf-8", "replace")[:500]
-            last = f"HTTP {e.code}: {detail}"
+            # A provider may echo credentials in the response body or reason.
+            e.close()
+            last = f"HTTP {e.code}"
             if e.code not in (408, 409, 429) and e.code < 500:
                 break
         except (urllib.error.URLError, TimeoutError, OSError) as e:
-            last = str(e)
+            last = type(e).__name__
         time.sleep(5 * (attempt + 1))
-    raise RuntimeError(last)
+    raise _APIError(last)
 
 
 # ---------- site snapshot ----------
@@ -415,7 +420,8 @@ def cmd_ask(args):
                 res = fn(p["prompt"], args.mock)
                 rec.update(res, eval=evaluate(p, res["text"], res["citations"]), error=None)
             except Exception as e:  # keep the run going; the error is recorded
-                rec.update(model=None, text="", citations=[], searched=False, eval=None, error=str(e))
+                reason = str(e) if isinstance(e, _APIError) else type(e).__name__
+                rec.update(model=None, text="", citations=[], searched=False, eval=None, error=reason)
             rec["latency_s"] = round(time.time() - started, 1)
             engine_last[name] = time.monotonic()
             return rec

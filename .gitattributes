@@ -1,0 +1,5 @@
+# Keep source fingerprints stable across checkouts. Archived assets are byte-exact.
+src/assets/*.css text eol=lf
+src/assets/*.js text eol=lf
+src/assets/*.svg text eol=lf
+src/assets/retained/* -text
