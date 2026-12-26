@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ChatGPT Skydive 开源替代项目：DeskDive、Freefall、localdive、Opensky · Skydive Wiki（非官方）</title>
-  <meta name="description" content="用不了 ChatGPT Skydive？对比四个第三方开源桌面代理（DeskDive、Freefall、localdive、Opensky）的平台、模型、屏幕数据去向、危险操作确认和停止方法。核对于 2026-12-25，本站未实测。" />
+  <title>ChatGPT Skydive 的 4 个开源替代方案，哪些能本地运行？ · Skydive Wiki（非官方）</title>
+  <meta name="description" content="对比 DeskDive、Freefall、localdive 和 Opensky 在 Mac、Windows、Linux 上的支持情况。核对本地模型、屏幕和语音去向、操作确认与紧急停止方法。" />
   <link rel="alternate" hreflang="zh-CN" href="./open-source-alternatives.html" />
   <link rel="alternate" hreflang="en" href="../en/open-source-alternatives.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Skydive Wiki" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:title" content="ChatGPT Skydive 开源替代项目对比" />
-  <meta property="og:description" content="DeskDive、Freefall、localdive、Opensky：数据发给谁，危险操作前谁来拦，怎么停下。本站未实测，不做推荐。" />
+  <meta property="og:description" content="根据四个项目的发布说明，对比本地运行条件、系统支持和停止方法。本站未实测。" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="stylesheet" href="../assets/site.css" />
 </head>
@@ -47,7 +47,7 @@
         </ol>
       </nav>
       <h1>ChatGPT Skydive 的开源替代方案</h1>
-      <p class="case-hero__lead">套餐不符合、所在地区不提供、使用 Linux 或较旧系统，或者更想要本地开源方案时，可以看看这几个第三方开源项目：它们同样能听你说话、看屏幕，替你点击和输入。本页只整理各项目自己公开的说明，本站没有安装测试，也不做推荐。</p>
+      <p class="case-hero__lead">从电脑型号、语音和屏幕数据的去向、任务怎么停这三点，比较四款桌面助手。本页依据项目文档和发布说明整理，本站没有安装测试。</p>
       <div class="case-hero__tags">
         <span class="tag tag--third">第三方项目</span>
         <span class="tag tag--untested">本站未实测</span>
@@ -56,7 +56,7 @@
         <div><dt>收录</dt><dd>4 个项目</dd></div>
         <div><dt>许可证</dt><dd>MIT、Apache 2.0</dd></div>
         <div><dt>本站实测</dt><dd>尚未开始</dd></div>
-        <div><dt>事实核对</dt><dd>2026-12-25</dd></div>
+        <div><dt>文档核对</dt><dd>2026-12-27</dd></div>
       </dl>
     </div>
 
@@ -64,7 +64,8 @@
       <aside class="case-toc" aria-label="本页目录">
         <h2>本页目录</h2>
         <ol>
-          <li><a href="#first">先读这个</a></li>
+          <li><a href="#answer">哪些能本地运行</a></li>
+          <li><a href="#first">授权前的检查</a></li>
           <li><a href="#overview">一览</a></li>
           <li><a href="#deskdive">DeskDive</a></li>
           <li><a href="#freefall">Freefall</a></li>
@@ -78,7 +79,8 @@
         <details>
           <summary>本页目录</summary>
           <ol>
-            <li><a href="#first">先读这个</a></li>
+            <li><a href="#answer">哪些能本地运行</a></li>
+            <li><a href="#first">授权前的检查</a></li>
             <li><a href="#overview">一览</a></li>
             <li><a href="#deskdive">DeskDive</a></li>
             <li><a href="#freefall">Freefall</a></li>
@@ -93,66 +95,52 @@
       </aside>
 
       <article class="prose">
+        <section id="answer" aria-labelledby="answer-h">
+          <h2 id="answer-h">哪些 Skydive 开源替代方案能本地运行？</h2>
+          <p class="lead">据各项目文档，localdive 默认使用本地模型。Opensky 在 Mac 和 Windows 上下载好模型后可选离线模式。DeskDive 和 Freefall 都能接入同一台电脑上的 Ollama。只选了本地模型，仍无法保证语音、截图和工具返回的数据都留在本机。</p>
+          <p>如果用 Intel Mac，<a href="#deskdive">DeskDive v0.5.2</a> 提供对应安装包。<a href="#freefall">Freefall</a> 和 <a href="#opensky">Opensky</a> 的 Mac 安装包面向 Apple 芯片。Linux 用户请先对照<a href="#overview">平台表</a>核对桌面环境，能截屏的环境未必支持点击。</p>
+          <p>如果只是找不到 Skydive，先<a href="./cases/missing-from-sidebar.html">排查侧边栏入口和账号</a>。如果任务执行到一半暂停，先查<a href="./cases/usage-and-credits.html">用量限制</a>。</p>
+        </section>
+
         <section id="first" aria-labelledby="first-h">
-          <h2 id="first-h">先读这个</h2>
-          <p class="lead">这些程序拿到的权限和 Skydive 一样：能看你的屏幕，能替你点击和输入。它点错了，后果也一样。</p>
+          <h2 id="first-h">开放屏幕和输入权限前，先查三件事</h2>
           <div class="unofficial-note" role="note">
-            <strong>与 OpenAI 无关</strong>
-            <p>下面的项目都由独立开发者维护，与 OpenAI 无关，也与本站无关。它们名字或介绍里提到 Skydive，只是项目自己的比较说法。</p>
+            <strong>独立项目</strong>
+            <p>四款应用各有自己的权限、模型服务商和使用条款，与 OpenAI 及本站均无关联。</p>
           </div>
-          <ul class="checklist">
-            <li>
-              <span>这批项目都在 2026 年 12 月中下旬密集诞生，版本号仍是 0.x，一天可能连发多个版本。</span>
-              <span class="tag tag--third">项目说明</span>
-              <small>本页内容核对于 2026-12-25，以各项目仓库的最新说明为准。</small>
-            </li>
-            <li>
-              <span>接云端模型时，屏幕截图、有时还有麦克风音频，会发给你选的模型服务商。全部用本地模型，数据才留在电脑上。</span>
-              <span class="tag tag--third">项目说明</span>
-              <small>每个项目具体发什么、发给谁，见下文各自的小节。</small>
-            </li>
-            <li>
-              <span>多数项目允许降低或关掉危险操作前的确认。保持默认设置，不要关。</span>
-              <span class="tag tag--advice">本站建议</span>
-            </li>
-            <li>
-              <span>先在备用环境里试：新建一个系统用户账号或用备用电脑，只放示例数据。不要装在工作电脑上。</span>
-              <span class="tag tag--advice">本站建议</span>
-              <small>试用时关掉网银、邮箱、聊天软件等窗口。</small>
-            </li>
-            <li>
-              <span>只从下文给出的 GitHub 仓库下载。搜索结果里同名的网站、网盘转存和“汉化版”都不要碰。</span>
-              <span class="tag tag--advice">本站建议</span>
-            </li>
-          </ul>
+          <ol>
+            <li><strong>核对安装包。</strong>对照<a href="#sources">发布说明</a>检查系统、处理器型号、发布方和签名状态。无法确认来源时先停下。</li>
+            <li><strong>核对数据去向。</strong>分别看语音、视觉和任务规划使用哪家服务。即使服务器在家中局域网，数据也离开了当前电脑。接入云端 MCP 客户端后，<a href="#localdive">localdive</a> 的截图也可能传给它。</li>
+            <li><strong>先练习停止。</strong>用独立账号和示例数据，关闭含隐私的窗口，保留操作确认。优先尝试只指位置的模式，再按 Stop。确认屏幕共享和聆听都结束后，才打开私人文件。</li>
+          </ol>
         </section>
 
         <section id="overview" aria-labelledby="overview-h">
           <h2 id="overview-h">一览</h2>
-          <p class="muted">信息取自各项目的 README 和安全说明，核对于 2026-12-25，对应版本见表头。按项目名字母排序，不代表排名。手机上可以左右滑动表格。</p>
+          <p class="muted">信息取自各项目的 README 和<a href="#sources">发布说明</a>，文档核对日期为 2026-12-27，对应版本见表头。手机上可左右滑动表格。</p>
           <div class="table-scroll" role="region" aria-labelledby="overview-cap" tabindex="0">
             <table class="compare">
               <caption id="overview-cap" class="visually-hidden">四个开源替代项目对比</caption>
               <thead>
                 <tr>
                   <th scope="col"><span class="visually-hidden">对比项</span></th>
-                  <th scope="col">DeskDive<small>v0.4.x</small></th>
-                  <th scope="col">Freefall<small>v0.3.1</small></th>
+                  <th scope="col">DeskDive<small>v0.5.2</small></th>
+                  <th scope="col">Freefall<small>v0.3.2</small></th>
                   <th scope="col">localdive<small>v0.2.5</small></th>
-                  <th scope="col">Opensky<small>v0.8–v0.9.x</small></th>
+                  <th scope="col">Opensky<small>v0.9.17</small></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <th scope="row">支持平台</th>
-                  <td>Linux（X11 实测，Wayland 截屏）、macOS（Apple 与 Intel 芯片）、Windows</td>
+                  <td>Linux（X11 可控制，Wayland 支持有限）、macOS（Apple 与 Intel 芯片）、Windows x64</td>
                   <td>macOS 14+（Apple 芯片）；Windows（MSI）与 Linux（AppImage）预览版</td>
                   <td>macOS、Windows、Linux（Linux 需 X11）</td>
-                  <td>macOS（仅 Apple 芯片）、Windows x64、Linux x64</td>
+                  <td>macOS（Apple 芯片）、Windows、Linux x64（不支持 Wayland 下的 KDE Plasma 和 COSMIC）</td>
                 </tr>
                 <tr>
                   <th scope="row">安装与形态</th>
-                  <td>原生 Rust 单文件（约 14–17 MB）；Shell / PowerShell 脚本或 <code>cargo</code> 安装</td>
+                  <td>Rust 单文件程序。v0.5.2 的 Mac 和 Windows 版均未签名</td>
                   <td>一行脚本、DMG、MSI、AppImage 或源码。Mac DMG 未用 Apple 开发者 ID 签名</td>
                   <td>Homebrew、Scoop、uv、pipx、npm / npx。可配合 Ollama 或本地 GGUF</td>
                   <td>安装包。Mac 版经 Apple 公证；v0.8.0 修复了 Windows 代码签名问题</td>
@@ -173,31 +161,31 @@
                 </tr>
                 <tr>
                   <th scope="row">屏幕发给谁</th>
-                  <td>无遥测；用本地模型时不离机，接云端接口时发给所选服务；自动从截屏排除自身悬浮层</td>
-                  <td>默认发整屏给所选模型；私密模式只发单应用；v0.3.1 自动将密码管理器窗口涂黑</td>
-                  <td>本地模型不离开电脑，控制通道限定在 <code>127.0.0.1</code>；无遥测、免账号</td>
-                  <td>看连接方式。用 Gemini Live 时持续共享主屏幕和麦克风，你不说话也在发</td>
+                  <td>本机 Ollama 可在电脑上处理。选择云端模型后，屏幕画面会发给服务商</td>
+                  <td>Live 共享屏幕和语音，Private 模式将截屏范围限定为单个应用</td>
+                  <td>连接本机模型时可在电脑上处理。接入的 MCP 客户端可收到工具结果</td>
+                  <td>Gemini Live 在聆听期间持续接收选中屏幕的画面和麦克风音频，包括静默时段</td>
                 </tr>
                 <tr>
                   <th scope="row">危险操作谁来拦</th>
-                  <td>本地确认闸门：高风险动作自动暂停，需物理鼠标点 Confirm；外部 MCP 与合成输入无法绕过</td>
-                  <td>安全闸门：v0.3.1 起登录、签名、付款及同任务第二次发送强制确认，即便关了常规确认仍会问</td>
+                  <td>Standard 模式遇到高风险操作会要求本机确认，MCP 客户端不能代批</td>
+                  <td>v0.3.2 修复漏问确认的问题，增加系统权限、付款和密码相关检查</td>
                   <td>固定规则拦截发送、删除、付款、安装、终端输入、密码或卡号；低置信度时也问</td>
-                  <td>本地审批：v0.7.0 起模型点击、输入、录屏或快捷键默认先问你；v0.8.0 增加编号控件辅助定位</td>
+                  <td>发送、删除等操作前询问，可另选每次点击都确认</td>
                 </tr>
                 <tr>
                   <th scope="row">只演练 / 只指位置</th>
-                  <td>悬浮层（HUD）指示与确认，支持 MCP 接入编码代理</td>
+                  <td>Guide 模式只观察和标注，不发送输入</td>
                   <td>有 Dry-run 演练模式；有 Guide 只指位置模式（从不点击）</td>
                   <td>有 <code>--dry-run</code>；有 Show me 模式（从不点击）</td>
                   <td>可请求指出控件位置；未见独立 Dry-run 说明</td>
                 </tr>
                 <tr>
                   <th scope="row">紧急停止</th>
-                  <td>按两次 <kbd>Esc</kbd> 或点 HUD 的 Stop；移动物理鼠标或按键立刻暂停</td>
-                  <td>1 秒内按两次 <kbd>Esc</kbd>；Linux v0.3.1 新增全局 <code>freefall stop</code></td>
+                  <td>点悬浮栏的 Stop，启用输入监控时也可在 350 毫秒内连按两次 <kbd>Esc</kbd></td>
+                  <td>1 秒内连按两次 <kbd>Esc</kbd></td>
                   <td>按两次 <kbd>Esc</kbd>、Stop 按钮，或直接说“stop”</td>
-                  <td>栏或托盘里的 Stop；任务中按 <kbd>Esc</kbd></td>
+                  <td>操作栏上的 Stop，支持全局快捷键时也可按 <kbd>Esc</kbd></td>
                 </tr>
               </tbody>
             </table>
@@ -207,59 +195,59 @@
         <section id="deskdive" aria-labelledby="deskdive-h">
           <h2 id="deskdive-h">DeskDive</h2>
           <div class="tag-row"><span class="tag tag--third">第三方项目</span><span class="tag tag--untested">本站未实测</span></div>
-          <p>原生 Rust 编写的轻量跨平台桌面代理，单个可执行文件仅约 14–17 MB，不依赖 Electron 或 Chromium。既能作为语音/文本桌面助手，也可通过 MCP 接给 Claude Code、Codex、Cursor 等编码代理。</p>
+          <p>DeskDive 是用 Rust 编写的桌面助手，支持语音和文字指令，也可通过 MCP 把桌面工具接给编程助手。</p>
           <dl class="project-facts">
             <dt>仓库</dt><dd><a href="https://github.com/lymvista/DeskDive" rel="noopener" hreflang="en">github.com/lymvista/DeskDive</a></dd>
-            <dt>版本</dt><dd>v0.4.x（2026-12 持续更新）</dd>
+            <dt>版本</dt><dd>v0.5.2（2026-12-26）</dd>
             <dt>许可证</dt><dd>MIT / Apache 2.0</dd>
           </dl>
           <h3>值得注意</h3>
           <ul>
-            <li><strong>物理输入优先的确认闸门。</strong>高风险操作自动暂停并弹出本地确认卡片，必须由真人用物理设备点击 Confirm；项目说明指出外部 MCP 调用方与合成输入事件都无法审批或绕过该闸门。若某些 Wayland 后端无法验证物理输入来源，确认卡会显示为不可用。</li>
-            <li><strong>即时接管与极速停止。</strong>移动物理鼠标超过死区或按下任意键盘按键都会立刻暂停并释放按住的键；按两次 <kbd>Esc</kbd> 或点 HUD 上的 Stop 立即中止会话。</li>
+            <li><strong>操作确认。</strong>默认的 Standard 模式要求用户在本机点击确认高风险操作，MCP 客户端不能代为批准。Unattended 模式可能跳过部分确认。</li>
+            <li><strong>停止。</strong>点悬浮栏的 Stop。仅暂停时，录制或 Watch 可能仍在运行，打开隐私内容前请分别确认。</li>
             <li><strong>悬浮层隔离。</strong>截图帧会自动排除 DeskDive 自己的悬浮控制层（HUD），避免模型误点自己或将控制栏写入日志。</li>
-            <li><strong>跨平台且覆盖 Intel Mac。</strong>支持 Linux（X11 完整控制、Wayland 截屏）、macOS（同时支持 Apple 与 Intel 芯片）及 Windows，且无遥测。</li>
+            <li><strong>Linux 输入。</strong>项目文档列出 X11 支持完整控制。v0.5.2 增加了部分 Wayland 环境可选的输入方式，使用前需核对桌面环境。</li>
           </ul>
-          <p class="asset-note">来源：<a href="https://github.com/lymvista/DeskDive" rel="noopener" hreflang="en">GitHub 仓库</a>与项目安全边界说明（2026-12-25 核对）。</p>
+          <p class="asset-note">见项目的<a href="https://github.com/lymvista/DeskDive/blob/main/SECURITY.md" rel="noopener" hreflang="en">停止方式与操作确认说明</a>。</p>
         </section>
 
         <section id="freefall" aria-labelledby="freefall-h">
           <h2 id="freefall-h">Freefall</h2>
           <div class="tag-row"><span class="tag tag--third">第三方项目</span><span class="tag tag--untested">本站未实测</span></div>
-          <p>macOS 优先的语音与屏幕代理，边听你说话边看屏幕，你还没说完它就可能开始动手。规划步骤交给你选的大模型，风险和意图判断交给更快的决策模型；v0.3.x 起加入了 Windows（MSI）与 Linux（AppImage）预览版。</p>
+          <p>Freefall 面向运行 macOS 14 或更高版本的 Apple 芯片 Mac。v0.3.2 的 Windows 和 Linux 版仍为预览版。用 Live 模式时，你还没说完，程序就可能开始操作。</p>
           <dl class="project-facts">
             <dt>仓库</dt><dd><a href="https://github.com/walidboulanouar/freefall" rel="noopener" hreflang="en">github.com/walidboulanouar/freefall</a></dd>
             <dt>创建</dt><dd>2026-12-15</dd>
-            <dt>最新版本</dt><dd>v0.3.1（2026-12-23）</dd>
+            <dt>版本</dt><dd>v0.3.2（2026-12-26）</dd>
             <dt>许可证</dt><dd>MIT</dd>
           </dl>
           <h3>值得注意</h3>
           <ul>
             <li><strong>四种模式。</strong>Dry-run 只规划、不发出任何输入；Background 是默认模式，在目标应用里操作，不动你的鼠标指针；Drive 用真实的鼠标键盘，要在设置里单独打开；Guide 只讲解、指位置、画圈，所有操作指令都会被拒绝。</li>
-            <li><strong>v0.3.1 强化的安全与隐私保护。</strong>在密码、验证码、银行卡输入框打字并点击登录/签名/付款前强制询问，且同一任务发送过一次消息后再次发送也会强制询问——即便关掉了常规确认也不会跳过；1Password、Bitwarden、KeePassXC 等密码管理器窗口会在 macOS、Windows 和 Linux X11 截屏中被自动涂黑；敏感输入内容不写入日志。</li>
-            <li><strong>本地语音与 Linux 全局停止。</strong>v0.3.1 修复了 macOS 本地语音模型（Parakeet v3 / Canary 180M Flash）下载失败的问题，并在 Linux 上新增跨桌面环境的全局停止命令（<code>freefall stop</code> / <code>SIGUSR1</code>）与 Wayland 录屏记忆。</li>
-            <li><strong>安装包签名情况。</strong>Mac 版 DMG 仍未用 Apple 开发者 ID 签名，首次打开需在“系统设置 › 隐私与安全性”里点“仍要打开”；一行安装脚本会先校验 SHA-256。</li>
+            <li><strong>版本差异。</strong>据 v0.3.2 发布说明，v0.3.1 存在部分操作漏问确认的问题。新版修复了这一点，并在系统授权及部分付款、密码操作前增加询问。</li>
+            <li><strong>遮挡范围。</strong>Freefall 可在 Mac、Windows 和 Linux X11 上遮挡桌面密码管理器窗口。浏览器扩展弹窗、网页版密码库和 Wayland 环境不在保护范围内，共享前请关闭相关窗口。</li>
+            <li><strong>安装包。</strong>项目说明 v0.3.2 的 Mac 和 Windows 包均未签名，Windows 和 Linux 版仍需更多真机测试。</li>
             <li><strong>支持 MCP 集成。</strong>Claude Code、Codex、Cursor 等可通过其 MCP 服务看屏幕、下指令，同样经过安全闸门。</li>
           </ul>
-          <p class="asset-note">来源：<a href="https://github.com/walidboulanouar/freefall#readme" rel="noopener" hreflang="en">README</a>、<a href="https://github.com/walidboulanouar/freefall/blob/main/SECURITY.md" rel="noopener" hreflang="en">SECURITY.md</a> 与 v0.3.1 发布说明。</p>
+          <p class="asset-note">见 <a href="https://github.com/walidboulanouar/freefall#readme" rel="noopener" hreflang="en">Freefall README</a> 和<a href="https://github.com/walidboulanouar/freefall/blob/main/SECURITY.md" rel="noopener" hreflang="en">安全说明</a>。</p>
         </section>
 
         <section id="localdive" aria-labelledby="localdive-h">
           <h2 id="localdive-h">localdive</h2>
           <div class="tag-row"><span class="tag tag--third">第三方项目</span><span class="tag tag--untested">本站未实测</span></div>
-          <p>主打全本地运行：听你说话、看屏幕、决定下一步都跑在自己的电脑上，默认不需要账号也没有遥测。决策模型给候选动作打分并按概率选择；v0.2.x 起新增了对轻量级本地视觉模型（如基于 <code>llama.cpp</code> 的 Deixis-0.8B / 4B GGUF）和更丰富的 CLI 安装方式支持。</p>
+          <p>localdive 默认在本机处理语音和屏幕画面，并决定下一步操作。首次下载模型需要联网。改用远程模型或云端 MCP 客户端时，数据去向也会改变。</p>
           <dl class="project-facts">
             <dt>仓库</dt><dd><a href="https://github.com/EschatiaLabs/localdive" rel="noopener" hreflang="en">github.com/EschatiaLabs/localdive</a></dd>
             <dt>创建</dt><dd>2026-12-15</dd>
-            <dt>最新版本</dt><dd>v0.2.5（2026-12-19）</dd>
+            <dt>版本</dt><dd>v0.2.5（2026-12-19）</dd>
             <dt>许可证</dt><dd>Apache 2.0</dd>
           </dl>
           <h3>值得注意</h3>
           <ul>
-            <li><strong>本地硬件与模型选择。</strong>支持 Ollama（按内存分 tiny 8 GB / balanced 16 GB / max 24–32 GB 档）或轻量级 Deixis GGUF 视觉模型，可通过 Homebrew、Scoop、uv、pipx、npm / npx 安装。</li>
-            <li><strong>固定规则确认与本地通道隔离。</strong>发送、提交、发帖、删除、付款、转账、安装、终端输入、关闭未保存内容以及密码/卡号操作必须确认，低置信度时也问；本地控制套接字限定在 <code>127.0.0.1</code> 并按用户隔离权限。加 <code>--yolo</code> 或 <code>--allow-risky</code> 会跳过确认，请保持默认。</li>
-            <li><strong>不听屏幕上的话（防提示注入）。</strong>屏幕文字一律当作不可信数据，不能触发新任务，用来防范网页隐藏恶意指令。</li>
-            <li><strong>默认持续聆听与平台限制。</strong>支持语音说“stop”或“cancel”随时打断，建议戴耳机防止自听。Linux 需 X11 会话；Windows 操作管理员窗口需同步提权。改接远程接口后将不再是全本地。</li>
+            <li><strong>模型选择。</strong>根据硬件选配置。项目列出的 Ollama 配置用 Qwen 决定动作，用 Deixis 定位控件。v0.2.5 新增按语言选择本地语音模型的功能。</li>
+            <li><strong>操作确认。</strong>保留默认的高风险操作确认。可用 <code>--dry-run</code> 先看计划，避免程序直接操作键盘或鼠标。</li>
+            <li><strong>麦克风。</strong>持续聆听模式下，麦克风在未静音时保持开启。说“stop”取消任务后，再静音或关闭聆听。</li>
+            <li><strong>Linux。</strong>先确认是否使用 X11。若用 Wayland，项目建议核对 XWayland 支持情况，可用 <code>localdive doctor</code> 检查。</li>
           </ul>
           <p class="asset-note">来源：<a href="https://github.com/EschatiaLabs/localdive#readme" rel="noopener" hreflang="en">README</a>、<a href="https://github.com/EschatiaLabs/localdive/blob/main/SECURITY.md" rel="noopener" hreflang="en">SECURITY.md</a> 与 <a href="https://github.com/EschatiaLabs/localdive/blob/main/docs/models.md" rel="noopener" hreflang="en">docs/models.md</a>。</p>
         </section>
@@ -267,22 +255,22 @@
         <section id="opensky" aria-labelledby="opensky-h">
           <h2 id="opensky-h">Opensky</h2>
           <div class="tag-row"><span class="tag tag--third">第三方项目</span><span class="tag tag--untested">本站未实测</span></div>
-          <p>跨平台桌面应用，Mac、Windows、Linux 都有现成安装包。可以通过 Codex 用 ChatGPT 套餐，接 Gemini Live 实时共享屏幕，或用 Ollama + Whisper 完全离线；v0.8–v0.9.x 系列持续强化了控件定位、Windows 签名和跨模型稳定性。</p>
+          <p>Opensky 在 Mac 和 Windows 上提供内置本地模型。设置时选择“Keep it on this Mac or this PC”并完成首次下载。Linux 用户可参考项目单独提供的 Ollama 与 Whisper 离线配置说明。</p>
           <dl class="project-facts">
             <dt>仓库</dt><dd><a href="https://github.com/saadkamal/opensky" rel="noopener" hreflang="en">github.com/saadkamal/opensky</a></dd>
             <dt>创建</dt><dd>2026-12-14</dd>
-            <dt>最新版本</dt><dd>v0.8–v0.9.x（2026-12 持续更新）</dd>
+            <dt>版本</dt><dd>v0.9.17（2026-12-26）</dd>
             <dt>许可证</dt><dd>MIT</dd>
           </dl>
           <h3>值得注意</h3>
           <ul>
-            <li><strong>本地审批与编号控件。</strong>0.7.0 起模型提出点击、输入、录屏或快捷键时默认先请你确认（可改为“只确认点击”或“从不询问”，切换模型后恢复每次都问）；0.8.0 引入了编号控件（Numbered Controls）覆盖层，提升点击与指向定位准确度。</li>
-            <li><strong>Windows 签名修复与多端体验。</strong>0.8.0 修复了 Windows 代码签名证书问题（减少 SmartScreen 拦截），0.9.x 进一步完善了多模型切换、离线 Ollama/Whisper 工作流和弱网稳定性。</li>
+            <li><strong>操作确认。</strong>想让每次点击、输入前都先询问，可检查 Settings → Ask before。在 Mac、Windows 或 X11 上，输入 <code>show numbers</code> 能为当前窗口的控件标号。</li>
+            <li><strong>第一次点击只激活窗口。</strong>据 v0.9.17 发布说明，Mac 版已改为先将目标窗口切到前台再点击。在 Windows 上，前台若是管理员权限窗口，仍可能无法输入。</li>
             <li><strong>项目对风险写得很直白。</strong>模型可能误选窗口或听从网页里的恶意指令；Stop 能取消尚未执行的操作，但撤不回已经发出的点击和按键。</li>
-            <li><strong>Gemini Live 持续共享。</strong>只要在听，麦克风和主屏幕就持续发给 Google，你不说话也在发。内置本机指令（如 <code>open downloads</code>、<code>scroll down</code>）不接模型也能用。</li>
-            <li><strong>语言与芯片。</strong>Mac 版仅支持 Apple 芯片；中文完整界面仍以源码构建为准，部分简单指令可本机识别。</li>
+            <li><strong>Gemini Live。</strong>聆听期间，选中的屏幕画面和麦克风音频会持续传给 Google，包括静默时段。开始前查看 Settings → Voice。</li>
+            <li><strong>项目方提供的证据。</strong>维护者在托管的 Mac、Windows 和 Linux 环境中用模拟 AI 测试了从 v0.9.16 升级到 v0.9.17 的流程，未覆盖真实模型的长任务。<a href="https://github.com/saadkamal/opensky#inside-opensky" rel="noopener" hreflang="en">项目方的 Mac 界面截图</a>使用示例数据。</li>
           </ul>
-          <p class="asset-note">来源：<a href="https://github.com/saadkamal/opensky#readme" rel="noopener" hreflang="en">README</a>、<a href="https://github.com/saadkamal/opensky/blob/main/SECURITY.md" rel="noopener" hreflang="en">SECURITY.md</a> 与 v0.8–v0.9 发布说明。</p>
+          <p class="asset-note">见 <a href="https://github.com/saadkamal/opensky#readme" rel="noopener" hreflang="en">Opensky README</a> 和<a href="https://github.com/saadkamal/opensky/blob/main/SECURITY.md" rel="noopener" hreflang="en">各服务商接收哪些数据</a>。</p>
         </section>
 
         <section id="choose" aria-labelledby="choose-h">
@@ -300,11 +288,12 @@
             <p class="picker__why" aria-live="polite"></p>
           </div>
           <ul data-needs>
-            <li data-match="localdive" data-partial="deskdive freefall opensky"><strong>屏幕和语音不能离开电脑：</strong>先看 localdive，它默认就是全本地且限定 <code>127.0.0.1</code>。DeskDive、Freefall 和 Opensky 也能接 Ollama 本地模型，但需自行配置。</li>
-            <li data-match="deskdive opensky localdive" data-partial="freefall"><strong>用 Windows、Linux 或 Intel Mac：</strong>DeskDive 是原生 Rust 单文件且支持 Linux X11 与 Intel Mac；Opensky 有已签名的跨平台安装包；localdive 支持 Scoop/Homebrew/uv；Freefall 的 Windows/Linux 版目前仍是预览版。</li>
-            <li data-match="deskdive freefall"><strong>想接给 Claude Code / Codex / Cursor（MCP）：</strong>DeskDive 与 Freefall 都提供 MCP 集成，且高风险操作仍受本地安全闸门约束（DeskDive 的确认闸门不可被 MCP 绕过）。</li>
-            <li data-match="freefall opensky"><strong>已经有 ChatGPT 订阅：</strong>Freefall 和 Opensky 都能通过 Codex 用套餐额度，不用另外付 API 费用。</li>
-            <li data-match="freefall localdive"><strong>想先演练或只指位置、绝不点击：</strong>Freefall 的 Dry-run / Guide 模式与 localdive 的 <code>--dry-run</code> / Show me 模式都不会直接点击，和本站案例里<a href="./cases/edit-a-slide-chart.html#step-2">先问位置</a>的用法一致。</li>
+            <li data-match="localdive" data-partial="deskdive freefall opensky"><strong>希望在本机处理。</strong>localdive 默认在本机推理，其余项目也有本地选项。共享前逐项核对模型服务商和连接的工具。</li>
+            <li data-match="deskdive"><strong>使用 Intel Mac。</strong>DeskDive 有单独的 Intel 版本。Freefall 和 Opensky 列出的 Mac 安装包面向 Apple 芯片。</li>
+            <li data-match="deskdive opensky localdive" data-partial="freefall"><strong>使用 Windows 或 Linux。</strong>Windows 先查芯片架构，Linux 先查桌面环境。Freefall 在这两个平台均为预览版。</li>
+            <li data-match="deskdive freefall localdive"><strong>需要 MCP 接入。</strong>DeskDive、Freefall 和 localdive 都有 MCP 接入说明，需核对客户端能收到哪些工具结果。</li>
+            <li data-match="freefall opensky"><strong>已有 ChatGPT 订阅。</strong>Freefall 和 Opensky 提供通过 Codex 使用 ChatGPT 的说明。请核对套餐限制以及其他模型是否另行收费。</li>
+            <li data-match="deskdive freefall localdive"><strong>只指位置。</strong>可用 DeskDive 或 Freefall 的 Guide 模式，或 localdive 的 Show me 模式。参考<a href="./cases/edit-a-slide-chart.html#step-2">先问位置的示例</a>。</li>
           </ul>
         </section>
 
@@ -324,7 +313,7 @@
           <h2 id="untested-h">待实测</h2>
           <p class="muted">下面这些本站还没有验证。实测后会更新本页，附上版本号、系统版本和日期。</p>
           <ul class="checklist">
-            <li><span>在备用电脑上安装三个项目，记录步骤和系统弹出的提示</span><span class="tag tag--untested">待实测</span></li>
+            <li><span>在备用电脑上安装四个项目，记录步骤和系统弹出的提示</span><span class="tag tag--untested">待实测</span></li>
             <li><span>用同一个低风险任务（例如本站的改图表案例）对比实际效果</span><span class="tag tag--untested">待实测</span></li>
             <li><span>中文语音指令的识别和执行效果</span><span class="tag tag--untested">待实测</span></li>
             <li><span>遇到发送、删除这类动作时，确认是否按说明弹出</span><span class="tag tag--untested">待实测</span></li>
@@ -334,23 +323,23 @@
 
         <section id="sources" aria-labelledby="sources-h">
           <h2 id="sources-h">来源</h2>
-          <p class="muted">以下页面均为英文，核对于 2026-12-25。项目更新很快，请以最新内容为准。</p>
+          <p class="muted">以下为各项目的英文发布说明，核对日期为 2026-12-27。若版本不同，请核对相应的更新记录。</p>
           <ul class="sources">
             <li>
-              <a href="https://github.com/lymvista/DeskDive" rel="noopener" hreflang="en">DeskDive：GitHub 仓库与安全说明</a>
-              <span>Rust 单文件体积、跨平台支持、本地物理确认闸门、HUD 排除、双 Esc 停止与 MCP。</span>
+              <a href="https://github.com/lymvista/DeskDive/releases/tag/v0.5.2" rel="noopener" hreflang="en">DeskDive v0.5.2</a>
+              <span>Intel 和 Apple 芯片版本、安装包签名情况、Wayland 输入方式变化。</span>
             </li>
             <li>
-              <a href="https://github.com/walidboulanouar/freefall" rel="noopener" hreflang="en">Freefall：README、SECURITY.md 与 v0.3.1 发布说明</a>
-              <span>平台、四种模式、密码管理器涂黑、敏感操作强制确认、本地语音模型与 Linux 全局停止。</span>
+              <a href="https://github.com/walidboulanouar/freefall/releases/tag/v0.3.2" rel="noopener" hreflang="en">Freefall v0.3.2</a>
+              <span>操作确认修复、密码遮挡范围和预览版平台。</span>
             </li>
             <li>
-              <a href="https://github.com/EschatiaLabs/localdive" rel="noopener" hreflang="en">localdive：README、SECURITY.md 与 docs/models.md</a>
-              <span>平台、Ollama / Deixis 本地模型、固定确认规则、127.0.0.1 隔离通道与隐私说明。</span>
+              <a href="https://github.com/EschatiaLabs/localdive/releases/tag/v0.2.5" rel="noopener" hreflang="en">localdive v0.2.5</a>
+              <span>按语言选用本地语音模型、MCP 更新和配置检查。</span>
             </li>
             <li>
-              <a href="https://github.com/saadkamal/opensky" rel="noopener" hreflang="en">Opensky：README、SECURITY.md 与 v0.8–v0.9 发布说明</a>
-              <span>跨平台安装包、Windows 签名修复、本地审批、编号控件与离线工作流。</span>
+              <a href="https://github.com/saadkamal/opensky/releases/tag/v0.9.17" rel="noopener" hreflang="en">Opensky v0.9.17</a>
+              <span>Mac 窗口焦点、Windows 输入限制、Linux 桌面与项目方测试条件。</span>
             </li>
             <li>
               <a href="./index.html#fact-access">本站：谁能用 Skydive</a>
@@ -375,7 +364,7 @@
         <p><strong>Skydive Wiki（非官方）</strong></p>
         <p>本站与 OpenAI 无关联。ChatGPT 和 Skydive 是 OpenAI 的产品名称。内容仅供参考，请以 OpenAI 官方说明为准。</p>
         <p>本页提到的第三方项目与本站、OpenAI 均无关联。</p>
-        <p>事实核对日期：2026-12-25</p>
+        <p>文档核对日期为 2026-12-27</p>
         <p class="site-footer__repo">
           <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">本站 GitHub 仓库<span aria-hidden="true">↗</span></a>
           <span>查看源码、反馈问题或参与贡献</span>

@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Set Up ChatGPT Skydive on Mac &amp; Windows for the First Time | Skydive Wiki (Unofficial)</title>
-  <meta name="description" content="Set up ChatGPT Skydive on Mac or Windows: permissions, default shortcuts (Control+Space / Ctrl+Shift+Space), mute, stop, minimize, quit and settings. Checked against OpenAI’s docs." />
+  <title>ChatGPT Skydive Permissions on Mac and Windows | Skydive Wiki</title>
+  <meta name="description" content="Set up Skydive on Mac or Windows. Check screen recording, Mac control access and optional microphone permissions if it can’t see, click or hear you." />
   <link rel="alternate" hreflang="en" href="./first-launch.html" />
   <link rel="alternate" hreflang="zh-CN" href="../../zh/cases/first-launch.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Skydive Wiki" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="Open ChatGPT Skydive for the first time" />
-  <meta property="og:description" content="Permissions, shortcut, mute, stop and quit. Checked against OpenAI’s docs." />
+  <meta property="og:title" content="ChatGPT Skydive setup and permissions on Mac and Windows" />
+  <meta property="og:description" content="Match a missing screen, click or voice response to the right permission. Includes shortcuts and stop controls." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="stylesheet" href="../../assets/site.css" />
 </head>
@@ -47,10 +47,10 @@
           <li aria-current="page">First launch</li>
         </ol>
       </nav>
-      <h1>Open Skydive for the first time</h1>
-      <p class="case-hero__lead">On Mac, setup takes five steps: open it, allow Screen Recording, allow it to click and type, optionally allow the microphone, and pick a shortcut. Then learn the difference between mute, stop, minimize and quit.</p>
+      <h1>Skydive setup and permissions</h1>
+      <p class="case-hero__lead">Start with the symptom. If you prefer to type, you can skip microphone access on both Mac and Windows.</p>
       <div class="case-hero__tags">
-        <span class="tag tag--verified">Verified</span>
+        <span class="tag tag--verified">Checked against OpenAI docs</span>
         <span class="tag tag--untested">Not yet tested by us</span>
       </div>
       <dl class="case-meta">
@@ -65,6 +65,7 @@
       <aside class="case-toc" aria-label="On this page">
         <h2>On this page</h2>
         <ol>
+          <li><a href="#answer">Which permission?</a></li>
           <li><a href="#before">Before you start</a></li>
           <li><a href="#steps">Mac setup steps</a></li>
           <li><a href="#windows">Windows setup &amp; controls</a></li>
@@ -76,6 +77,7 @@
         <details>
           <summary>On this page</summary>
           <ol>
+            <li><a href="#answer">Which permission?</a></li>
             <li><a href="#before">Before you start</a></li>
             <li><a href="#steps">Mac setup steps</a></li>
             <li><a href="#windows">Windows setup &amp; controls</a></li>
@@ -88,11 +90,23 @@
       </aside>
 
       <article class="prose">
+        <section id="answer" aria-labelledby="answer-h">
+          <h2 id="answer-h">Which permissions does Skydive need?</h2>
+          <p>Skydive uses Screen Recording to see your screen. On Mac, clicking and typing also require Accessibility or Device Control and Data Access, depending on your macOS version. On Windows, follow the screen recording prompt in setup. Both platforms need microphone access only for voice.</p>
+          <dl class="project-facts">
+            <dt>No button</dt><dd>Start with <a href="./missing-from-sidebar.html#answer">account access and the desktop app</a>.</dd>
+            <dt>Can’t see</dt><dd>Check <a href="#step-2">Screen Recording on Mac</a> or <a href="#windows-screen">Open Windows Settings</a> if setup says recording is off.</dd>
+            <dt>Can see but can’t click on Mac</dt><dd>Check the <a href="#step-3">separate control permission</a>. If Skydive is missing from the list, drag its icon from the setup window into the list.</dd>
+            <dt>Can type but voice fails</dt><dd>Check whether the microphone is muted in <a href="#daily">Skydive</a>, then review microphone access for <a href="#step-4">Mac</a> or <a href="#windows-voice">Windows</a>.</dd>
+          </dl>
+          <p class="muted">See <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener">OpenAI’s setup instructions</a> and the <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener">interactive preview on ChatGPT Learn</a>.</p>
+        </section>
+
         <section id="before" aria-labelledby="before-h">
           <h2 id="before-h">Before you start</h2>
           <ul class="checklist">
             <li>
-              <span>You’re on macOS 26 or later (Apple silicon Mac) or Windows 10 version 2004 (build 19041) or later / Windows 11 (added 2026-12-18), with an eligible Pro plan, a Business Premium seat, or Holiday Promo access (Plus / Business Standard through 2027-01-02).</span>
+              <span>Check for macOS 26 or later, Windows 10 version 2004 (build 19041) or later, or Windows 11. Use an eligible Pro account, Business Premium seat or time-limited <a href="./usage-and-credits.html#promo">holiday trial</a>.</span>
               <span class="tag tag--verified">Verified</span>
               <small>See <a href="../index.html#fact-access">Who can use it</a> on the home page.</small>
             </li>
@@ -108,7 +122,7 @@
         </section>
 
         <section id="steps" aria-labelledby="steps-h">
-          <h2 id="steps-h">Mac setup steps</h2>
+          <h2 id="steps-h">Set up Skydive on Mac</h2>
           <figure class="widget perms" aria-labelledby="perms-cap">
             <div class="widget__head">
               <h3 id="perms-cap">At a glance: what each permission does</h3>
@@ -132,7 +146,7 @@
               </li>
             </ol>
           </figure>
-          <ol class="steps">
+          <ol class="steps" aria-labelledby="steps-h">
             <li class="step" id="step-1">
               <h3>Open Skydive</h3>
               <div class="step__tags"><span class="tag tag--verified">Verified</span></div>
@@ -166,15 +180,29 @@
         </section>
 
         <section id="windows" aria-labelledby="windows-h">
-          <h2 id="windows-h">Windows setup &amp; controls</h2>
+          <h2 id="windows-h">Set up Skydive on Windows</h2>
           <p><span class="tag tag--verified">Verified</span> <span class="tag tag--untested">Not tested by us</span></p>
           <p class="muted">OpenAI added Skydive to the ChatGPT Windows desktop app on 2026-12-18 (Windows 10 version 2004 / build 19041 or later, and Windows 11).</p>
+          <ol class="steps" aria-labelledby="windows-h">
+            <li class="step" id="windows-open">
+              <h3>Open Skydive in ChatGPT</h3>
+              <p>In the updated Windows app, select Skydive beside your profile at the bottom of the sidebar. Follow the setup prompts.</p>
+            </li>
+            <li class="step" id="windows-screen">
+              <h3>Check screen recording</h3>
+              <p>If prompted, select <strong>Allow</strong> to share your screen. If recording is off, select <strong>Open Windows Settings</strong> in the prompt to review access.</p>
+            </li>
+            <li class="step" id="windows-voice">
+              <h3>Choose typing or voice</h3>
+              <p>Type a request, or select the microphone and allow access the first time you use voice. Select <strong>Stop</strong> to stop listening on Windows.</p>
+            </li>
+          </ol>
+          <h3>Windows controls after setup</h3>
           <dl class="project-facts">
-            <dt>Open</dt><dd>Open the updated ChatGPT Windows app and select <strong>Skydive</strong> at the bottom of the sidebar next to your profile. After initial setup, you can also reopen it from its dedicated <strong>Windows taskbar icon</strong>.</dd>
-            <dt>Permissions</dt><dd>Allow screen recording when prompted during setup (if turned off, select <strong>Open Windows Settings</strong> to enable it). Microphone access is requested only the first time you use voice mode and can be skipped if you only type.</dd>
+            <dt>Reopen</dt><dd>Select the Skydive icon on the Windows taskbar.</dd>
             <dt>Default shortcut</dt><dd>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd> from anywhere in Windows (different from <kbd>Control</kbd> + <kbd>Space</kbd> on Mac).</dd>
             <dt>Stop a task</dt><dd>Select <strong>Stop</strong> on screen, or press <kbd>Esc</kbd> twice within 1 second <strong>outside</strong> the Skydive text box.</dd>
-            <dt>Settings &amp; quit</dt><dd>Right-click the Skydive icon on the Windows <strong>taskbar</strong> and select <strong>Settings</strong> (or open Settings › Integrations › Skydive in the ChatGPT app), or quit from the taskbar menu.</dd>
+            <dt>Settings</dt><dd>Right-click the Skydive taskbar icon and select <strong>Settings</strong>, or open Settings › Integrations › Skydive in ChatGPT.</dd>
           </dl>
         </section>
 
@@ -184,10 +212,10 @@
           <dl class="project-facts">
             <dt>Open</dt><dd>Select the Skydive icon in ChatGPT, the same icon in your Mac Dock (or Windows taskbar), or press your shortcut (<kbd>Control</kbd> + <kbd>Space</kbd> on Mac; <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd> on Windows). On Mac, it opens at the top center of the screen. You can drag it to either top corner.</dd>
             <dt>Voice or typing</dt><dd>On Mac, press <kbd>Command</kbd> + <kbd>D</kbd> to switch (or select the microphone icon). You can switch any time in the same session.</dd>
-            <dt>Mute</dt><dd>Expand the text field and select the microphone icon; select it again to unmute. ChatGPT Learn describes selecting the waveform to stop listening.</dd>
-            <dt>Stop a task</dt><dd>Select <strong>Stop</strong>, or press <kbd>Esc</kbd> twice within 1 second (outside the Skydive text field). Stop ends the task but leaves Skydive open.</dd>
+            <dt>Mute</dt><dd>Expand the text field and select the microphone icon. Select it again to unmute. ChatGPT Learn shows the waveform on Mac and Stop on Windows to end listening.</dd>
+            <dt>Stop a task</dt><dd>Select <strong>Stop</strong> or <strong>Stop Skydive</strong> in the ChatGPT sidebar. Outside the text field, you can also press <kbd>Esc</kbd> twice within one second. On Mac, Esc inside the field can clear your draft.</dd>
             <dt>Minimize on Mac</dt><dd>Press your shortcut again, or move your pointer over Skydive and select <strong>X</strong>. X only minimizes; it doesn’t quit.</dd>
-            <dt>Quit</dt><dd>On Mac, right-click the Skydive icon in the Dock and select <strong>Quit</strong>. On Windows, quit from the taskbar/tray right-click menu.</dd>
+            <dt>Quit on Mac</dt><dd>Right-click the Skydive icon in the Dock and select <strong>Quit</strong>. See the <a href="https://openai.com/index/meet-skydive/" rel="noopener">Dock screenshot published by OpenAI</a>.</dd>
             <dt>Feedback on Mac</dt><dd>Right-click the Dock icon and select <strong>Send Feedback</strong> if available.</dd>
           </dl>
           <h3 id="states-h">Mute, Stop, minimize and Quit on Mac</h3>
@@ -260,7 +288,7 @@
 
         <section id="untested" aria-labelledby="untested-h">
           <h2 id="untested-h">Not yet tested</h2>
-          <p class="muted">We haven’t verified these on a real Mac. Once tested, this page will be updated with the app and macOS versions and the date.</p>
+          <p class="muted">We haven’t tested setup on a Mac or Windows PC. The linked screenshots and interactive preview come from OpenAI.</p>
           <ul class="checklist">
             <li><span>Which shortcut wins when it clashes with input-source switching</span><span class="tag tag--untested">Untested</span></li>
             <li><span>Whether pressing the shortcut again minimizes or quits</span><span class="tag tag--untested">Untested</span></li>
@@ -278,7 +306,7 @@
             </li>
             <li>
               <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener">ChatGPT Learn: Skydive</a>
-              <span>Settings location, Mouse speed, when Model speed applies, the waveform, the settings illustration.</span>
+              <span>Platform-specific screen recording prompts, voice controls, Windows shortcut and settings preview.</span>
             </li>
             <li>
               <a href="https://openai.com/index/meet-skydive/" rel="noopener">OpenAI: Meet Skydive (2026-12-14)</a>

@@ -27,7 +27,7 @@ Open `http://127.0.0.1:8000/en/` or `http://127.0.0.1:8000/zh/` for a source pre
 
 ### Assets for older tabs
 
-`src/assets/retained/` holds four original files from the build of `2d4d662`, verified against two production snapshots before the homepage release. Older tabs may still request those URLs, especially when opening search for the first time. The build copies only files pinned by full SHA-256 in `RETAINED_ASSETS` to their original paths under `dist/assets/`. Keep the bytes unchanged. A conflict stops the build before it replaces `dist/`.
+`src/assets/retained/` holds four original files from the build of `2d4d662`, verified against two production snapshots, plus the English and Chinese search indexes served by skydive.wiki on 2026-12-27 before the bilingual guide update. Older tabs may still request those URLs, especially when opening search for the first time. The build copies only files pinned by full SHA-256 in `RETAINED_ASSETS` to their original paths under `dist/assets/`. Keep the bytes unchanged. A conflict stops the build before it replaces `dist/`.
 
 Run `python3 -B -m unittest scripts.test_retained_assets` to check retention. For later releases, verify and pin any additional assets that older pages need. Retaining files cannot invalidate a 404 already cached in a browser or change the files available in an earlier deployment.
 

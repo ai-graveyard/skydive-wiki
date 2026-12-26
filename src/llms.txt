@@ -6,29 +6,29 @@ All facts marked as verified are drawn from OpenAI's official documentation and 
 
 ## English Pages
 
-- [Home — ChatGPT Skydive Guide (Mac & Windows)](https://skydive.wiki/): Requirements (macOS 26+ on Apple silicon, and Windows 10 2004+/11 added 2026-12-18), permissions, shortcuts (`Control + Space` on Mac, `Ctrl + Shift + Space` on Windows), usage limits, Holiday Promo (1 hr/week free for Plus & Business Standard through 2027-01-02), examples, OpenAI sources, and untested third-party alternatives.
-- [Open Skydive for the First Time (Mac & Windows)](https://skydive.wiki/en/cases/first-launch): Mac permissions (Screen Recording & Accessibility), Windows setup & taskbar controls, default shortcuts, mute, stop, minimize, and fully quit Skydive.
+- [Home — ChatGPT Skydive Guide (Mac & Windows)](https://skydive.wiki/): Requirements, permissions, shortcuts, usage limits, examples, OpenAI sources and third-party alternatives.
+- [Skydive permissions and setup](https://skydive.wiki/en/cases/first-launch): Separate steps for Mac and Windows. Check screen recording, Mac control permission and optional microphone access.
 - [Custom Instructions & Workflow Templates](https://skydive.wiki/en/cases/custom-instructions): Where to set Custom instructions on Mac and Windows, four copyable presets (safety guardrails, coach mode, default apps, concise usage-saving rules), and speed settings.
 - [Safety, Privacy & Prompt Injection](https://skydive.wiki/en/cases/safety-and-privacy): Data retention and non-training policy, defending against on-screen prompt injection, multi-monitor precautions, and when not to use Skydive.
-- [Skydive Missing from the ChatGPT Sidebar?](https://skydive.wiki/en/cases/missing-from-sidebar): Five ordered checks — device (macOS 26+ or Windows 10 2004+/11), plan and seat (including Holiday Promo), region, and app update, then quit and reopen.
+- [Skydive Missing from the ChatGPT Sidebar?](https://skydive.wiki/en/cases/missing-from-sidebar): Check ChatGPT versus Classic, OS requirements, plan, workspace, updates and Windows rollout.
 - [Usage Limits and Credits by Plan](https://skydive.wiki/en/cases/usage-and-credits): Pro and Business Premium share usage with ChatGPT Work and Codex. Eligible Plus and Business Standard users have a separate holiday trial (up to 60 min/week through 2027-01-02 at 10 a.m. PT). Covers background listening, weekly limits, pauses, credits and Business auto-reload caps.
 - [Ask Where a Setting Is (Dark Mode Example)](https://skydive.wiki/en/cases/show-me-where): Have Skydive point to a switch or explain in text instead of clicking for you.
 - [Edit a Slide Chart with Skydive](https://skydive.wiki/en/cases/edit-a-slide-chart): Six steps, copyable sample prompts, how to stop, OpenAI sources, and what remains untested.
 - [Collect Web Info into a Spreadsheet](https://skydive.wiki/en/cases/cross-app-research): Side-by-side browser and Excel / Numbers / Google Sheets workflow with live mid-task steering and copyable prompts.
-- [Open-Source Alternatives to ChatGPT Skydive](https://skydive.wiki/en/open-source-alternatives): Comparison of DeskDive (v0.4.x), Freefall (v0.3.1), localdive (v0.2.5), and Opensky (v0.8–v0.9.x) — platforms, models, screen data, risky-action checks, and how to stop. Checked 2026-12-25; not tested by this site.
+- [Open-Source Alternatives to ChatGPT Skydive](https://skydive.wiki/en/open-source-alternatives): Compare DeskDive, Freefall, localdive and Opensky by platform, local models, data sharing and stop controls. Based on linked releases. No hands-on testing by this site.
 
 ## 中文页面（Simplified Chinese）
 
 - [首页 — ChatGPT Skydive 中文指南](https://skydive.wiki/zh/): Mac 与 Windows（2026-12-18 新增）系统要求、权限、快捷键（Mac `Control + Space` / Windows `Ctrl + Shift + Space`）、停止方法、用量与假日免费试用、任务案例、OpenAI 官方来源与第三方开源替代说明。
-- [第一次打开 ChatGPT Skydive（Mac 与 Windows）](https://skydive.wiki/zh/cases/first-launch): Mac 权限与五步设置、Windows 任务栏与快捷键、语音/打字切换、静音、最小化与退出，以及可调设置。
+- [Skydive 首次设置与权限排查](https://skydive.wiki/zh/cases/first-launch): 分别介绍 Mac 与 Windows 设置步骤、屏幕录制、Mac 控制权限、可选的麦克风权限及快捷键。
 - [自定义指令与实用模板](https://skydive.wiki/zh/cases/custom-instructions): 设置入口、官方示例、四套可一键复制的安全护栏/教练模式/默认软件/省额度模板，以及速度档位搭配。
 - [安全、隐私与防提示注入](https://skydive.wiki/zh/cases/safety-and-privacy): 数据保留与训练政策、网页隐藏指令（Prompt Injection）风险防法、多显示器注意项，以及什么时候别用 Skydive。
-- [ChatGPT 侧边栏里找不到 Skydive 怎么办](https://skydive.wiki/zh/cases/missing-from-sidebar): 按顺序检查设备与系统版本（Mac/Windows）、账号与套餐（含假日试用）、地区和应用更新，最后退出重开。
+- [ChatGPT 侧边栏里找不到 Skydive 怎么办](https://skydive.wiki/zh/cases/missing-from-sidebar): 区分 ChatGPT 与 Classic，检查系统版本、套餐、工作区、应用更新及 Windows 分批开放情况。
 - [用量、额度与 credits：各套餐能用多久](https://skydive.wiki/zh/cases/usage-and-credits): Pro 和 Business Premium 与 ChatGPT Work、Codex 共用额度。符合条件的 Plus 和 Business Standard 用户享有单独的假日试用时长（每周最多 60 分钟，截至太平洋时间 2027-01-02 上午 10 点）。另含后台聆听、每周限额、暂停提醒、credits 扣费与 Business 自动充值上限。
 - [问它某个设置在哪里（深色模式为例）](https://skydive.wiki/zh/cases/show-me-where): 只让它指给你看而不是代劳，附取自 OpenAI 官方示例的指令。
 - [用 Skydive 修改幻灯片图表](https://skydive.wiki/zh/cases/edit-a-slide-chart): 六个步骤、可复制示例口令、停止方法、OpenAI 官方来源与待实测项。
 - [跨应用收集网页资料并整理成表格](https://skydive.wiki/zh/cases/cross-app-research): 浏览器与 Excel / Numbers / Google Sheets 左右并排工作流，支持中途打断加列排序，附六步流程与可复制口令。
-- [ChatGPT Skydive 开源替代项目](https://skydive.wiki/zh/open-source-alternatives): DeskDive（v0.4.x）、Freefall（v0.3.1）、localdive（v0.2.5）、Opensky（v0.8–v0.9.x）对比（平台、模型、屏幕数据去向、危险操作确认与停止方法），2026-12-25 核对，本站未实测。
+- [ChatGPT Skydive 开源替代项目](https://skydive.wiki/zh/open-source-alternatives): 根据各项目发布说明，对比 DeskDive、Freefall、localdive 和 Opensky 的平台、本地模型、数据去向和停止方法。本站未实测。
 
 ## Site Info
 

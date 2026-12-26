@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Open-Source Alternatives to ChatGPT Skydive: DeskDive, Freefall, localdive &amp; Opensky | Skydive Wiki (Unofficial)</title>
-  <meta name="description" content="Can’t use ChatGPT Skydive? Compare DeskDive, Freefall, localdive and Opensky: platforms, where your screen goes, risky-action checks and how to stop them. Checked 2026-12-25; not tested by us." />
+  <title>4 Open-Source ChatGPT Skydive Alternatives for Local Use | Skydive Wiki (Unofficial)</title>
+  <meta name="description" content="Compare DeskDive, Freefall, localdive and Opensky on Mac, Windows and Linux. Check which models run locally, where screen images go and how to stop a task." />
   <link rel="alternate" hreflang="en" href="./open-source-alternatives.html" />
   <link rel="alternate" hreflang="zh-CN" href="../zh/open-source-alternatives.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Skydive Wiki" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Open-source alternatives to ChatGPT Skydive, compared" />
-  <meta property="og:description" content="DeskDive, Freefall, localdive and Opensky: who sees your screen, what stops a risky click, and how to stop it. Not tested by us; not a recommendation." />
+  <meta property="og:description" content="Compare local models, platform support and stop controls in four projects using their release notes. We haven’t tested the apps." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="stylesheet" href="../assets/site.css" />
 </head>
@@ -47,7 +47,7 @@
         </ol>
       </nav>
       <h1>Open-source alternatives to ChatGPT Skydive</h1>
-      <p class="case-hero__lead">If your plan or region doesn’t include Skydive, you’re on Linux or an older OS, or you want a local open-source option, a few third-party projects do something similar: they listen, look at your screen, and click and type for you. This page only summarizes what each project publishes about itself. We haven’t installed or tested them, and this isn’t a recommendation.</p>
+      <p class="case-hero__lead">Compare four desktop agents by the computer you use, where they process your voice and screen, and how to interrupt a task. We reviewed project documentation and release notes. We haven’t installed these apps.</p>
       <div class="case-hero__tags">
         <span class="tag tag--third">Third-party project</span>
         <span class="tag tag--untested">Not tested by us</span>
@@ -56,7 +56,7 @@
         <div><dt>Listed</dt><dd>4 projects</dd></div>
         <div><dt>Licenses</dt><dd>MIT, Apache 2.0</dd></div>
         <div><dt>Our testing</dt><dd>Not started</dd></div>
-        <div><dt>Facts checked</dt><dd>2026-12-25</dd></div>
+        <div><dt>Docs checked</dt><dd>2026-12-27</dd></div>
       </dl>
     </div>
 
@@ -64,7 +64,8 @@
       <aside class="case-toc" aria-label="On this page">
         <h2>On this page</h2>
         <ol>
-          <li><a href="#first">Read this first</a></li>
+          <li><a href="#answer">Which run locally?</a></li>
+          <li><a href="#first">Before granting access</a></li>
           <li><a href="#overview">At a glance</a></li>
           <li><a href="#deskdive">DeskDive</a></li>
           <li><a href="#freefall">Freefall</a></li>
@@ -78,7 +79,8 @@
         <details>
           <summary>On this page</summary>
           <ol>
-            <li><a href="#first">Read this first</a></li>
+            <li><a href="#answer">Which run locally?</a></li>
+            <li><a href="#first">Before granting access</a></li>
             <li><a href="#overview">At a glance</a></li>
             <li><a href="#deskdive">DeskDive</a></li>
             <li><a href="#freefall">Freefall</a></li>
@@ -93,66 +95,52 @@
       </aside>
 
       <article class="prose">
+        <section id="answer" aria-labelledby="answer-h">
+          <h2 id="answer-h">Which Skydive alternatives can run locally?</h2>
+          <p class="lead">According to the projects’ documentation, localdive uses local models by default. Opensky offers an offline option on Mac and Windows after a model download. DeskDive and Freefall can use Ollama on the same computer. A local model alone doesn’t guarantee that voice, screenshots or tool results stay on the device.</p>
+          <p>On an Intel Mac, <a href="#deskdive">DeskDive v0.5.2</a> has a dedicated build. The Mac downloads for <a href="#freefall">Freefall</a> and <a href="#opensky">Opensky</a> target Apple silicon. For Linux, check your desktop session in the <a href="#overview">comparison table</a> before assuming that a tool can click as well as capture.</p>
+          <p>If Skydive just disappeared, first <a href="./cases/missing-from-sidebar.html">check the sidebar and account</a>. If it paused during a task, check <a href="./cases/usage-and-credits.html">usage limits</a>.</p>
+        </section>
+
         <section id="first" aria-labelledby="first-h">
-          <h2 id="first-h">Read this first</h2>
-          <p class="lead">These apps get the same powers as Skydive: they see your screen and click and type for you. A wrong click costs the same.</p>
+          <h2 id="first-h">Before granting screen or input access</h2>
           <div class="unofficial-note" role="note">
-            <strong>Not OpenAI</strong>
-            <p>Each project below is maintained by independent developers and has no connection to OpenAI or to this guide. Where they mention Skydive, that’s their own comparison.</p>
+            <strong>Independent projects</strong>
+            <p>Each app has its own permissions, providers and terms. None is affiliated with OpenAI or this guide.</p>
           </div>
-          <ul class="checklist">
-            <li>
-              <span>These projects all appeared in mid-to-late December 2026. They’re still at 0.x and can ship multiple releases a day.</span>
-              <span class="tag tag--third">Project docs</span>
-              <small>Checked on 2026-12-25. Each repository is the authority.</small>
-            </li>
-            <li>
-              <span>With a cloud model, screenshots, and sometimes microphone audio, go to the provider you pick. Only an all-local setup keeps them on your computer.</span>
-              <span class="tag tag--third">Project docs</span>
-              <small>What each one sends, and to whom, is in its section below.</small>
-            </li>
-            <li>
-              <span>Most let you reduce or turn off checks before risky actions. Keep the defaults.</span>
-              <span class="tag tag--advice">Our advice</span>
-            </li>
-            <li>
-              <span>Try them somewhere disposable first: a new user account or a spare computer with sample data. Not on your work machine.</span>
-              <span class="tag tag--advice">Our advice</span>
-              <small>Close banking, email and chat windows while you try them.</small>
-            </li>
-            <li>
-              <span>Download only from the GitHub repositories linked below, not from look-alike sites or re-uploads.</span>
-              <span class="tag tag--advice">Our advice</span>
-            </li>
-          </ul>
+          <ol>
+            <li><strong>Check the build.</strong> Match your OS and chip to the <a href="#sources">release notes</a>. Check the publisher and signing status. If you can’t verify a package, stop here.</li>
+            <li><strong>Trace the data.</strong> Check the speech, vision and planning providers separately. A server elsewhere on your home network still receives data. A hosted MCP client may also receive screenshots from <a href="#localdive">localdive</a>.</li>
+            <li><strong>Rehearse a stop.</strong> Use sample data in a separate account with private apps closed. Keep confirmations on. Try a point-only mode where available, then use Stop and check that screen sharing and listening have ended before opening personal files.</li>
+          </ol>
         </section>
 
         <section id="overview" aria-labelledby="overview-h">
           <h2 id="overview-h">At a glance</h2>
-          <p class="muted">From each project’s README and security notes, checked on 2026-12-25. Versions are in the header. Sorted by name, not ranked. On a phone, swipe the table sideways.</p>
+          <p class="muted">Based on the projects’ README files and <a href="#sources">release notes</a> reviewed on 2026-12-27. Versions are in the header. On a phone, swipe the table sideways.</p>
           <div class="table-scroll" role="region" aria-labelledby="overview-cap" tabindex="0">
             <table class="compare">
               <caption id="overview-cap" class="visually-hidden">Four open-source alternatives compared</caption>
               <thead>
                 <tr>
                   <th scope="col"><span class="visually-hidden">Compared</span></th>
-                  <th scope="col">DeskDive<small>v0.4.x</small></th>
-                  <th scope="col">Freefall<small>v0.3.1</small></th>
+                  <th scope="col">DeskDive<small>v0.5.2</small></th>
+                  <th scope="col">Freefall<small>v0.3.2</small></th>
                   <th scope="col">localdive<small>v0.2.5</small></th>
-                  <th scope="col">Opensky<small>v0.8–v0.9.x</small></th>
+                  <th scope="col">Opensky<small>v0.9.17</small></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <th scope="row">Platforms</th>
-                  <td>Linux (X11 live-tested; Wayland capture), macOS (Apple silicon &amp; Intel), Windows</td>
+                  <td>Linux (X11 control, limited Wayland support), macOS (Apple silicon and Intel), Windows x64</td>
                   <td>macOS 14+ (Apple silicon); Windows (MSI) and Linux (AppImage) previews</td>
                   <td>macOS, Windows, Linux (X11 on Linux)</td>
-                  <td>macOS (Apple silicon only), Windows x64, Linux x64</td>
+                  <td>macOS (Apple silicon), Windows, Linux x64 (KDE Plasma and COSMIC on Wayland unsupported)</td>
                 </tr>
                 <tr>
                   <th scope="row">Install</th>
-                  <td>Single native Rust binary (~14–17 MB); shell / PowerShell script or <code>cargo</code></td>
+                  <td>Native Rust binary. Mac and Windows downloads unsigned in v0.5.2</td>
                   <td>One-line installer, DMG, MSI, AppImage or source. Mac DMG isn’t signed with Apple Developer ID</td>
                   <td>Homebrew, Scoop, uv, pipx, npm / npx. Works with Ollama or local GGUF models</td>
                   <td>Installers. Mac build is notarized; v0.8.0 fixed Windows code-signing issues</td>
@@ -173,31 +161,31 @@
                 </tr>
                 <tr>
                   <th scope="row">Who sees your screen</th>
-                  <td>Zero telemetry; stays local with local models, or goes to chosen API; excludes its own HUD from frames</td>
-                  <td>Whole screen goes to chosen model by default; Private mode sends one app; v0.3.1 blacks out password managers</td>
-                  <td>Nobody with local models; control socket bound to <code>127.0.0.1</code>; no telemetry, no account</td>
-                  <td>Depends on connection. Gemini Live streams main screen and mic continuously, even when silent</td>
+                  <td>On-device with local Ollama. A cloud provider receives screen frames when selected</td>
+                  <td>Live shares the screen and audio. Private mode limits capture to one app</td>
+                  <td>Local with on-device endpoints. Connected MCP clients receive tool results</td>
+                  <td>Gemini Live receives the selected screen and mic throughout listening, even during silence</td>
                 </tr>
                 <tr>
                   <th scope="row">What stops a risky action</th>
-                  <td>Local Confirm gate: pauses risky actions for physical click; external MCP &amp; synthetic input cannot bypass</td>
-                  <td>Safety gate: v0.3.1 enforces prompts for logins, signatures, payments &amp; repeat sends even if general prompts are off</td>
+                  <td>Standard mode prompts locally for risky actions. An MCP client cannot approve them</td>
+                  <td>v0.3.2 fixes missing prompts and adds checks for system permissions, payments and passwords</td>
                   <td>Fixed rules for sending, deleting, paying, installing, terminal input, passwords/cards; also asks on low confidence</td>
-                  <td>Local review since v0.7.0 (asks before clicks, typing, recording, shortcuts); v0.8.0 added numbered UI controls</td>
+                  <td>Prompts before actions such as sending and deleting. Approval for every click is optional</td>
                 </tr>
                 <tr>
                   <th scope="row">Practice / point only</th>
-                  <td>HUD overlays &amp; confirmation cards; MCP support for coding agents</td>
+                  <td>Guide mode observes and marks the screen without sending input</td>
                   <td>Dry-run mode; Guide mode (points &amp; draws, never clicks)</td>
                   <td><code>--dry-run</code>; Show me mode (never clicks)</td>
                   <td>Can point to a control on request; no standalone Dry-run documented</td>
                 </tr>
                 <tr>
                   <th scope="row">Emergency stop</th>
-                  <td><kbd>Esc</kbd> twice or HUD Stop; physical mouse movement or keypress pauses immediately</td>
-                  <td><kbd>Esc</kbd> twice within 1 second; Linux v0.3.1 adds global <code>freefall stop</code></td>
+                  <td>Stop on the HUD, or <kbd>Esc</kbd> twice within 350 ms with input monitoring active</td>
+                  <td><kbd>Esc</kbd> twice within one second</td>
                   <td><kbd>Esc</kbd> twice, Stop button, or say “stop”</td>
-                  <td>Stop in bar or tray; <kbd>Esc</kbd> during a task</td>
+                  <td>Stop in the bar, or <kbd>Esc</kbd> where global shortcuts work</td>
                 </tr>
               </tbody>
             </table>
@@ -207,59 +195,59 @@
         <section id="deskdive" aria-labelledby="deskdive-h">
           <h2 id="deskdive-h">DeskDive</h2>
           <div class="tag-row"><span class="tag tag--third">Third-party project</span><span class="tag tag--untested">Not tested by us</span></div>
-          <p>A lightweight, native Rust desktop agent packaged as a single ~14–17 MB binary with no Electron or Chromium shell. It works standalone with voice/text or as an MCP backend for coding assistants such as Claude Code, Codex and Cursor.</p>
+          <p>DeskDive is a native Rust app for voice and text commands. It can also provide desktop tools to coding assistants through MCP.</p>
           <dl class="project-facts">
             <dt>Repository</dt><dd><a href="https://github.com/lymvista/DeskDive" rel="noopener">github.com/lymvista/DeskDive</a></dd>
-            <dt>Version</dt><dd>v0.4.x (active updates, Dec 2026)</dd>
+            <dt>Version</dt><dd>v0.5.2 (2026-12-26)</dd>
             <dt>License</dt><dd>MIT OR Apache 2.0</dd>
           </dl>
           <h3>Worth knowing</h3>
           <ul>
-            <li><strong>Physical-input confirm gate.</strong> Risky actions pause automatically on a local confirmation card until a human physically clicks Confirm. Its security boundary specifies that external MCP callers and synthetic input events cannot approve or bypass this gate; on Wayland backends that can’t verify physical origin, confirmation cards return as unavailable.</li>
-            <li><strong>Immediate physical takeover.</strong> Moving your physical mouse past the deadband or pressing any key pauses execution immediately and releases held inputs; pressing <kbd>Esc</kbd> twice or clicking Stop on the HUD halts the session.</li>
+            <li><strong>Confirmations.</strong> The default Standard policy waits for a local click on risky steps. An MCP client can’t approve a prompt. Unattended mode can skip some prompts.</li>
+            <li><strong>Stopping.</strong> Use Stop on the floating controls. Pausing can leave recording or Watch active. Check both before showing anything private.</li>
             <li><strong>HUD exclusion.</strong> Its floating overlay is automatically excluded from captured frames so the model can’t click or log its own controls.</li>
-            <li><strong>Broad platform support including Intel Macs.</strong> Supports Linux (X11 control, Wayland capture), macOS (Apple silicon and Intel), and Windows, with zero telemetry.</li>
+            <li><strong>Linux input.</strong> The project documents full control under X11. Version 0.5.2 adds optional input paths for some Wayland setups. Check your compositor before relying on them.</li>
           </ul>
-          <p class="asset-note">Sources: <a href="https://github.com/lymvista/DeskDive" rel="noopener">GitHub repository</a> and safety/data boundary docs (checked 2026-12-25).</p>
+          <p class="asset-note">See the project’s <a href="https://github.com/lymvista/DeskDive/blob/main/SECURITY.md" rel="noopener">stop controls and review policies</a>.</p>
         </section>
 
         <section id="freefall" aria-labelledby="freefall-h">
           <h2 id="freefall-h">Freefall</h2>
           <div class="tag-row"><span class="tag tag--third">Third-party project</span><span class="tag tag--untested">Not tested by us</span></div>
-          <p>A macOS-first voice and screen agent that listens and watches at the same time and may start acting before you finish talking. Your chosen model plans the steps while a faster decision model checks intent and risk; v0.3.x added preview builds for Windows (MSI) and Linux (AppImage).</p>
+          <p>Freefall targets Apple silicon Macs running macOS 14 or later. Version 0.3.2 still describes the Windows and Linux downloads as previews. Live mode can start a task while you’re still speaking.</p>
           <dl class="project-facts">
             <dt>Repository</dt><dd><a href="https://github.com/walidboulanouar/freefall" rel="noopener">github.com/walidboulanouar/freefall</a></dd>
             <dt>Created</dt><dd>2026-12-15</dd>
-            <dt>Latest</dt><dd>v0.3.1 (2026-12-23)</dd>
+            <dt>Version</dt><dd>v0.3.2 (2026-12-26)</dd>
             <dt>License</dt><dd>MIT</dd>
           </dl>
           <h3>Worth knowing</h3>
           <ul>
             <li><strong>Four modes.</strong> Dry-run plans and sends no input. Background, the default, acts inside the target app without moving your pointer. Drive uses the real mouse and keyboard and must be allowed in Settings. Guide explains, points and draws, and refuses every acting command.</li>
-            <li><strong>Tighter v0.3.1 safety &amp; privacy protections.</strong> Typing into password, verification code or card fields—and actions like Sign in, Sign, Pay or Buy—now enforce confirmation even if general prompts are disabled, as does sending a second message in the same task. Password manager windows (1Password, Bitwarden, KeePassXC, etc.) are automatically blacked out in captured frames on macOS, Windows and Linux (X11), and sensitive typed text is kept out of logs.</li>
-            <li><strong>On-device speech &amp; Linux global stop.</strong> v0.3.1 fixed macOS download failures for local speech models (Parakeet v3, Canary 180M Flash) and added a desktop-wide Linux stop trigger (<code>freefall stop</code> / <code>SIGUSR1</code>) plus remembered Wayland screen-share choices.</li>
-            <li><strong>Build signing.</strong> The Mac DMG isn’t signed with an Apple Developer ID yet (first launch needs “Open Anyway”); the one-line installer verifies SHA-256 before clearing quarantine.</li>
+            <li><strong>Version change.</strong> The v0.3.2 notes report that some actions in v0.3.1 skipped confirmation. The patch addresses this and adds prompts for system permissions and certain payment and password steps.</li>
+            <li><strong>Masking limits.</strong> Freefall can obscure desktop password manager windows on Mac, Windows and Linux X11. Browser extension popups, web vaults and Wayland are outside that protection. Close them before sharing.</li>
+            <li><strong>Downloads.</strong> The project reports unsigned Mac and Windows packages for v0.3.2 and says it still needs more real-device testing on Windows and Linux.</li>
             <li><strong>Usable by other agents.</strong> Its MCP server lets Claude Code, Codex, Cursor and others watch the screen and send commands through the same safety gate.</li>
           </ul>
-          <p class="asset-note">Sources: <a href="https://github.com/walidboulanouar/freefall#readme" rel="noopener">README</a>, <a href="https://github.com/walidboulanouar/freefall/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a> and v0.3.1 release notes.</p>
+          <p class="asset-note">See the <a href="https://github.com/walidboulanouar/freefall#readme" rel="noopener">Freefall README</a> and <a href="https://github.com/walidboulanouar/freefall/blob/main/SECURITY.md" rel="noopener">security notes</a>.</p>
         </section>
 
         <section id="localdive" aria-labelledby="localdive-h">
           <h2 id="localdive-h">localdive</h2>
           <div class="tag-row"><span class="tag tag--third">Third-party project</span><span class="tag tag--untested">Not tested by us</span></div>
-          <p>Built to run entirely on your own computer: listening, seeing the screen and choosing the next step all use local models, with no account and no telemetry by default. Its decision model scores candidate actions by probability; v0.2.x added lightweight local vision-language support (Deixis-0.8B / 4B GGUF via <code>llama.cpp</code>) and broader CLI installation options.</p>
+          <p>localdive processes speech, screen images and decisions on your computer by default. Initial model downloads require internet access. Choosing a remote model or a hosted MCP client changes where the data goes.</p>
           <dl class="project-facts">
             <dt>Repository</dt><dd><a href="https://github.com/EschatiaLabs/localdive" rel="noopener">github.com/EschatiaLabs/localdive</a></dd>
             <dt>Created</dt><dd>2026-12-15</dd>
-            <dt>Latest</dt><dd>v0.2.5 (2026-12-19)</dd>
+            <dt>Version</dt><dd>v0.2.5 (2026-12-19)</dd>
             <dt>License</dt><dd>Apache 2.0</dd>
           </dl>
           <h3>Worth knowing</h3>
           <ul>
-            <li><strong>Local hardware &amp; models.</strong> Works with Ollama (tiny ~8 GB RAM, balanced 16 GB, max 24–32 GB) or lightweight Deixis GGUF vision models. Installs via Homebrew, Scoop, uv, pipx, npm or npx.</li>
-            <li><strong>Fixed rules &amp; localhost isolation.</strong> Sending, submitting, posting, deleting, paying, installing, terminal input, closing unsaved work and credentials all require confirmation (plus low-confidence prompts). Local control sockets are restricted to <code>127.0.0.1</code> with per-user permissions. Keep defaults—don’t pass <code>--yolo</code> or <code>--allow-risky</code>.</li>
-            <li><strong>Screen text can’t give orders.</strong> On-screen text is treated as untrusted data that can’t start a new task, guarding against prompt injection hidden in web pages.</li>
-            <li><strong>Always listening &amp; platform limits.</strong> Supports saying “stop” or “cancel” mid-task; headphones are recommended to avoid feedback. Linux needs X11; Windows requires running elevated to control elevated apps. Remote servers change the local-only boundary.</li>
+            <li><strong>Models.</strong> Pick a profile for your hardware. The project lists Ollama profiles using Qwen to plan actions and Deixis to locate controls. Version 0.2.5 adds language-based selection of local speech models.</li>
+            <li><strong>Confirmations.</strong> Keep the default prompts for risky steps. Use <code>--dry-run</code> to review planned commands before sending any input.</li>
+            <li><strong>Microphone.</strong> In continuous listening mode the microphone stays open while unmuted. Say “stop” to cancel a task, then mute or turn off listening.</li>
+            <li><strong>Linux.</strong> Check for an X11 session. On Wayland, the project suggests checking XWayland support with <code>localdive doctor</code>.</li>
           </ul>
           <p class="asset-note">Sources: <a href="https://github.com/EschatiaLabs/localdive#readme" rel="noopener">README</a>, <a href="https://github.com/EschatiaLabs/localdive/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a>, <a href="https://github.com/EschatiaLabs/localdive/blob/main/docs/models.md" rel="noopener">docs/models.md</a>.</p>
         </section>
@@ -267,22 +255,22 @@
         <section id="opensky" aria-labelledby="opensky-h">
           <h2 id="opensky-h">Opensky</h2>
           <div class="tag-row"><span class="tag tag--third">Third-party project</span><span class="tag tag--untested">Not tested by us</span></div>
-          <p>A cross-platform desktop app with ready-made installers for Mac, Windows and Linux. Use your ChatGPT plan through Codex, stream your screen to Gemini Live, or go fully offline with Ollama and Whisper; v0.8–v0.9.x strengthened UI targeting, Windows code signing and offline reliability.</p>
+          <p>Opensky offers a built-in local model on Mac and Windows. Select “Keep it on this Mac or this PC” in setup and complete the initial download. On Linux, the project documents a separate offline setup with Ollama and Whisper.</p>
           <dl class="project-facts">
             <dt>Repository</dt><dd><a href="https://github.com/saadkamal/opensky" rel="noopener">github.com/saadkamal/opensky</a></dd>
             <dt>Created</dt><dd>2026-12-14</dd>
-            <dt>Latest</dt><dd>v0.8–v0.9.x (active updates, Dec 2026)</dd>
+            <dt>Version</dt><dd>v0.9.17 (2026-12-26)</dd>
             <dt>License</dt><dd>MIT</dd>
           </dl>
           <h3>Worth knowing</h3>
           <ul>
-            <li><strong>Local review &amp; numbered controls.</strong> Since 0.7.0, model-proposed clicks, typing, recording and shortcuts ask for local approval by default (switching providers resets it to ask every time). Version 0.8.0 added numbered UI control overlays to make visual clicking and pointing more reliable.</li>
-            <li><strong>Windows signing fix &amp; stability.</strong> Version 0.8.0 fixed Windows code-signing certificate issues that triggered SmartScreen blocks, and the 0.9.x series refined provider switching, local Ollama/Whisper workflows and resilience on unstable connections.</li>
+            <li><strong>Approval settings.</strong> For approval before each click and keystroke, check Settings → Ask before. On Mac, Windows or X11, <code>show numbers</code> labels controls in the active window.</li>
+            <li><strong>When a click only activates a window.</strong> The v0.9.17 notes describe a Mac fix that brings the target window forward first. On Windows, an administrator window in front can still prevent input.</li>
             <li><strong>Candid about the risks.</strong> Its security notes warn that models can pick the wrong window or follow malicious on-page instructions, and Stop can’t undo a click or keystroke that already landed.</li>
-            <li><strong>Gemini Live keeps sharing.</strong> While listening, your mic and main screen stream to Google continuously, even when silent. Built-in commands (like <code>open downloads</code> and <code>scroll down</code>) run locally without a model.</li>
-            <li><strong>Platform &amp; languages.</strong> The Mac app supports Apple silicon only; non-default interface languages require a source build.</li>
+            <li><strong>Gemini Live.</strong> While listening, this connection streams your selected screen and mic to Google through periods of silence. Check Settings → Voice before starting.</li>
+            <li><strong>Evidence from the project.</strong> The maintainer tested the v0.9.16 to v0.9.17 update on hosted Mac, Windows and Linux machines with a simulated AI. That check did not cover long requests with a real model. The <a href="https://github.com/saadkamal/opensky#inside-opensky" rel="noopener">project’s Mac screenshots</a> use sample data.</li>
           </ul>
-          <p class="asset-note">Sources: <a href="https://github.com/saadkamal/opensky#readme" rel="noopener">README</a>, <a href="https://github.com/saadkamal/opensky/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a> and v0.8–v0.9 release notes.</p>
+          <p class="asset-note">See the <a href="https://github.com/saadkamal/opensky#readme" rel="noopener">Opensky README</a> and <a href="https://github.com/saadkamal/opensky/blob/main/SECURITY.md" rel="noopener">data sharing by provider</a>.</p>
         </section>
 
         <section id="choose" aria-labelledby="choose-h">
@@ -300,11 +288,12 @@
             <p class="picker__why" aria-live="polite"></p>
           </div>
           <ul data-needs>
-            <li data-match="localdive" data-partial="deskdive freefall opensky"><strong>Your screen and voice must stay on your computer:</strong> start with localdive, which is local by default with <code>127.0.0.1</code> socket isolation. DeskDive, Freefall and Opensky can use local Ollama models too with setup.</li>
-            <li data-match="deskdive opensky localdive" data-partial="freefall"><strong>You’re on Windows, Linux or an Intel Mac:</strong> DeskDive ships a tiny native Rust binary supporting Linux X11 and Intel Macs; Opensky has signed installers; localdive installs via Scoop/Homebrew/uv; Freefall’s Windows and Linux builds are still previews.</li>
-            <li data-match="deskdive freefall"><strong>You want MCP integration for Claude Code / Codex / Cursor:</strong> both DeskDive and Freefall expose MCP tools behind local safety gates (DeskDive’s confirm gate can’t be approved by MCP or synthetic input).</li>
-            <li data-match="freefall opensky"><strong>You already pay for ChatGPT:</strong> Freefall and Opensky can both use your plan’s allowance through Codex, with no separate API bill.</li>
-            <li data-match="freefall localdive"><strong>You want a dry run or point-only mode:</strong> Freefall’s Dry-run / Guide modes and localdive’s <code>--dry-run</code> / Show me modes never click, like <a href="./cases/edit-a-slide-chart.html#step-2">asking where first</a> in our Skydive case.</li>
+            <li data-match="localdive" data-partial="deskdive freefall opensky"><strong>On-device processing.</strong> localdive defaults to local inference. The other projects offer local options. Check every provider and connected tool before sharing your screen.</li>
+            <li data-match="deskdive"><strong>Intel Mac.</strong> DeskDive publishes a separate Intel archive. Freefall and Opensky list Apple silicon Mac downloads.</li>
+            <li data-match="deskdive opensky localdive" data-partial="freefall"><strong>Windows or Linux.</strong> Check your processor on Windows and desktop session on Linux. The Freefall builds for both platforms are previews.</li>
+            <li data-match="deskdive freefall localdive"><strong>MCP integration.</strong> DeskDive, Freefall and localdive document MCP support. Check the client’s access to tool results.</li>
+            <li data-match="freefall opensky"><strong>ChatGPT subscription.</strong> Freefall and Opensky describe ChatGPT sign-in through Codex. Check the plan’s limits and any separate model costs.</li>
+            <li data-match="deskdive freefall localdive"><strong>Point only.</strong> Try Guide in DeskDive or Freefall, or Show me in localdive. See <a href="./cases/edit-a-slide-chart.html#step-2">how to ask for a location first</a>.</li>
           </ul>
         </section>
 
@@ -324,7 +313,7 @@
           <h2 id="untested-h">Not yet tested</h2>
           <p class="muted">We haven’t checked any of this ourselves. Once we do, we’ll update this page with versions, OS details and dates.</p>
           <ul class="checklist">
-            <li><span>Install all three on a spare computer and record the steps and system prompts</span><span class="tag tag--untested">Untested</span></li>
+            <li><span>Install all four on spare computers and record the steps and system prompts</span><span class="tag tag--untested">Untested</span></li>
             <li><span>Compare them on the same low-risk task, such as our chart case</span><span class="tag tag--untested">Untested</span></li>
             <li><span>How well voice commands work in languages other than English</span><span class="tag tag--untested">Untested</span></li>
             <li><span>Whether the check appears as documented before sending or deleting</span><span class="tag tag--untested">Untested</span></li>
@@ -334,23 +323,23 @@
 
         <section id="sources" aria-labelledby="sources-h">
           <h2 id="sources-h">Sources</h2>
-          <p class="muted">Checked on 2026-12-25. These projects change quickly, so go by their latest docs.</p>
+          <p class="muted">Release notes reviewed on 2026-12-27. Check your own version for changes.</p>
           <ul class="sources">
             <li>
-              <a href="https://github.com/lymvista/DeskDive" rel="noopener">DeskDive: GitHub repository &amp; safety boundary docs</a>
-              <span>Single Rust binary, cross-platform support, physical-input confirm gate, HUD exclusion, double-Esc stop, MCP.</span>
+              <a href="https://github.com/lymvista/DeskDive/releases/tag/v0.5.2" rel="noopener">DeskDive v0.5.2</a>
+              <span>Intel and Apple silicon builds, signing status and Wayland input changes.</span>
             </li>
             <li>
-              <a href="https://github.com/walidboulanouar/freefall" rel="noopener">Freefall: README, SECURITY.md and v0.3.1 release notes</a>
-              <span>Platforms, four modes, password-manager blackout, mandatory sensitive-action prompts, local speech &amp; Linux global stop.</span>
+              <a href="https://github.com/walidboulanouar/freefall/releases/tag/v0.3.2" rel="noopener">Freefall v0.3.2</a>
+              <span>Confirmation fix, password masking limits and preview platforms.</span>
             </li>
             <li>
-              <a href="https://github.com/EschatiaLabs/localdive" rel="noopener">localdive: README, SECURITY.md and docs/models.md</a>
-              <span>Platforms, Ollama &amp; Deixis local models, fixed confirmation rules, 127.0.0.1 control channel, privacy.</span>
+              <a href="https://github.com/EschatiaLabs/localdive/releases/tag/v0.2.5" rel="noopener">localdive v0.2.5</a>
+              <span>Local speech models by language, MCP changes and configuration checks.</span>
             </li>
             <li>
-              <a href="https://github.com/saadkamal/opensky" rel="noopener">Opensky: README, SECURITY.md and v0.8–v0.9 release notes</a>
-              <span>Cross-platform installers, Windows signing fix, local review, numbered controls and offline workflows.</span>
+              <a href="https://github.com/saadkamal/opensky/releases/tag/v0.9.17" rel="noopener">Opensky v0.9.17</a>
+              <span>Mac window focus, Windows input limits, Linux desktops and the maintainer’s test conditions.</span>
             </li>
             <li>
               <a href="./index.html#fact-access">This guide: who can use Skydive</a>
@@ -375,7 +364,7 @@
         <p><strong>Skydive Wiki (unofficial)</strong></p>
         <p>Not affiliated with OpenAI. ChatGPT and Skydive are OpenAI product names. For reference only — OpenAI’s documentation is the authority.</p>
         <p>The third-party projects on this page aren’t affiliated with this guide or with OpenAI.</p>
-        <p>Facts checked: 2026-12-25</p>
+        <p>Documentation checked on 2026-12-27</p>
         <p class="site-footer__repo">
           <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">Skydive Wiki on GitHub<span aria-hidden="true">↗</span></a>
           <span>View source, report issues or contribute.</span>

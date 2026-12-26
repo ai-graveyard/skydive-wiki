@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Skydive Missing from the ChatGPT Sidebar? Five Checks | Skydive Wiki (Unofficial)</title>
-  <meta name="description" content="No Skydive button in the ChatGPT desktop app? Check your device (Mac or Windows), OS version, plan and seat (including Holiday Promo), region and app update, then quit and reopen." />
+  <title>Skydive Missing from ChatGPT on Mac or Windows? | Skydive Wiki</title>
+  <meta name="description" content="Check which ChatGPT app, OS, plan and workspace you’re using. Find the sidebar button after an update and see when Windows rollout can delay access." />
   <link rel="alternate" hreflang="en" href="./missing-from-sidebar.html" />
   <link rel="alternate" hreflang="zh-CN" href="../../zh/cases/missing-from-sidebar.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Skydive Wiki" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="Skydive isn’t in the sidebar" />
-  <meta property="og:description" content="Five checks, in order. Checked against the OpenAI Help Center." />
+  <meta property="og:title" content="Can’t find Skydive in the ChatGPT sidebar?" />
+  <meta property="og:description" content="Five checks for Mac and Windows, including ChatGPT Classic, workspace eligibility and the Windows rollout." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="stylesheet" href="../../assets/site.css" />
 </head>
@@ -47,10 +47,11 @@
           <li aria-current="page">Can’t find Skydive</li>
         </ol>
       </nav>
-      <h1>Skydive isn’t in the sidebar</h1>
-      <p class="case-hero__lead">Work through these five checks in order. The first three are about eligibility; the last two make sure the app is fully up to date.</p>
+      <h1>Skydive is missing from the ChatGPT sidebar</h1>
+      <p class="case-hero__lead">Look beside your profile at the bottom of the desktop app’s sidebar. If the button is missing, check your app and account before changing any system permissions.</p>
       <div class="case-hero__tags">
-        <span class="tag tag--verified">Verified</span>
+        <span class="tag tag--verified">Checked against OpenAI docs</span>
+        <span class="tag tag--untested">Not device-tested</span>
       </div>
       <dl class="case-meta">
         <div><dt>Task</dt><dd>Get set up</dd></div>
@@ -64,6 +65,7 @@
       <aside class="case-toc" aria-label="On this page">
         <h2>On this page</h2>
         <ol>
+          <li><a href="#answer">Where to start</a></li>
           <li><a href="#steps">Check in order</a></li>
           <li><a href="#still">Still missing</a></li>
           <li><a href="#untested">Not yet tested</a></li>
@@ -72,6 +74,7 @@
         <details>
           <summary>On this page</summary>
           <ol>
+            <li><a href="#answer">Where to start</a></li>
             <li><a href="#steps">Check in order</a></li>
             <li><a href="#still">Still missing</a></li>
             <li><a href="#untested">Not yet tested</a></li>
@@ -81,13 +84,23 @@
       </aside>
 
       <article class="prose">
+        <section id="answer" aria-labelledby="answer-h">
+          <h2 id="answer-h">Why can’t I find the Skydive button?</h2>
+          <p>Open the current ChatGPT desktop app, switch to an eligible account or workspace, install any updates, then quit and reopen ChatGPT. Skydive requires macOS 26 or later or Windows 10 version 2004 (build 19041) or later, including Windows 11. On Windows, the button may still be pending rollout to your account.</p>
+          <ul>
+            <li><strong>Unsure what to look for?</strong> Compare the <a href="https://openai.com/index/meet-skydive/" rel="noopener">sidebar screenshot in OpenAI’s “How Skydive works”</a> with your app.</li>
+            <li><strong>It opens but can’t see or click?</strong> Check <a href="./first-launch.html#answer">screen and control permissions</a>.</li>
+            <li><strong>It says “Out of usage”?</strong> Check <a href="./usage-and-credits.html#answer">which allowance ran out</a>.</li>
+          </ul>
+        </section>
+
         <section id="steps" aria-labelledby="steps-h">
           <h2 id="steps-h">Check in order</h2>
           <ol class="steps">
             <li class="step" id="step-1">
               <h3>You’re using a supported ChatGPT desktop app</h3>
               <div class="step__tags"><span class="tag tag--verified">Verified</span></div>
-              <p>Skydive runs in the ChatGPT desktop app for <strong>Mac (macOS 26 or later)</strong> and, since 2026-12-18, <strong>Windows</strong> (Windows 11, or Windows 10 version 2004 / build 19041 or later). Make sure you’re using the current ChatGPT desktop app (not an older legacy client).</p>
+              <p>If both <strong>ChatGPT</strong> and <strong>ChatGPT Classic</strong> are installed, open ChatGPT. On Mac, the desktop app itself runs on macOS 14+, but Skydive needs <strong>macOS 26+</strong>. On Windows, check for Windows 10 version 2004 (build 19041) or later, including Windows 11.</p>
             </li>
             <li class="step" id="step-2">
               <h3>Your plan includes Skydive</h3>
@@ -95,7 +108,7 @@
               <ul>
                 <li>Pro 100, Pro 200 and Pro 500 include it, except in the European Economic Area, the UK and Switzerland.</li>
                 <li>A ChatGPT Business Premium seat includes it anywhere ChatGPT is available.</li>
-                <li><strong>Holiday Promo (through 2027-01-02, 10:00 a.m. PT):</strong> Plus (outside the EEA, UK and Switzerland) and Business Standard seats get up to 1 hour per week free at Default speed. Outside the promo, Standard seats need a Premium seat.</li>
+                <li>The <a href="./usage-and-credits.html#promo">holiday trial</a> covers eligible Plus users outside the EEA, UK and Switzerland and Standard seats wherever Business is available. It offers up to 60 minutes per week at Default speed until January 2, 2027 at 10 a.m. PT.</li>
               </ul>
             </li>
             <li class="step" id="step-3">
@@ -120,9 +133,9 @@
         <section id="still" aria-labelledby="still-h">
           <h2 id="still-h">Still missing</h2>
           <ul>
-            <li>OpenAI launched Skydive for Mac on 2026-12-14, added Windows support on 2026-12-18, and says it’s working to bring Skydive to Pro users in the EEA, the UK and Switzerland.<span class="tag tag--verified">Verified</span></li>
-            <li>The Holiday Promo (for Plus and Business Standard) rolls out gradually to eligible accounts and ends 2027-01-02 at 10:00 a.m. PT.<span class="tag tag--verified">Verified</span></li>
-            <li>On Mac, the Help Center’s feedback option lives inside Skydive (right-click its Dock icon › Send Feedback), so it isn’t available if you can’t open Skydive. Contact OpenAI through ChatGPT’s usual help channels instead (our advice).</li>
+            <li><strong>Windows.</strong> OpenAI added support on December 18, 2026. <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener">ChatGPT Learn</a> says individual accounts may receive it later. The holiday offer also rolls out gradually on both platforms.</li>
+            <li><strong>Intel Mac.</strong> OpenAI lists January 15, 2027 as the end of Intel support for the desktop app. The Skydive guide doesn’t confirm compatibility for individual Intel models. We haven’t tested them.</li>
+            <li><strong>Contacting support?</strong> Include your OS and app versions, plan or seat, workspace type and the checks you tried. Crop out private details from any screenshot. <span class="tag tag--advice">Our advice</span></li>
             <li>If you can’t use it for now, see the <a href="../open-source-alternatives.html">open-source alternatives</a> (third-party, not tested by us).</li>
           </ul>
         </section>
@@ -148,7 +161,15 @@
             </li>
             <li>
               <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener">ChatGPT Learn: Skydive</a>
-              <span>Supported macOS/Windows versions, Holiday Promo details, and “If the Skydive button is missing, quit and reopen the app.”</span>
+              <span>OS requirements, the button preview and the Windows rollout.</span>
+            </li>
+            <li>
+              <a href="https://help.openai.com/en/articles/9275200-downloading-the-chatgpt-macos-app" rel="noopener">OpenAI Help Center, ChatGPT for macOS</a>
+              <span>Desktop app requirements and Intel support timeline.</span>
+            </li>
+            <li>
+              <a href="https://help.openai.com/en/articles/20001753-skydive-holiday-promo" rel="noopener">OpenAI Help Center, Skydive holiday promo</a>
+              <span>Eligible regions, gradual access and the end of the offer.</span>
             </li>
           </ul>
         </section>

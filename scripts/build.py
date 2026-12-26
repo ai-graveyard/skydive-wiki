@@ -64,8 +64,8 @@ LASTMOD = {
     "zh/cases/cross-app-research.html": "2026-12-25",
     EN_CASE: "2026-12-27",
     ZH_CASE: "2026-12-27",
-    EN_ALT: "2026-12-25",
-    ZH_ALT: "2026-12-25",
+    EN_ALT: "2026-12-27",
+    ZH_ALT: "2026-12-27",
 }
 
 # source page in src/ -> file in dist/
@@ -90,13 +90,16 @@ FINGERPRINTED_ASSETS = [
     "assets/night.svg",
 ]
 
-# Old tabs still request these exact paths. Rebuilt from 2d4d662 and checked
-# against two pre-release production snapshots. Never point new HTML at them.
+# Old tabs still request these exact paths. Never point new HTML at them.
 RETAINED_ASSETS = {
+    # Rebuilt from 2d4d662 and checked against two production snapshots.
     "site.d17a41f1.css": "d17a41f145006ce23227a8f6f442ec9f2a422d0045e2474f98de5e4e151667bc",
     "site.cf719e9c.js": "cf719e9cb58b4951bdc783f29c143dcac75cd9f4fb93a9d3690a9a57b6d1c4ff",
     "search-en.1cbe68cf.json": "1cbe68cf26ef84d4d7d2f243c02ea25689dde33a2582e3851f887ad8cf424f6f",
     "search-zh.fe6c807b.json": "fe6c807babd003f5ef380ea7f63e8c185e013853a65f363d22e1e1eb84671a6a",
+    # Production indexes fetched before the bilingual guide update (2026-12-27).
+    "search-en.3f02f863.json": "3f02f8636d6ef6dd60f07f9e6b8c4cbf1ca55a2a4b253293a3447cbee93cb9a3",
+    "search-zh.e2fa37b5.json": "e2fa37b540640eaba0f8da5e3b6cd1290fd32f79d2aa14a68abc61c972999c94",
 }
 
 # source page -> language versions; x-default is always the English version
@@ -221,17 +224,11 @@ def extract_faq_ld(html):
     }
 
 
-def extract_howto_ld(page, html):
-    """Build HowTo JSON-LD from visible <ol class="steps"> blocks on guide/case pages."""
-    ol = re.search(r'<ol class="steps"[^>]*>(.*?)</ol>', html, re.S)
-    if not ol:
-        return None
-    h1_m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
-    desc_m = re.search(r'<meta name="description" content="([^"]*)"', html)
+def extract_steps(page, list_html):
     steps = []
     # A step can contain a list of its own, e.g. the supported plans.
     step = r'<li class="step"(?:\s+id="([^"]*)")?[^>]*>(.*?)</li>(?=\s*(?:<li class="step"|\Z))'
-    for m in re.finditer(step, ol.group(1), re.S):
+    for m in re.finditer(step, list_html, re.S):
         step_id, inner = m.group(1), m.group(2)
         h3_m = re.search(r"<h3[^>]*>(.*?)</h3>", inner, re.S)
         if not h3_m:
@@ -252,18 +249,52 @@ def extract_howto_ld(page, html):
         if step_id:
             step_obj["url"] = ORIGIN + clean_path(page) + "#" + step_id
         steps.append(step_obj)
-    if not steps:
-        return None
-    data = {
-        "@context": "https://schema.org",
-        "@type": "HowTo",
-        "name": strip_tags(h1_m.group(1)) if h1_m else clean_path(page),
-        "inLanguage": page_lang(page),
-        "step": steps,
-    }
-    if desc_m:
-        data["description"] = unescape(desc_m.group(1).strip())
-    return data
+    return steps
+
+
+def extract_howtos(page, html, article):
+    """A labelled list describes its own procedure, e.g. only the Windows setup."""
+    for attrs, body in re.findall(r'<ol class="steps"([^>]*)>(.*?)</ol>', html, re.S):
+        steps = extract_steps(page, body)
+        if not steps:
+            continue
+        data = {
+            "@context": "https://schema.org",
+            "@type": "HowTo",
+            "inLanguage": page_lang(page),
+            "step": steps,
+        }
+        label = re.search(r'aria-labelledby="([^"]+)"', attrs)
+        if label:
+            heading = re.search(r'<h2 id="' + re.escape(label[1]) + r'"[^>]*>(.*?)</h2>', html, re.S)
+            if not heading:
+                raise ValueError(f"{page}: no heading for step list {label[1]}")
+            data["name"] = strip_tags(heading[1])
+            data["url"] = article["url"] + "#" + label[1]
+        else:
+            data["name"] = article["headline"]
+            data["description"] = article["description"]
+        yield data
+
+
+def article_evidence(html):
+    """Use only the visible answer and the external references in the sources list."""
+    fields = {}
+    answer = re.search(r'<section id="answer"[^>]*>(.*?)</section>', html, re.S)
+    if answer:
+        paragraph = re.search(r'<p\b[^>]*>(.*?)</p>', answer[1], re.S)
+        if paragraph:
+            # Inline emphasis and links don't add spaces around Chinese punctuation.
+            fields["abstract"] = unescape(re.sub(r"<[^>]+>", "", paragraph[1])).strip()
+    sources = re.search(r'<ul class="sources">(.*?)</ul>', html, re.S)
+    if sources:
+        links = re.findall(r'<a href="(https://[^"]+)"[^>]*>(.*?)</a>', sources[1], re.S)
+        if links:
+            fields["citation"] = [
+                {"@type": "WebPage", "url": unescape(url), "name": strip_tags(name)}
+                for url, name in links
+            ]
+    return fields
 
 
 def build_head(page, html, search_index_url):
@@ -321,10 +352,9 @@ def build_head(page, html, search_index_url):
             article["name"] = unescape(title_m.group(1).strip())
         if desc_m:
             article["description"] = unescape(desc_m.group(1).strip())
+        article.update(article_evidence(html))
         lines.append(json_ld_script(article))
-        howto = extract_howto_ld(page, html)
-        if howto:
-            lines.append(json_ld_script(howto))
+        lines.extend(json_ld_script(howto) for howto in extract_howtos(page, html, article))
     return lines
 
 
@@ -411,8 +441,9 @@ class _MainTextExtractor(HTMLParser):
     SKIP_TAGS = {"svg", "script", "style", "button", "aside", "form"}
     BLOCK_TAGS = {"p", "li", "h1", "h2", "h3", "h4", "tr", "dt", "dd", "figcaption"}
 
-    def __init__(self):
+    def __init__(self, url):
         super().__init__(convert_charrefs=True)
+        self.url = url
         self.in_main = False
         self.skip_depth = 0
         self.lines = []
@@ -453,7 +484,12 @@ class _MainTextExtractor(HTMLParser):
         ):
             self.skip_depth = 1
             return
-        if tag == "a":
+        if tag == "section" and attr.get("id") == "answer":
+            self._flush()
+            self.lines.append(f"<{self.url}#answer>")
+        elif tag == "small":
+            self.buf.append(" ")
+        elif tag == "a":
             href = attr.get("href") or ""
             self.external_href = href if href.startswith(("https://", "http://")) else None
         elif tag in ("h1", "h2", "h3", "h4"):
@@ -530,7 +566,7 @@ def build_llms_full(built_pages):
         url = ORIGIN + clean_path(src)
         title_m = re.search(r"<title>(.*?)</title>", html, re.S)
         title = unescape(title_m.group(1).strip()) if title_m else url
-        extractor = _MainTextExtractor()
+        extractor = _MainTextExtractor(url)
         extractor.feed(html)
         sections.append("---")
         sections.append("")

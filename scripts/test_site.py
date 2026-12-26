@@ -5,6 +5,8 @@ import json
 import re
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
+from html import unescape
 from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import urljoin
@@ -22,6 +24,65 @@ class SiteTest(unittest.TestCase):
             build.main()
         cls.pages = {build.clean_path(src): (cls.out / dest).read_text(encoding="utf-8")
                      for src, dest in build.PAGES.items()}
+
+    def test_sitemap_matches_canonical_translations_and_schema(self):
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
+              "x": "http://www.w3.org/1999/xhtml"}
+        entries = ET.parse(self.out / "sitemap.xml").findall("s:url", ns)
+        urls = [entry.findtext("s:loc", namespaces=ns) for entry in entries]
+        self.assertCountEqual(urls, [build.ORIGIN + path for path in self.pages])
+        for entry, url in zip(entries, urls):
+            with self.subTest(url=url):
+                page = self.pages[url.removeprefix(build.ORIGIN)]
+                head = page.partition("</head>")[0]
+                self.assertEqual(re.findall(r'<link rel="canonical" href="([^"]+)"', head), [url])
+                links = [(a.get("hreflang"), a.get("href")) for a in
+                         entry.findall('x:link[@rel="alternate"]', ns)]
+                self.assertCountEqual([lang for lang, _ in links], ["en", "zh-CN", "x-default"])
+                self.assertCountEqual(links, re.findall(
+                    r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', head))
+                self.assertEqual(dict(links)["en"], dict(links)["x-default"])
+                self.assertTrue(all(href in urls for _, href in links))
+                blocks = [json.loads(raw) for raw in re.findall(
+                    r'<script type="application/ld\+json">(.*?)</script>', head, re.S)]
+                by_type = {obj["@type"]: obj for obj in blocks}
+                home = url.endswith("/")
+                primary = by_type["WebSite" if home else "TechArticle"]
+                self.assertIn("FAQPage" if home else "BreadcrumbList", by_type)
+                self.assertEqual(primary["url"], url)
+                self.assertEqual(primary["dateModified"], entry.findtext("s:lastmod", namespaces=ns))
+                self.assertEqual(dict(links)[primary["inLanguage"]], url)
+
+    def test_answers_match_visible_content_and_sources(self):
+        mirror = (self.out / "llms-full.txt").read_text(encoding="utf-8")
+        for lang in ("en", "zh"):
+            for slug in ("cases/first-launch", "cases/missing-from-sidebar",
+                         "cases/usage-and-credits", "open-source-alternatives"):
+                path = f"/{lang}/{slug}"
+                with self.subTest(path=path):
+                    page = self.pages[path]
+                    blocks = [json.loads(raw) for raw in re.findall(
+                        r'<script type="application/ld\+json">(.*?)</script>', page, re.S)]
+                    article = next(obj for obj in blocks if obj["@type"] == "TechArticle")
+                    answer = page.split('<section id="answer"', 1)[1].split("</section>", 1)[0]
+                    paragraph = re.search(r'<p\b[^>]*>(.*?)</p>', answer, re.S)[1]
+                    self.assertEqual(article["abstract"], unescape(re.sub(r"<[^>]+>", "", paragraph)))
+                    self.assertIn(f"<{build.ORIGIN}{path}#answer>", mirror)
+                    sources = page.split('<section id="sources"', 1)[1].split("</section>", 1)[0]
+                    self.assertTrue(article["citation"])
+                    for citation in article["citation"]:
+                        self.assertIn(citation["url"], sources)
+                        self.assertIn(citation["url"], mirror)
+                    if slug == "cases/first-launch":
+                        guides = [obj for obj in blocks if obj["@type"] == "HowTo"]
+                        self.assertEqual(len(guides), 2)
+                        for guide, platform, prefix, count in zip(
+                                guides, ("Mac", "Windows"), ("step-", "windows-"), (5, 3)):
+                            self.assertIn(platform, guide["name"])
+                            self.assertEqual(len(guide["step"]), count)
+                            for step in guide["step"]:
+                                self.assertTrue(step["url"].startswith(build.ORIGIN + path + "#" + prefix))
+                                self.assertIn(f'id="{step["url"].split("#")[1]}"', page)
 
     def test_guide_steps_include_nested_plan_list(self):
         for lang in ("en", "zh"):
@@ -65,6 +126,26 @@ class SiteTest(unittest.TestCase):
                     self.assertIn(route, self.pages)
                     if fragment:
                         self.assertIn(f'id="{fragment}"', self.pages[route])
+
+    def test_open_tabs_keep_production_indexes_while_new_pages_use_current_ones(self):
+        # These URLs are embedded in tabs opened before the bilingual guide update.
+        # Keep them independent of the build allowlist so removing a pin fails here.
+        for lang, home, old_name in (
+                ("en", "/", "search-en.3f02f863.json"),
+                ("zh", "/zh/", "search-zh.e2fa37b5.json")):
+            with self.subTest(lang=lang):
+                old = self.out / "assets" / old_name
+                self.assertTrue(old.is_file(), old)
+                self.assertEqual(old.read_bytes(), (build.SRC / "assets/retained" / old_name).read_bytes())
+                rows = json.loads(old.read_bytes())
+                self.assertIsInstance(rows, list)
+                self.assertTrue(rows)
+                meta = r'<meta name="search-index" content="([^"]+)"'
+                current = re.search(meta, self.pages[home])[1]
+                self.assertNotEqual(current, f"/assets/{old_name}")
+                for path, html in self.pages.items():
+                    if path == home or path.startswith(f"/{lang}/"):
+                        self.assertEqual(re.findall(meta, html), [current], path)
 
     def test_missing_or_empty_index_fails(self):
         for html in ('', '<script type="application/json" id="search-index">[]</script>'):

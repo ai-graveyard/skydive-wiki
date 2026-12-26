@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>第一次打开 ChatGPT Skydive（Mac 与 Windows）：权限、快捷键与基本操作 · Skydive Wiki（非官方）</title>
-  <meta name="description" content="第一次在 Mac 或 Windows 上用 ChatGPT Skydive：Mac 与 Windows 权限、默认快捷键（Control+Space / Ctrl+Shift+Space）、语音和打字切换、静音、最小化、退出及可调设置。核对自 OpenAI 官方说明。" />
+  <title>ChatGPT Skydive 需要哪些权限？Mac 与 Windows 设置指南 · Skydive Wiki</title>
+  <meta name="description" content="Skydive 看不到屏幕、点不了按钮或听不到声音？按 Mac 和 Windows 分别检查屏幕录制、控制权限和麦克风，了解只打字时可以跳过哪一步。" />
   <link rel="alternate" hreflang="zh-CN" href="./first-launch.html" />
   <link rel="alternate" hreflang="en" href="../../en/cases/first-launch.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Skydive Wiki" />
   <meta property="og:locale" content="zh_CN" />
-  <meta property="og:title" content="第一次打开 ChatGPT Skydive" />
-  <meta property="og:description" content="权限、快捷键、静音与退出、可调设置。核对自 OpenAI 官方说明。" />
+  <meta property="og:title" content="ChatGPT Skydive 的 Mac 与 Windows 权限设置" />
+  <meta property="og:description" content="按现象排查屏幕、点击和语音问题，附首次设置步骤、快捷键及停止方法。" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="stylesheet" href="../../assets/site.css" />
 </head>
@@ -47,11 +47,11 @@
           <li aria-current="page">第一次打开</li>
         </ol>
       </nav>
-      <h1>第一次打开 Skydive</h1>
-      <p class="case-hero__lead">从打开、授权，到日常怎么用、怎么关掉，再到能调哪些设置。内容核对自 OpenAI 的官方说明；按钮和设置的名字以你的应用为准。</p>
+      <h1>Skydive 首次设置与权限排查</h1>
+      <p class="case-hero__lead">按你遇到的现象检查对应权限。只想打字的话，Mac 和 Windows 都可以跳过麦克风授权。</p>
       <div class="case-hero__tags">
-        <span class="tag tag--verified">官方已核实</span>
-        <span class="tag tag--untested">中文界面名称待实测</span>
+        <span class="tag tag--verified">已核对官方文档</span>
+        <span class="tag tag--untested">本站未做真机实测</span>
       </div>
       <dl class="case-meta">
         <div><dt>任务类别</dt><dd>上手与设置</dd></div>
@@ -65,6 +65,7 @@
       <aside class="case-toc" aria-label="本页目录">
         <h2>本页目录</h2>
         <ol>
+          <li><a href="#answer">该检查哪项权限</a></li>
           <li><a href="#before">开始前</a></li>
           <li><a href="#steps">Mac 设置步骤</a></li>
           <li><a href="#windows">Windows 设置与操作</a></li>
@@ -76,6 +77,7 @@
         <details>
           <summary>本页目录</summary>
           <ol>
+            <li><a href="#answer">该检查哪项权限</a></li>
             <li><a href="#before">开始前</a></li>
             <li><a href="#steps">Mac 设置步骤</a></li>
             <li><a href="#windows">Windows 设置与操作</a></li>
@@ -88,11 +90,23 @@
       </aside>
 
       <article class="prose">
+        <section id="answer" aria-labelledby="answer-h">
+          <h2 id="answer-h">Skydive 需要哪些权限？</h2>
+          <p>Skydive 通过屏幕录制查看屏幕。在 Mac 上，点击和输入还需要单独授权，权限名称随 macOS 版本而异，可能显示为“辅助功能”或 Device Control and Data Access。在 Windows 上，按设置向导的提示检查屏幕录制。两个平台都只在使用语音时需要麦克风。</p>
+          <dl class="project-facts">
+            <dt>找不到按钮</dt><dd>先检查<a href="./missing-from-sidebar.html#answer">桌面应用和账号资格</a>。</dd>
+            <dt>看不到屏幕</dt><dd>在 Mac 上检查<a href="#step-2">屏幕录制</a>。Windows 提示录制已关闭时，选择 <a href="#windows-screen">Open Windows Settings</a>。</dd>
+            <dt>Mac 上看得见却点不了</dt><dd>检查<a href="#step-3">单独的控制权限</a>。列表里没有 Skydive 时，把设置向导里的图标拖进列表。</dd>
+            <dt>打字正常，语音没反应</dt><dd>先确认 <a href="#daily">Skydive 有没有静音</a>，再检查 <a href="#step-4">Mac</a> 或 <a href="#windows-voice">Windows</a> 的麦克风权限。</dd>
+          </dl>
+          <p class="muted">可对照 <a href="https://help.openai.com/zh-hans-cn/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener">OpenAI 中文设置说明</a>和 <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener" hreflang="en">ChatGPT Learn 的交互演示</a>。</p>
+        </section>
+
         <section id="before" aria-labelledby="before-h">
           <h2 id="before-h">开始前</h2>
           <ul class="checklist">
             <li>
-              <span>系统是 macOS 26 或更高（Apple 芯片 Mac），或 Windows 10 2004（build 19041）及以上 / Windows 11（2026-12-18 新增支持）；账号是符合条件的 Pro 套餐、Business 的 Premium 席位，或假日促销期间的 Plus / Business Standard（截至 2027-01-02）。</span>
+              <span>系统需要 macOS 26 及以上、Windows 10 版本 2004（内部版本 19041）及以上或 Windows 11。确认当前账号有符合条件的 Pro 套餐、Business Premium 席位或<a href="./usage-and-credits.html#promo">限时假日试用资格</a>。</span>
               <span class="tag tag--verified">官方已核实</span>
               <small>详见首页的 <a href="../index.html#fact-access">谁能用</a>。</small>
             </li>
@@ -108,7 +122,7 @@
         </section>
 
         <section id="steps" aria-labelledby="steps-h">
-          <h2 id="steps-h">Mac 设置步骤</h2>
+          <h2 id="steps-h">在 Mac 上设置 Skydive</h2>
           <figure class="widget perms" aria-labelledby="perms-cap">
             <div class="widget__head">
               <h3 id="perms-cap">一图看懂：三项权限各管什么</h3>
@@ -132,7 +146,7 @@
               </li>
             </ol>
           </figure>
-          <ol class="steps">
+          <ol class="steps" aria-labelledby="steps-h">
             <li class="step" id="step-1">
               <h3>打开 Skydive</h3>
               <div class="step__tags"><span class="tag tag--verified">官方已核实</span></div>
@@ -166,15 +180,29 @@
         </section>
 
         <section id="windows" aria-labelledby="windows-h">
-          <h2 id="windows-h">Windows 设置与操作</h2>
+          <h2 id="windows-h">在 Windows 上设置 Skydive</h2>
           <p><span class="tag tag--verified">官方已核实</span> <span class="tag tag--untested">本站待实测</span></p>
           <p class="muted">OpenAI 于 2026-12-18 在 ChatGPT Windows 桌面应用中新增了 Skydive，要求 Windows 10 版本 2004（build 19041）及以上或 Windows 11。</p>
+          <ol class="steps" aria-labelledby="windows-h">
+            <li class="step" id="windows-open">
+              <h3>从 ChatGPT 打开 Skydive</h3>
+              <p>打开更新后的 Windows 桌面应用，在侧边栏底部、头像旁边选择 Skydive，按向导开始设置。</p>
+            </li>
+            <li class="step" id="windows-screen">
+              <h3>检查屏幕录制</h3>
+              <p>出现屏幕录制提示时，选择 <strong>Allow</strong> 即可共享屏幕。如果提示录制已关闭，选择 <strong>Open Windows Settings</strong> 检查系统权限。</p>
+            </li>
+            <li class="step" id="windows-voice">
+              <h3>选择打字或语音</h3>
+              <p>可以直接打字。要说话时，点麦克风图标，首次使用语音时允许访问麦克风。在 Windows 上选 <strong>Stop</strong> 可停止聆听。</p>
+            </li>
+          </ol>
+          <h3>设置完成后的 Windows 操作</h3>
           <dl class="project-facts">
-            <dt>打开入口</dt><dd>打开最新版的 ChatGPT Windows 桌面应用，在侧边栏底部、头像旁边点 <strong>Skydive</strong>。首次设置完成后，也可以直接点 <strong>Windows 任务栏图标</strong>重新打开。</dd>
-            <dt>系统权限</dt><dd>首次启动会提示允许屏幕录制（如果关闭了，需点 <strong>Open Windows Settings</strong> 去系统设置中开启）；麦克风权限仅在第一次使用语音模式时询问，只打字可跳过。</dd>
+            <dt>重新打开</dt><dd>点 Windows 任务栏里的 Skydive 图标。</dd>
             <dt>默认快捷键</dt><dd>全局默认呼出快捷键为 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd>（与 Mac 的 <kbd>Control</kbd> + <kbd>Space</kbd> 不同）。</dd>
             <dt>停止当前任务</dt><dd>点屏幕上的 <strong>Stop</strong>，或在 <strong>Skydive 输入框之外</strong> 1 秒内按两次 <kbd>Esc</kbd>。</dd>
-            <dt>设置与退出</dt><dd>右键点击 Windows <strong>任务栏</strong>里的 Skydive 图标可快速打开 <strong>Settings</strong>（也可在 ChatGPT 主应用的 Settings › Integrations › Skydive 中调整）或完全退出。</dd>
+            <dt>设置</dt><dd>右键点任务栏里的 Skydive 图标，选择 <strong>Settings</strong>，或在 ChatGPT 中打开 Settings › Integrations › Skydive。</dd>
           </dl>
         </section>
 
@@ -184,10 +212,10 @@
           <dl class="project-facts">
             <dt>打开</dt><dd>点 ChatGPT 里的 Skydive 图标、Mac 程序坞（或 Windows 任务栏）里的同一图标，或者按快捷键（Mac 默认 <kbd>Control</kbd> + <kbd>Space</kbd>，Windows 默认 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd>）。在 Mac 上，浮窗出现在屏幕顶部中间，可以拖到左上角或右上角。</dd>
             <dt>语音和打字</dt><dd>Mac 按 <kbd>Command</kbd> + <kbd>D</kbd> 切换，或点麦克风图标。同一次会话里可以随时换。</dd>
-            <dt>静音</dt><dd>展开输入框，点麦克风图标；再点一次取消静音。ChatGPT Learn 的说法是点波形图标结束语音连接。</dd>
-            <dt>停止当前任务</dt><dd>选 <strong>Stop</strong>，或者 1 秒内按两次 <kbd>Esc</kbd>（Windows 和 Mac 均需在 Skydive 输入框之外按 Esc）。Stop 只结束任务，Skydive 本身还开着。</dd>
+            <dt>静音</dt><dd>展开输入框，点麦克风图标，再点一次取消静音。ChatGPT Learn 给出的停止聆听方法是 Mac 点波形图标，Windows 点 Stop。</dd>
+            <dt>停止当前任务</dt><dd>选 <strong>Stop</strong>，或在 ChatGPT 侧边栏选 <strong>Stop Skydive</strong>。也可以在输入框外 1 秒内按两次 <kbd>Esc</kbd>。Mac 上如果光标还在输入框里，按 Esc 可能清掉草稿。</dd>
             <dt>最小化（Mac）</dt><dd>再按一次快捷键，或者把指针移到 Skydive 上点 <strong>X</strong>。点 X 只是最小化，不是退出。</dd>
-            <dt>完全退出</dt><dd>Mac 右键点程序坞里的 Skydive 图标选 <strong>Quit</strong>；Windows 从任务栏/托盘右键菜单完全退出。</dd>
+            <dt>完全退出（Mac）</dt><dd>右键点程序坞里的 Skydive 图标，选 <strong>Quit</strong>。可对照 <a href="https://openai.com/index/meet-skydive/" rel="noopener" hreflang="en">OpenAI 发布的程序坞截图</a>。</dd>
             <dt>反馈问题（Mac）</dt><dd>右键点程序坞里的图标，选择 <strong>Send Feedback</strong>（如果有这一项）。</dd>
           </dl>
           <h3 id="states-h">Mac 上的静音、停止、最小化和退出有什么区别</h3>
@@ -260,7 +288,7 @@
 
         <section id="untested" aria-labelledby="untested-h">
           <h2 id="untested-h">待实测</h2>
-          <p class="muted">下面这些本站还没有在真机上验证。实测后会更新本页，并注明应用版本、macOS 版本和日期。</p>
+          <p class="muted">本站还没有在 Mac 或 Windows 真机上验证设置流程。文中链接的截图和交互演示来自 OpenAI。</p>
           <ul class="checklist">
             <li><span>中文版 ChatGPT 应用里，这些按钮和设置的中文名称</span><span class="tag tag--untested">待实测</span></li>
             <li><span>快捷键和输入法切换冲突时，哪边优先</span><span class="tag tag--untested">待实测</span></li>
@@ -279,7 +307,7 @@
             </li>
             <li>
               <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener" hreflang="en">ChatGPT Learn：Skydive</a>
-              <span>设置入口、Mouse speed、模型速度何时生效、波形图标、设置示意图。</span>
+              <span>两个平台的录屏提示、语音控制、Windows 快捷键和设置示意图。</span>
             </li>
             <li>
               <a href="https://openai.com/index/meet-skydive/" rel="noopener" hreflang="en">OpenAI：Meet Skydive（2026-12-14）</a>
