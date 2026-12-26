@@ -687,13 +687,23 @@ def validate_build(built_pages):
                 if ids is not None and frag not in ids:
                     errors.append(f"{pub}: broken anchor {ref} (missing id={frag!r} on {target_path})")
 
-        # 3. hreflang symmetry check
-        if src not in VERSIONS:
-            errors.append(f"{pub}: missing VERSIONS entry")
+        # Check the actual head, including duplicate links and reciprocal translations.
+        head = html.partition("</head>")[0]
+        canonical = re.findall(r'<link rel="canonical" href="([^"]*)"', head)
+        if canonical != [ORIGIN + pub]:
+            errors.append(f"{pub}: expected one self-referencing canonical URL")
+        versions = VERSIONS.get(src, {})
+        if set(versions) != {"en", "zh-CN"} or versions.get(page_lang(src)) != src:
+            errors.append(f"{pub}: missing language or self reference in VERSIONS")
         else:
-            for alt_lang, alt_src in VERSIONS[src].items():
-                if alt_src not in PAGES:
-                    errors.append(f"{pub}: hreflang {alt_lang} points to unknown page {alt_src}")
+            expected = {lang: ORIGIN + clean_path(target) for lang, target in versions.items()}
+            expected["x-default"] = expected["en"]
+            links = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]*)"', head)
+            if len(links) != len(expected) or dict(links) != expected:
+                errors.append(f"{pub}: missing, duplicate or incorrect hreflang links")
+            for lang, target in versions.items():
+                if target not in built_pages or VERSIONS.get(target) != versions or page_lang(target) != lang:
+                    errors.append(f"{pub}: missing or nonreciprocal translation for {lang}")
 
         # 4. LASTMOD explicit coverage & visible fact-check date consistency
         if src not in LASTMOD:
@@ -707,9 +717,10 @@ def validate_build(built_pages):
 
     # 5. llms.txt coverage check (every public page should be indexed in src/llms.txt)
     llms_text = (SRC / "llms.txt").read_text(encoding="utf-8")
+    llms_links = set(re.findall(r"\]\((https?://[^)\s]+)\)", llms_text))
     for src in PAGES:
         full_url = ORIGIN + clean_path(src)
-        if full_url not in llms_text:
+        if full_url not in llms_links:
             errors.append(f"src/llms.txt: missing link to {full_url}")
 
     # 6. Promo freshness check

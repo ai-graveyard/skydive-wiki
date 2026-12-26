@@ -31,6 +31,7 @@
       found: function (n) { return "找到 " + n + " 条结果"; },
       planned: "规划中",
       searchTitle: "搜索全站指南",
+      loading: "正在加载搜索索引…",
       searchPlaceholder: "搜索任务、权限、快捷键或问题",
       searchBtn: "搜索",
       close: "关闭搜索",
@@ -45,6 +46,7 @@
       found: function (n) { return n + (n === 1 ? " result" : " results"); },
       planned: "Planned",
       searchTitle: "Search Skydive Wiki",
+      loading: "Loading search index…",
       searchPlaceholder: "Search tasks, permissions, shortcuts or issues",
       searchBtn: "Search",
       close: "Close search",
@@ -503,6 +505,19 @@
   var modalStatus = null;
   var modalList = null;
   var modalTimer;
+  var pendingSubmit = false;
+
+  function renderModal(focusFirst) {
+    window.clearTimeout(modalTimer);
+    pendingSubmit = focusFirst;
+    if (!modalIndex || !modalEl.open) return;
+    renderResults(modalIndex, modalInput.value, modalBox, modalStatus, modalList);
+    if (focusFirst) {
+      var first = modalList.querySelector("a");
+      if (first) first.focus();
+    }
+    pendingSubmit = false;
+  }
 
   function ensureModal() {
     if (modalEl) return modalEl;
@@ -543,25 +558,29 @@
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       if (e.target.closest("a[href]")) modalEl.close();
     });
-    modalInput.addEventListener("input", function () {
+    modalEl.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !e.isComposing && modalLoading) {
+        e.preventDefault();
+        modalEl.close();
+      }
+    });
+    modalEl.addEventListener("close", function () {
       window.clearTimeout(modalTimer);
-      modalTimer = window.setTimeout(function () {
-        if (modalIndex) renderResults(modalIndex, modalInput.value, modalBox, modalStatus, modalList);
-      }, 100);
+      pendingSubmit = false;
+    });
+    modalInput.addEventListener("input", function () {
+      pendingSubmit = false;
+      window.clearTimeout(modalTimer);
+      modalTimer = window.setTimeout(function () { renderModal(false); }, 100);
     });
     mForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      // A delayed rerender would remove the link we are about to focus.
-      window.clearTimeout(modalTimer);
-      if (modalIndex) renderResults(modalIndex, modalInput.value, modalBox, modalStatus, modalList);
-      var first = modalList.querySelector("a");
-      if (first) first.focus();
+      renderModal(true);
     });
     Array.prototype.forEach.call(modalEl.querySelectorAll("[data-modal-query]"), function (b) {
       b.addEventListener("click", function () {
-        window.clearTimeout(modalTimer);
         modalInput.value = b.getAttribute("data-modal-query");
-        if (modalIndex) renderResults(modalIndex, modalInput.value, modalBox, modalStatus, modalList);
+        renderModal(false);
         modalInput.focus();
       });
     });
@@ -569,26 +588,39 @@
   }
 
   function openModal(fallbackHref) {
+    // Accept typing and cancellation immediately, even on a cold cache.
+    var dialog = ensureModal();
+    if (dialog.open) return;
+    dialog.showModal();
+    modalInput.focus();
+    if (modalInput.value) modalInput.select();
     if (modalIndex) {
-      ensureModal().showModal();
-      modalInput.focus();
+      renderModal(false);
       return;
     }
-    // Repeated clicks or key presses must not reopen a dismissed dialog.
+    modalBox.hidden = false;
+    modalStatus.textContent = T.loading;
     if (modalLoading) return;
     modalLoading = true;
     window.fetch(indexMeta.getAttribute("content"))
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
-        if (!Array.isArray(data) || !data.length) throw new Error("Invalid search index");
+        if (!Array.isArray(data) || !data.length || !data.every(function (item) {
+          return item && typeof item.title === "string" && typeof item.desc === "string" &&
+            typeof item.cat === "string" && typeof item.keywords === "string" &&
+            typeof item.url === "string" && (!item.url || (item.url[0] === "/" && new URL(item.url, location.href).origin === location.origin));
+        })) throw new Error("Invalid search index");
         modalLoading = false;
         modalIndex = data;
-        ensureModal().showModal();
-        modalInput.focus();
+        if (dialog.open) renderModal(pendingSubmit && document.activeElement === modalInput);
       })
       .catch(function () {
         modalLoading = false;
-        if (fallbackHref) window.location.href = fallbackHref;
+        if (!dialog.open || !fallbackHref) return;
+        var fallbackUrl = new URL(fallbackHref, window.location.href);
+        if (pendingSubmit && modalInput.value.trim()) fallbackUrl.searchParams.set("q", modalInput.value.trim());
+        dialog.close();
+        window.location.href = fallbackUrl.href;
       });
   }
 
