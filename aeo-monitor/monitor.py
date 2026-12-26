@@ -149,12 +149,14 @@ class _APIError(RuntimeError):
 
 def post_json(url, body, headers, retries=3, timeout=180):
     data = json.dumps(body).encode()
+    # Authenticated API calls must never forward headers to a redirect target.
+    opener = urllib.request.build_opener(_NoRedirect)
     last = None
     for attempt in range(retries):
         req = urllib.request.Request(url, data=data, method="POST",
                                      headers={"Content-Type": "application/json", **headers})
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with opener.open(req, timeout=timeout) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
             # A provider may echo credentials in the response body or reason.
@@ -380,7 +382,9 @@ def cmd_ask(args):
                 continue
             try:
                 rec = json.loads(line)
-                if not rec.get("error"):
+                # Older successful simulations were identified only by their model.
+                simulated = rec.get("mock", rec.get("model") == "mock")
+                if not rec.get("error") and simulated == args.mock:
                     completed.add((rec["engine"], rec["prompt_id"], rec["sample"]))
             except (json.JSONDecodeError, KeyError):
                 continue
@@ -414,7 +418,7 @@ def cmd_ask(args):
                     time.sleep(wait)
             started = time.time()
             rec = {"date": args.date, "engine": name, "prompt_id": p["id"], "lang": p["lang"],
-                   "intent": p.get("intent"), "sample": sample, "prompt": p["prompt"],
+                   "intent": p.get("intent"), "sample": sample, "prompt": p["prompt"], "mock": args.mock,
                    "asked_at": dt.datetime.now().astimezone().isoformat(timespec="seconds")}
             try:
                 res = fn(p["prompt"], args.mock)
