@@ -25,6 +25,8 @@ Open `http://127.0.0.1:8000/en/` or `http://127.0.0.1:8000/zh/` for a source pre
 
 > Note: Edit files under `src/`, never inside `dist/`. Update `LASTMOD` in `scripts/build.py` when editing page content so `sitemap.xml` and JSON-LD `dateModified` reflect real content updates.
 
+On pages with separate dates, keep **Content updated** in the page metadata and footer in sync with `LASTMOD`. Change **Official sources checked** in the footer and the corresponding date in `#facts` or `#sources` only when you review those sources. Keep each visible date identical to its `<time datetime>` value.
+
 ### Codex Cloud
 
 The dedicated `skydive-wiki` environment checks out the code from `main`. The local branch may be named `work`. From the repository root, run `git status --short --branch` and `git rev-parse HEAD` to verify the baseline, then create a new `codex/` branch from the intended `main` commit.
@@ -41,7 +43,7 @@ The build generates `dist/`. You don’t need to commit or deploy it for these c
 
 ### Assets for older tabs
 
-`src/assets/retained/` holds four original files from the build of `2d4d662`, verified against two production snapshots, plus the English and Chinese search indexes served by skydive.wiki on 2026-12-27 before the bilingual guide update. Older tabs may still request those URLs, especially when opening search for the first time. The build copies only files pinned by full SHA-256 in `RETAINED_ASSETS` to their original paths under `dist/assets/`. Keep the bytes unchanged. A conflict stops the build before it replaces `dist/`.
+`src/assets/retained/` holds four original files from the build of `2d4d662`, verified against two production snapshots, plus the English and Chinese search indexes served by skydive.wiki on 2026-12-27 before the bilingual guide update. Older tabs may still request those URLs, especially when opening search for the first time. The build copies only files pinned by full SHA-256 in `RETAINED_ASSETS` to their original paths under `dist/assets/`. The two exact search indexes from the local build of 1fb8da1 are also retained for older tabs. Keep the bytes unchanged. A conflict stops the build before it replaces `dist/`.
 
 Run `python3 -B -m unittest scripts.test_retained_assets` to check retention. For later releases, verify and pin any additional assets that older pages need. Retaining files cannot invalidate a 404 already cached in a browser or change the files available in an earlier deployment.
 
@@ -52,7 +54,7 @@ Run `python3 -B -m unittest scripts.test_retained_assets` to check retention. Fo
 ```bash
 # Offline pipeline test (no API keys or network required)
 python3 aeo-monitor/monitor.py --data /tmp/aeo-test ask --mock
-python3 aeo-monitor/monitor.py --data /tmp/aeo-test report --reports /tmp/aeo-test/reports
+python3 aeo-monitor/monitor.py --data /tmp/aeo-test report --mock --reports /tmp/aeo-test/reports
 
 # Live crawler snapshot (no API keys required)
 python3 aeo-monitor/monitor.py site
@@ -64,6 +66,8 @@ python3 aeo-monitor/monitor.py ask --engines openai,perplexity,gemini --samples 
 python3 aeo-monitor/monitor.py manual --engines doubao,kimi,yuanbao
 python3 aeo-monitor/monitor.py report
 ```
+
+By default, reports include only real API answers (including identifiable legacy records), not simulations. Use `report --mock` for a separately labeled `report-mock-YYYY-MM-DD.md`; it never overwrites the live API report. Older failed records with no mock marker or model are excluded because their origin cannot be distinguished. The raw JSONL files are unchanged. The Plus eligibility checks switch at 2027-01-02 18:00 UTC (2027-01-03 02:00 Singapore/Beijing), using each answer's timezone-aware `asked_at`, not the run label. Historical Plus answers with no trustworthy timestamp are excluded from accuracy, and the keyword heuristic still requires human spot checks.
 
 ## Deployment
 
@@ -80,7 +84,7 @@ npx wrangler deploy
 - Keep third-party artwork out of the build unless redistribution rights are confirmed. See [the source record](src/assets/official/SOURCES.md) for earlier versions.
 - Replace `untested` labels as scenarios are verified on a real Mac or Windows PC.
 - Write the remaining 3 planned cases listed on the home pages (`case-row--planned`).
-- Update or archive Holiday Promo mentions after 2027-01-02 10:00 a.m. PT (`scripts/build.py` warns automatically).
+- Holiday Promo terms are date-qualified on both sides of the 2027-01-02 18:00 UTC cutoff (2027-01-03 02:00 Singapore/Beijing); the historical section and links remain valid. Recheck official terms for new offers. The build reports the cutoff phase without using a local calendar date.
 - Run baseline AEO checks (`ask`, `manual`, and `dashboard.csv`) once API keys are configured.
 
 ## License

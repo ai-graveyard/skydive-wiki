@@ -28,10 +28,19 @@ ORIGIN = "https://skydive.wiki"
 REPO_URL = "https://github.com/ai-graveyard/skydive-wiki"
 DEFAULT_LASTMOD = "2026-12-17"
 
-# Time-limited claims checked during build so expired promos trigger a warning.
-PROMOS = [
-    ("Holiday Promo (Plus & Business Standard 1 hr/week free)", "2027-01-02"),
-]
+# Published cutoff: Jan 2 at 10 a.m. PT (Jan 3 at 02:00 UTC+8).
+PROMO_CUTOFF = dt.datetime(2027, 1, 2, 18, tzinfo=dt.timezone.utc)
+
+
+def promo_notice(now):
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("promo check requires a timezone-aware timestamp")
+    remaining = PROMO_CUTOFF - now
+    if remaining <= dt.timedelta(0):
+        return "EXPIRED PROMO: holiday trial ended 2027-01-02 18:00 UTC (2027-01-03 02:00 UTC+8); dated historical terms retained."
+    if remaining <= dt.timedelta(days=10):
+        return f"EXPIRING SOON: holiday trial ends 2027-01-02 18:00 UTC (2027-01-03 02:00 UTC+8; {remaining} left)"
+    return None
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
@@ -46,14 +55,14 @@ ZH_ALT = "zh/open-source-alternatives.html"
 
 # Keep sitemap dates tied to content edits, independent of rebuild time.
 LASTMOD = {
-    EN_HOME: "2026-12-27",
-    ZH_HOME: "2026-12-27",
-    "en/cases/first-launch.html": "2026-12-27",
-    "zh/cases/first-launch.html": "2026-12-27",
-    "en/cases/usage-and-credits.html": "2026-12-27",
-    "zh/cases/usage-and-credits.html": "2026-12-27",
-    "en/cases/missing-from-sidebar.html": "2026-12-27",
-    "zh/cases/missing-from-sidebar.html": "2026-12-27",
+    EN_HOME: "2026-12-29",
+    ZH_HOME: "2026-12-29",
+    "en/cases/first-launch.html": "2026-12-29",
+    "zh/cases/first-launch.html": "2026-12-29",
+    "en/cases/usage-and-credits.html": "2026-12-29",
+    "zh/cases/usage-and-credits.html": "2026-12-29",
+    "en/cases/missing-from-sidebar.html": "2026-12-29",
+    "zh/cases/missing-from-sidebar.html": "2026-12-29",
     "en/cases/show-me-where.html": "2026-12-16",
     "zh/cases/show-me-where.html": "2026-12-16",
     "en/cases/custom-instructions.html": "2026-12-25",
@@ -62,8 +71,8 @@ LASTMOD = {
     "zh/cases/safety-and-privacy.html": "2026-12-25",
     "en/cases/cross-app-research.html": "2026-12-25",
     "zh/cases/cross-app-research.html": "2026-12-25",
-    EN_CASE: "2026-12-27",
-    ZH_CASE: "2026-12-27",
+    EN_CASE: "2026-12-29",
+    ZH_CASE: "2026-12-29",
     EN_ALT: "2026-12-27",
     ZH_ALT: "2026-12-27",
 }
@@ -100,6 +109,9 @@ RETAINED_ASSETS = {
     # Production indexes fetched before the bilingual guide update (2026-12-27).
     "search-en.3f02f863.json": "3f02f8636d6ef6dd60f07f9e6b8c4cbf1ca55a2a4b253293a3447cbee93cb9a3",
     "search-zh.e2fa37b5.json": "e2fa37b540640eaba0f8da5e3b6cd1290fd32f79d2aa14a68abc61c972999c94",
+    # Exact local build indexes from 1fb8da1 before promo wording update.
+    "search-en.38259a36.json": "38259a3658b4a9468db50951de2799a6d82d46b3af07cdb068a092ceb7348501",
+    "search-zh.2c241a96.json": "2c241a963de0028d42fe25f32474be12decba36088475cd7dd9a2b0fcacd2658",
 }
 
 # source page -> language versions; x-default is always the English version
@@ -675,6 +687,40 @@ def sitemap():
     return "\n".join(out) + "\n"
 
 
+def validate_page_dates(src, html, footer):
+    """Check editorial dates independently of the history list and promo deadlines."""
+    pub = clean_path(src)
+    updated = LASTMOD[src]
+    zh = page_lang(src) == "zh-CN"
+    update_label = "内容更新日期" if zh else "Content updated"
+    source_label = "官方来源核对日期" if zh else "Official sources checked"
+    home = src in (EN_HOME, ZH_HOME)
+    section = "facts" if home else "sources"
+    intro = html.partition(f'<section id="{section}"')[2].partition("</section>")[0]
+    errors = []
+
+    # The source note records the last actual review, even after later copy edits.
+    checked = re.search(r'<time datetime="(\d{4}-\d{2}-\d{2})">\1</time>', intro)
+    if not checked:
+        return [f"{pub}: missing or inconsistent source review date in #{section}"]
+    try:
+        dt.date.fromisoformat(checked[1])
+        dt.date.fromisoformat(updated)
+    except ValueError:
+        return [f"{pub}: invalid calendar date in #{section} or LASTMOD"]
+
+    update_time = f'<time datetime="{updated}">{updated}</time>'
+    if f"{update_label} {update_time}" not in footer:
+        errors.append(f"{pub}: footer content update must match LASTMOD {updated}")
+    if f"{source_label} {checked[0]}" not in footer:
+        errors.append(f"{pub}: footer source review must match #{section} {checked[1]}")
+    if not home:
+        meta = html.partition('<dl class="case-meta">')[2].partition("</dl>")[0]
+        if f"<dt>{update_label}</dt><dd>{update_time}</dd>" not in meta:
+            errors.append(f"{pub}: case metadata must show content update {updated}")
+    return errors
+
+
 def validate_build(built_pages):
     """Run automated integrity checks over dist/: links, anchors, JSON-LD, hreflang, and promo dates."""
     errors = []
@@ -749,11 +795,15 @@ def validate_build(built_pages):
                 if target not in built_pages or VERSIONS.get(target) != versions or page_lang(target) != lang:
                     errors.append(f"{pub}: missing or nonreciprocal translation for {lang}")
 
-        # 4. LASTMOD explicit coverage & visible fact-check date consistency
+        # 4. LASTMOD covers content updates. A source review has its own date.
         if src not in LASTMOD:
             errors.append(f"{pub}: missing explicit LASTMOD entry in scripts/build.py")
+        elif any(label in footer for label in ("Content updated", "Official sources checked",
+                                              "内容更新日期", "官方来源核对日期")):
+            errors.extend(validate_page_dates(src, html, footer))
         else:
-            footer_m = re.search(r"(?:Facts checked:|事实核对日期：)\s*(\d{4}-\d{2}-\d{2})", html)
+            # Older guides still use one date for both events.
+            footer_m = re.search(r"(?:Facts checked:|事实核对日期：)\s*(\d{4}-\d{2}-\d{2})", footer)
             if footer_m and footer_m.group(1) != LASTMOD[src]:
                 warnings.append(
                     f"{pub}: footer date {footer_m.group(1)} != LASTMOD {LASTMOD[src]}"
@@ -768,13 +818,9 @@ def validate_build(built_pages):
             errors.append(f"src/llms.txt: missing link to {full_url}")
 
     # 6. Promo freshness check
-    today = dt.date.today()
-    for label, expires in PROMOS:
-        exp_date = dt.date.fromisoformat(expires)
-        if today > exp_date:
-            warnings.append(f"EXPIRED PROMO: {label} ended on {expires} — please update pages and build.py")
-        elif (exp_date - today).days <= 10:
-            warnings.append(f"EXPIRING SOON ({(exp_date - today).days}d left): {label} ends on {expires}")
+    notice = promo_notice(dt.datetime.now(dt.timezone.utc))
+    if notice:
+        warnings.append(notice)
 
     return errors, warnings
 

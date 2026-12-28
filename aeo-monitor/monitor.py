@@ -19,6 +19,7 @@ Examples
   python3 monitor.py site
   python3 monitor.py ask --engines openai,perplexity,gemini --samples 3
   python3 monitor.py --data /tmp/aeo-test ask --mock      # offline pipeline test
+  python3 monitor.py --data /tmp/aeo-test report --mock  # simulated API report
   python3 monitor.py manual --engines doubao,kimi,yuanbao
   python3 monitor.py report
 """
@@ -331,7 +332,9 @@ def _mock(engine, prompt):
                                      "title": urllib.parse.urlsplit(u).hostname}} for u in urls]}}]}
 
 
-def evaluate(prompt, text, cites):
+def evaluate(prompt, text, cites, asked_at=None):
+    # Time-sensitive answers are graded against the actual observation time,
+    # not the report date or the (possibly backdated) run label.
     low = text.lower()
 
     def own(c):
@@ -339,8 +342,22 @@ def evaluate(prompt, text, cites):
 
     groups = prompt.get("expect") or []
     forbid = prompt.get("forbid") or []
+    known_phase = True
+    if prompt.get("promo_cutoff"):
+        try:
+            when = dt.datetime.fromisoformat(asked_at) if isinstance(asked_at, str) else asked_at
+            if when is None or when.tzinfo is None or when.utcoffset() is None:
+                raise ValueError("missing timezone-aware asked_at")
+            cutoff = dt.datetime.fromisoformat(prompt["promo_cutoff"])
+            if when >= cutoff:
+                groups = prompt["expect_after"]
+                forbid = prompt.get("forbid_after") or []
+        except (TypeError, ValueError):
+            # Legacy records without an absolute observation timestamp are
+            # deliberately ungraded; guessing from a date can cross the cutoff.
+            known_phase = False
     accurate = None
-    if groups or forbid:
+    if known_phase and (groups or forbid):
         ok_expect = all(any(a.lower() in low for a in g) for g in groups) if groups else True
         ok_forbid = not any(bad.lower() in low for bad in forbid)
         accurate = ok_expect and ok_forbid
@@ -359,6 +376,17 @@ def load_prompts(selection):
         wanted = set(selection.split(","))
         prompts = [p for p in prompts if p["id"] in wanted or p["lang"] in wanted]
     return prompts
+
+
+def is_mock_record(rec):
+    """Return True/False for known mock/live records, None for ambiguous legacy failures."""
+    marker = rec.get("mock")
+    if isinstance(marker, bool):
+        return marker
+    model = rec.get("model")
+    if model:
+        return model == "mock"
+    return None
 
 
 def cmd_ask(args):
@@ -383,7 +411,7 @@ def cmd_ask(args):
             try:
                 rec = json.loads(line)
                 # Older successful simulations were identified only by their model.
-                simulated = rec.get("mock", rec.get("model") == "mock")
+                simulated = is_mock_record(rec)
                 if not rec.get("error") and simulated == args.mock:
                     completed.add((rec["engine"], rec["prompt_id"], rec["sample"]))
             except (json.JSONDecodeError, KeyError):
@@ -422,7 +450,7 @@ def cmd_ask(args):
                    "asked_at": dt.datetime.now().astimezone().isoformat(timespec="seconds")}
             try:
                 res = fn(p["prompt"], args.mock)
-                rec.update(res, eval=evaluate(p, res["text"], res["citations"]), error=None)
+                rec.update(res, eval=evaluate(p, res["text"], res["citations"], rec["asked_at"]), error=None)
             except Exception as e:  # keep the run going; the error is recorded
                 reason = str(e) if isinstance(e, _APIError) else type(e).__name__
                 rec.update(model=None, text="", citations=[], searched=False, eval=None, error=reason)
@@ -496,12 +524,22 @@ def _pct(n, d):
     return "–" if not d else f"{100 * n / d:.0f}%"
 
 
-def _load_answers(data):
+def _load_answers(data, mock=False):
     runs = defaultdict(list)
+    time_sensitive = {p["id"]: p for p in load_prompts("all") if p.get("promo_cutoff")}
     for path in sorted((data / "answers").glob("*.jsonl")):
         for line in path.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 rec = json.loads(line)
+                if is_mock_record(rec) != mock:
+                    continue
+                # Regrade only time-sensitive answers for this view; the raw
+                # JSONL and the original observation stay unchanged.
+                prompt = time_sensitive.get(rec.get("prompt_id"))
+                if prompt and not rec.get("error") and rec.get("eval") is not None:
+                    rec["eval"]["accurate"] = evaluate(
+                        prompt, rec.get("text", ""), rec.get("citations", []),
+                        rec.get("asked_at"))["accurate"]
                 runs[rec["date"]].append(rec)
     return dict(sorted(runs.items()))
 
@@ -512,14 +550,17 @@ def _yes(v):
 
 def cmd_report(args):
     data = Path(args.data)
-    runs = _load_answers(data)
-    lines = [f"# Skydive Wiki AEO 监控报告（生成于 {args.date}）", ""]
+    mock = getattr(args, "mock", False)
+    runs = _load_answers(data, mock=mock)
+    label = "（模拟 API 数据，不代表线上表现）" if mock else "（真实 API 数据，不含模拟记录）"
+    lines = [f"# Skydive Wiki AEO 监控报告（生成于 {args.date}）", "", label, ""]
     lines += ["自动检查是关键词启发式，“准确”“疑似混淆”需要抽样人工复核。“展示引用”指用户在回答里能看到的来源链接；"
               "“检索到”还包括模型查过但没展示的来源。", ""]
 
-    lines += ["## AI 回答（API）", ""]
+    lines += ["Plus 限时优惠按每条回答的实际观测时间判断；没有可靠时区时间戳的历史回答不计入准确率；无法辨别真实或模拟来源的旧记录不纳入 API 统计。", ""]
+    lines += ["## AI 回答（模拟 API）" if mock else "## AI 回答（API）", ""]
     if not runs:
-        lines += ["还没有 API 数据。", ""]
+        lines += ["还没有模拟 API 数据。" if mock else "还没有真实 API 数据。", ""]
     else:
         lines += ["| 日期 | 引擎 | 有效回答 | 联网搜索 | 展示引用本站 | 检索到本站 | 提及本站 | 关键事实正确 | 疑似混淆 | 失败 |",
                   "|---|---|---|---|---|---|---|---|---|---|"]
@@ -653,7 +694,8 @@ def cmd_report(args):
                 snap["files"]["llms.txt"]["status"], llms_full_status, ", ".join(blocked) or "无"))
         lines.append("")
 
-    out = Path(args.reports) / f"report-{args.date}.md"
+    prefix = "report-mock" if mock else "report"
+    out = Path(args.reports) / f"{prefix}-{args.date}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"report -> {out}")
@@ -681,6 +723,7 @@ def main():
     m.set_defaults(fn=cmd_manual)
     r = sub.add_parser("report", help="write the Markdown report")
     r.add_argument("--reports", default=str(ROOT / "reports"))
+    r.add_argument("--mock", action="store_true", help="report only simulated API answers, in a separate clearly labeled file")
     r.set_defaults(fn=cmd_report)
     args = ap.parse_args()
     args.fn(args)

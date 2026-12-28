@@ -147,6 +147,69 @@ class SiteTest(unittest.TestCase):
                     if path == home or path.startswith(f"/{lang}/"):
                         self.assertEqual(re.findall(meta, html), [current], path)
 
+    def test_content_updates_and_source_reviews_are_distinct(self):
+        mirror = (self.out / "llms-full.txt").read_text(encoding="utf-8")
+        for lang, updated_label, checked_label in (
+                ("en", "Content updated", "Official sources checked"),
+                ("zh", "内容更新日期", "官方来源核对日期")):
+            for slug in ("index", "cases/edit-a-slide-chart", "cases/first-launch",
+                         "cases/missing-from-sidebar", "cases/usage-and-credits"):
+                src = f"{lang}/{slug}.html"
+                path = build.clean_path(src)
+                with self.subTest(path=path):
+                    page = self.pages[path]
+                    updated = build.LASTMOD[src]
+                    checked = "2026-12-27"  # Last review of these sources, independent of edits.
+                    update_time = f'<time datetime="{updated}">{updated}</time>'
+                    check_time = f'<time datetime="{checked}">{checked}</time>'
+                    footer = page.split('<footer class="site-footer">')[1].split('</footer>')[0]
+                    self.assertIn(f"{updated_label} {update_time}", footer)
+                    self.assertIn(f"{checked_label} {check_time}", footer)
+                    section = "facts" if slug == "index" else "sources"
+                    note = page.split(f'<section id="{section}"')[1].split("</section>")[0]
+                    self.assertIn(check_time, note)
+                    if slug != "index":
+                        self.assertIn(f"<dt>{updated_label}</dt><dd>{update_time}</dd>", page)
+                    self.assertNotRegex(page, r"Facts checked|事实核对日期|<dt>事实核对</dt>")
+                    entry = mirror.split(f"URL: {build.ORIGIN}{path} | ", 1)[1].split("\n---\n", 1)[0]
+                    self.assertIn(f"Last modified: {updated}", entry)
+                    review_prefix = "本站于" if lang == "zh" else "on"
+                    self.assertIn(f"{review_prefix} {checked}", entry)
+
+    def test_editorial_date_mismatches_are_rejected(self):
+        src = "en/cases/usage-and-credits.html"
+        page = self.pages[build.clean_path(src)]
+        footer = page.partition('<footer class="site-footer">')[2].partition("</footer>")[0]
+        self.assertEqual(build.validate_page_dates(src, page, footer), [])
+        for field, bad_page, bad_footer in (
+                ("case metadata", page.replace("Content updated", "Facts checked", 1), footer),
+                ("footer content", page, footer.replace(build.LASTMOD[src], "2026-12-26")),
+                ("footer source", page, footer.replace("2026-12-27", "2026-12-26")),
+                ("source review", page.replace('datetime="2026-12-27"', 'datetime="2026-12-26"', 1), footer)):
+            with self.subTest(field=field):
+                errors = build.validate_page_dates(src, bad_page, bad_footer)
+                self.assertTrue(any(field in error for error in errors), errors)
+
+    def test_promo_cutoff_copy_survives_in_html_search_and_llm_mirror(self):
+        full = (self.out / "llms-full.txt").read_text(encoding="utf-8")
+        index = (self.out / "llms.txt").read_text(encoding="utf-8")
+        for lang, home, cutoff, ended, previous in (
+                ("en", "/", "18:00 UTC", "no longer have Skydive access", "search-en.38259a36.json"),
+                ("zh", "/zh/", "2027-01-03 02:00", "不再享有这项 Skydive 试用", "search-zh.2c241a96.json")):
+            with self.subTest(lang=lang):
+                page = self.pages[f"/{lang}/cases/usage-and-credits"]
+                self.assertIn('id="promo"', page)
+                self.assertIn('datetime="2027-01-02T18:00:00Z"', page)
+                self.assertIn(ended, page)
+                self.assertIn(ended, full)
+                self.assertIn(cutoff, index)
+                self.assertIn(cutoff, self.pages[home])
+                path = re.search(r'name="search-index" content="/([^"]+)"', self.pages[home])[1]
+                self.assertIn(cutoff, (self.out / path).read_text(encoding="utf-8"))
+                self.assertNotEqual(Path(path).name, previous)
+                self.assertEqual((self.out / "assets" / previous).read_bytes(),
+                                 (build.SRC / "assets/retained" / previous).read_bytes())
+
     def test_missing_or_empty_index_fails(self):
         for html in ('', '<script type="application/json" id="search-index">[]</script>'):
             with self.assertRaisesRegex(SystemExit, "search index"):
