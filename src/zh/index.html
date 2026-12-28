@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ChatGPT Skydive 中文指南：一站看懂 Mac 与 Windows 语音操控 · Skydive Wiki（非官方）</title>
-  <meta name="description" content="了解 ChatGPT Skydive 的 Mac 与 Windows 系统要求、权限、快捷键、停止方法、用量与假日免费试用。按任务查看案例和 OpenAI 官方来源，另有第三方开源替代方案与待实测说明。" />
+  <meta name="description" content="了解 ChatGPT Skydive 的 Mac 与 Windows 系统要求、权限、快捷键、停止方法、用量与假日试用截止规则。按任务查看案例和 OpenAI 官方来源，另有第三方开源替代方案与待实测说明。" />
   <link rel="alternate" hreflang="zh-CN" href="./index.html" />
   <link rel="alternate" hreflang="en" href="../en/index.html" />
   <meta property="og:type" content="website" />
@@ -134,7 +134,7 @@
             <li><time datetime="2026-12-27">2026-12-27</time><span>更新了<a href="./cases/missing-from-sidebar.html#answer">入口排查</a>、<a href="./cases/first-launch.html#answer">权限设置</a>、<a href="./cases/usage-and-credits.html#answer">用量提示</a>和<a href="./open-source-alternatives.html#answer">开源项目本地运行条件</a>。</span></li>
             <li><time datetime="2026-12-25">2026-12-25</time><span>新增<strong>Windows 快捷键与设置</strong>、<a href="./cases/custom-instructions.html">自定义指令模板</a>、<a href="./cases/safety-and-privacy.html">安全与防提示注入</a>、<a href="./cases/cross-app-research.html">跨应用整理到表格</a>；开源替代页更新至 Freefall v0.3.1 / Opensky v0.9.x 并新增 <strong>DeskDive</strong>。</span></li>
             <li><time datetime="2026-12-18">2026-12-18</time><span>OpenAI 新增 <strong>Windows</strong> 桌面端支持（Windows 10 2004+ / Windows 11），默认快捷键 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd>。</span></li>
-            <li><time datetime="2027-01-02">截止 01-02</time><span>Plus 与 Business Standard 每周 1 小时<strong>假日免费试用</strong>将于太平洋时间 2027-01-02 上午 10:00 结束。</span></li>
+            <li><time datetime="2027-01-02T18:00:00Z">截止 01-03</time><span>Plus 与 Business Standard 的<strong>假日免费试用</strong>截止于北京时间 / 新加坡时间 2027-01-03 02:00（UTC 01-02 18:00）。届时即使还有剩余分钟，也不再享有试用资格。</span></li>
           </ul>
         </aside>
       </div>
@@ -212,7 +212,7 @@
         <div class="section__head">
           <p class="section__kicker">开始前 · 四件事</p>
           <h2 id="facts-title">先确认这四件事</h2>
-          <p>以下四项已于 2026-12-27 对照 OpenAI 官方文档核实。功能仍在逐步推出，请以你看到的应用界面和官方最新说明为准。</p>
+          <p>本站于 <time datetime="2026-12-27">2026-12-27</time> 对照 OpenAI 官方文档核实了以下四项。功能仍在逐步推出，请以你看到的应用界面和官方最新说明为准。</p>
         </div>
         <div class="facts">
           <article id="fact-access" class="fact">
@@ -222,7 +222,7 @@
               <li>请使用新版 ChatGPT 桌面应用。Skydive 要求 <strong>macOS 26 及以上</strong>、Windows 10 版本 2004（内部版本 19041）及以上或 Windows 11。另见 <a href="./cases/missing-from-sidebar.html#still">Intel Mac 支持期限和 Windows 分批开放说明</a>。</li>
               <li>Pro 100、Pro 200、Pro 500 包含 Skydive，但欧洲经济区、英国和瑞士暂不包含。</li>
               <li>ChatGPT Business 的 Premium 席位在 ChatGPT 可用的地区都能用。</li>
-              <li><strong>假日促销（截至 2027-01-02 太平洋时间上午 10:00）：</strong>Plus（欧洲经济区、英国和瑞士除外）和 Business Standard 席位每周可<strong>免费试用最多 1 小时</strong>（Default 速度）。</li>
+              <li><strong>Plus / Business Standard：</strong>不属于常规 Skydive 权益。符合条件的 Plus 用户（欧洲经济区、英国和瑞士除外）及 Business Standard 席位，仅在北京时间 / 新加坡时间 2027-01-03 02:00（UTC 01-02 18:00）之前可<a href="./cases/usage-and-credits.html#promo">假日试用</a>，每周<strong>最多免费 1 小时</strong>（Default 速度）。截止后即使有剩余时长也不再享有试用；按已公布规则，继续使用需要符合条件的 Pro 或 Business Premium。</li>
             </ul>
             <p>使用 Linux、不在支持地区或试用结束后？可以看看<a href="./open-source-alternatives.html">开源替代项目</a>（第三方，本站未实测）。</p>
             <p>符合条件却看不到入口？看<a href="./cases/missing-from-sidebar.html">侧边栏里找不到 Skydive</a>。</p>
@@ -254,7 +254,7 @@
             <span class="tag tag--verified">官方已核实</span>
             <h3>用量与数据</h3>
             <ul>
-              <li>Pro 和 Business Premium 与 ChatGPT Work、Codex 共用套餐额度。假日试用单独计算。后台聆听时即使不说话也计入用量。</li>
+              <li>Pro 和 Business Premium 与 ChatGPT Work、Codex 共用套餐额度。假日试用仅在截止前单独计算。后台聆听时即使不说话也计入用量。</li>
               <li>OpenAI 称不保留 Skydive 应用的视频和音频，也不用这些数据训练模型。</li>
               <li>但安全检查标记到问题时，可能保留文字记录、屏幕内容的文字摘要和操作记录。</li>
               <li>Pro 和 Business Premium 的套餐额度用完后，任务可能继续消耗可用的 credits。</li>
@@ -443,7 +443,7 @@
       <div>
         <p><strong>Skydive Wiki（非官方）</strong></p>
         <p>本站与 OpenAI 无关联。ChatGPT 和 Skydive 是 OpenAI 的产品名称。内容仅供参考，请以 OpenAI 官方说明为准。</p>
-        <p>事实核对日期：2026-12-27</p>
+        <p>内容更新日期 <time datetime="2026-12-29">2026-12-29</time><br />官方来源核对日期 <time datetime="2026-12-27">2026-12-27</time></p>
         <p class="site-footer__repo">
           <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">本站 GitHub 仓库<span aria-hidden="true">↗</span></a>
           <span>查看源码、反馈问题或参与贡献</span>
@@ -478,7 +478,7 @@
     {"title": "安全、隐私与防提示注入", "desc": "数据保留政策、网页隐藏恶意指令（Prompt Injection）防法、多显示器注意项，以及什么时候别用 Skydive。", "cat": "指南 · 上手与安全", "url": "./cases/safety-and-privacy.html", "keywords": "安全 隐私 prompt injection 提示注入 风险 机密 多显示器 figma 游戏 反作弊 适用边界"},
     {"title": "案例步骤：先问位置，再让它动手", "desc": "6 个步骤，附可复制口令与官方英文原句。", "cat": "案例 · 文档与演示", "url": "./cases/edit-a-slide-chart.html#steps", "keywords": "步骤 口令 指令 怎么说 prompt 语音 打字 command d"},
     {"title": "随时接管与停止", "desc": "Stop、1 秒内两次 Esc、移动鼠标暂停，以及哪些动作可能继续。", "cat": "案例 · 文档与演示", "url": "./cases/edit-a-slide-chart.html#stop", "keywords": "停止 暂停 接管 取消 esc stop 中断 打断"},
-    {"title": "谁能用 Skydive", "desc": "核对系统、地区、Pro 套餐与 Business Premium 席位要求，了解限时假日试用条件。", "cat": "开始前 · 官方已核实", "url": "#fact-access", "keywords": "开通 条件 套餐 订阅 pro plus business premium standard 地区 欧盟 英国 瑞士 macos 26 intel windows 10 11 假日 促销 免费 试用 下载 更新"},
+    {"title": "谁能用 Skydive", "desc": "核对系统、地区与套餐；Plus / Business Standard 试用截止于北京时间 2027-01-03 02:00，截止后不再有试用资格。", "cat": "开始前 · 官方已核实", "url": "#fact-access", "keywords": "开通 条件 套餐 订阅 pro plus business premium standard 地区 欧盟 英国 瑞士 macos 26 intel windows 10 11 假日 促销 免费 试用 下载 更新"},
     {"title": "需要哪些系统权限", "desc": "Mac 需屏幕录制与辅助功能/设备控制；Windows 需屏幕录制；麦克风均为可选。", "cat": "开始前 · 官方已核实", "url": "#fact-permissions", "keywords": "权限 屏幕录制 辅助功能 麦克风 设备控制 隐私与安全性 系统设置 windows 设置"},
     {"title": "怎么随时停下", "desc": "Stop 或 1 秒内按两次 Esc；部分动作前会请你确认。", "cat": "开始前 · 官方已核实", "url": "#fact-stop", "keywords": "停止 暂停 esc stop 确认 删除 发送 接管"},
     {"title": "用量与数据", "desc": "Pro 和 Business Premium 与 ChatGPT Work、Codex 共用额度。Skydive 的音视频不保留、不用于训练。", "cat": "开始前 · 官方已核实", "url": "#fact-usage", "keywords": "用量 额度 配额 计费 隐私 数据 训练 保留 聆听 codex"},
@@ -491,7 +491,7 @@
     {"title": "Opensky", "desc": "Mac 与 Windows 离线设置、本地审批和不同服务的数据去向。", "cat": "第三方项目 · 开源替代", "url": "./open-source-alternatives.html#opensky", "keywords": "opensky 开源 替代 windows linux codex gemini live ollama whisper"},
     {"title": "第一次打开：Mac 与 Windows 权限、快捷键", "desc": "看不到屏幕、点不了按钮或语音没反应时，分别检查屏幕录制、控制权限和麦克风。", "cat": "指南 · 上手与设置", "url": "./cases/first-launch.html#answer", "keywords": "快捷键 control space ctrl shift space 首次 第一次 设置 安装 权限 windows mac 任务栏 静音 麦克风 退出 关闭 quit 最小化 自定义指令 custom instructions 动作速度 鼠标速度 输入法 冲突"},
     {"title": "ChatGPT 侧边栏里找不到 Skydive", "desc": "检查 ChatGPT Classic、系统版本、套餐、工作区、应用更新和 Windows 分批开放情况。", "cat": "指南 · 上手与设置", "url": "./cases/missing-from-sidebar.html#answer", "keywords": "找不到 没有 入口 侧边栏 更新 安装 不显示 看不到 check for updates windows 工作区"},
-    {"title": "用量、额度与 credits", "desc": "区分 Out of usage、50% 暂停和 Using credits，核对重置时间和各套餐费率。", "cat": "指南 · 上手与设置", "url": "./cases/usage-and-credits.html#answer", "keywords": "用量 额度 配额 credits 积分 计费 收费 花钱 扣费 小时 每周 假日 促销 免费 试用 plus business standard 限额 用完 out of usage 自动充值 fastest pro 500"},
+    {"title": "用量、额度与 credits", "desc": "区分 Out of usage、50% 暂停和 Using credits，核对费率、重置及 2027-01-03 02:00（北京时间）试用截止规则。", "cat": "指南 · 上手与设置", "url": "./cases/usage-and-credits.html#answer", "keywords": "用量 额度 配额 credits 积分 计费 收费 花钱 扣费 小时 每周 假日 促销 免费 试用 plus business standard 限额 用完 out of usage 自动充值 fastest pro 500"},
     {"title": "问它某个设置在哪里", "desc": "以深色模式为例：让它在屏幕上指出位置，再决定自己点还是让它点。", "cat": "案例 · 让它指给你看", "url": "./cases/show-me-where.html", "keywords": "深色模式 暗色 夜间 dark mode 设置 在哪 指给我看 教程 学习 图层蒙版"}
   ]
   </script>
