@@ -25,6 +25,20 @@ Open `http://127.0.0.1:8000/en/` or `http://127.0.0.1:8000/zh/` for a source pre
 
 > Note: Edit files under `src/`, never inside `dist/`. Update `LASTMOD` in `scripts/build.py` when editing page content so `sitemap.xml` and JSON-LD `dateModified` reflect real content updates.
 
+### Codex Cloud
+
+The dedicated `skydive-wiki` environment checks out the code from `main`. The local branch may be named `work`. From the repository root, run `git status --short --branch` and `git rev-parse HEAD` to verify the baseline, then create a new `codex/` branch from the intended `main` commit.
+
+The tests and build use only the Python 3.9+ standard library and require no secrets.
+
+```bash
+python3 -B -m unittest discover
+python3 -B scripts/build.py
+git diff --check
+```
+
+The build generates `dist/`. You don’t need to commit or deploy it for these checks.
+
 ### Assets for older tabs
 
 `src/assets/retained/` holds four original files from the build of `2d4d662`, verified against two production snapshots, plus the English and Chinese search indexes served by skydive.wiki on 2026-12-27 before the bilingual guide update. Older tabs may still request those URLs, especially when opening search for the first time. The build copies only files pinned by full SHA-256 in `RETAINED_ASSETS` to their original paths under `dist/assets/`. Keep the bytes unchanged. A conflict stops the build before it replaces `dist/`.
