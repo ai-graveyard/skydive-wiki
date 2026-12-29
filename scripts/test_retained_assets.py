@@ -26,8 +26,12 @@ class RetainedAssetsTest(unittest.TestCase):
     def rebuild(self):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             build.main()
-        return {p.relative_to(self.out).as_posix(): p.read_bytes()
-                for p in self.out.rglob("*") if p.is_file()}
+        return self.files(self.out)
+
+    @staticmethod
+    def files(root):
+        return {p.relative_to(root).as_posix(): p.read_bytes()
+                for p in root.rglob("*") if p.is_file()}
 
     def check_cache_rules(self, files):
         blocks = files["_headers"].decode().strip().split("\n\n")
@@ -45,6 +49,9 @@ class RetainedAssetsTest(unittest.TestCase):
                 self.assertEqual(headers, "  Cache-Control: public, max-age=31536000, immutable")
                 immutable.add(path[1:])
         expected = {rel for rel in files if rel.endswith((".css", ".js", ".json"))}
+        for name in ("day", "night"):
+            data = (self.src / f"assets/{name}.svg").read_bytes()
+            expected.add(f"assets/{name}.{build.short_hash(data)}.svg")
         self.assertEqual(immutable, expected)
         return immutable
 
@@ -69,9 +76,9 @@ class RetainedAssetsTest(unittest.TestCase):
 
     def test_headers_follow_changed_assets_without_stale_paths(self):
         original = self.check_cache_rules(self.rebuild())
-        for rel in ("assets/site.js", "assets/site.css"):
+        for rel in ("assets/site.js", "assets/site.css", "assets/day.svg", "assets/night.svg"):
             with (self.src / rel).open("ab") as f:
-                f.write(b"\n/* next release */\n")
+                f.write(b"\n")
         for home in (build.EN_HOME, build.ZH_HOME):
             p = self.src / home
             text = p.read_text(encoding="utf-8")
@@ -80,7 +87,7 @@ class RetainedAssetsTest(unittest.TestCase):
         updated = self.check_cache_rules(changed)
         pinned = {"assets/" + name for name in build.RETAINED_ASSETS}
         self.assertEqual(original & updated, pinned)
-        self.assertEqual(len(updated - original), 4)
+        self.assertEqual(len(updated - original), 6)
         for removed in original - updated:
             self.assertNotIn(removed, changed)
             self.assertNotIn(removed.encode(), changed["_headers"])
@@ -128,6 +135,51 @@ class RetainedAssetsTest(unittest.TestCase):
         build.add_retained_assets({"assets/" + name: data})
         with self.assertRaisesRegex(SystemExit, "conflicting bytes"):
             build.add_retained_assets({"assets/" + name: b"short hash collision"})
+
+    def test_build_failure_preserves_previous_site_and_success_removes_stale_files(self):
+        original = self.rebuild()
+        (self.out / "stale.txt").write_bytes(b"previous release")
+        previous = self.files(self.out)
+        page = self.src / build.ZH_CASE
+        source = page.read_text(encoding="utf-8")
+        page.unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.rebuild()
+        self.assertEqual(self.files(self.out), previous)
+
+        # A link that only resolves in the old output must fail validation.
+        page.write_text(source.replace("</main>", '<a href="/stale.txt">old</a></main>'), encoding="utf-8")
+        with self.assertRaises(SystemExit):
+            self.rebuild()
+        self.assertEqual(self.files(self.out), previous)
+        page.write_text(source, encoding="utf-8")
+        self.assertEqual(self.rebuild(), original)
+        self.assertEqual(set(self.out.parent.iterdir()), {self.src, self.out})
+
+    def test_publish_failure_restores_previous_site_or_keeps_backup(self):
+        self.rebuild()
+        (self.out / "stale.txt").write_bytes(b"previous release")
+        previous = self.files(self.out)
+        rename = Path.rename
+
+        def fail_publish(path, target):
+            if target == self.out and (path.name == "new" or fail_restore):
+                raise OSError("simulated rename failure")
+            return rename(path, target)
+
+        with patch.object(Path, "rename", fail_publish):
+            fail_restore = False
+            with self.assertRaisesRegex(OSError, "simulated rename failure"):
+                self.rebuild()
+            self.assertEqual(self.files(self.out), previous)
+            self.assertEqual(set(self.out.parent.iterdir()), {self.src, self.out})
+
+            fail_restore = True
+            with self.assertRaisesRegex(RuntimeError, "preserved at") as failure:
+                self.rebuild()
+            backup, = self.out.parent.glob(".dist-*/previous")
+            self.assertIn(str(backup), str(failure.exception))
+            self.assertEqual(self.files(backup), previous)
 
     def test_reused_script_has_one_cache_rule(self):
         name = next(name for name in build.RETAINED_ASSETS if name.endswith(".js"))

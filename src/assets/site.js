@@ -32,6 +32,7 @@
       planned: "规划中",
       searchTitle: "搜索全站指南",
       loading: "正在加载搜索索引…",
+      unavailable: "暂时无法加载索引。点“搜索”可在首页查看结果，或关闭后重试。",
       searchPlaceholder: "搜索任务、权限、快捷键或问题",
       searchBtn: "搜索",
       close: "关闭搜索",
@@ -47,6 +48,7 @@
       planned: "Planned",
       searchTitle: "Search Skydive Wiki",
       loading: "Loading search index…",
+      unavailable: "Couldn’t load the index. Select Search to continue on the homepage, or close and reopen to retry.",
       searchPlaceholder: "Search tasks, permissions, shortcuts or issues",
       searchBtn: "Search",
       close: "Close search",
@@ -280,16 +282,27 @@
 
   function tokenizeQuery(query) {
     // Match the shortcuts as written on the Mac and Windows guides.
-    var words = norm(query).replace(
+    var words = norm(query.slice(0, 256)).replace(
       /(?:\b(?:control|ctrl)|⌃)\s*(?:\+\s*)?(?:(shift|⇧)\s*(?:\+\s*)?)?(?:space(?:bar)?\b|空格键?)/g,
       function (_, shift) { return shift ? " ctrl shift space " : " control space "; }
     );
-    // Separate brand names and ASCII runs from adjacent Chinese text, e.g. "Skydive权限" or "找不到Skydive".
-    words = words.replace(/([\u4e00-\u9fff])([a-z0-9]+)/g, "$1 $2").replace(/([a-z0-9]+)([\u4e00-\u9fff])/g, "$1 $2");
-    words = words.replace(/[？?！!，,。、：:；;（）()]+/g, " ");
-    var terms = Array.from(new Set(words.split(/\s+/).filter(Boolean)));
-    var topic = terms.filter(function (t) { return !/^(chatgpt|skydive|wiki)$/.test(t); });
-    return { terms: terms, topic: topic.length ? topic : ["skydive"] };
+    // Drop question words before splitting Chinese phrases into overlapping pairs.
+    // Otherwise “什么时候” can outweigh the actual subject, e.g. “试用”.
+    words = words.replace(/(?:怎么|如何)([开停关])(?=$|[^\u4e00-\u9fff])/g, function (_, verb) {
+      return { "开": "打开", "停": "停止", "关": "关闭" }[verb];
+    });
+    words = words.replace(/什么时候|为什么|怎么办|请问|哪些|能不能|怎么(?![用说])|如何(?!使用)/g, " ");
+    var terms = Array.from(new Set(words.match(/[a-z0-9]+%?|[\u4e00-\u9fff]+/g) || []));
+    var brand = /^(chatgpt|skydive|wiki)$/;
+    var filler = /^(a|an|the|and|or|on|in|at|of|for|to|with|is|are|does|do|can|i|my|it|its|what|which|how|when|while|this|that|there|use|可以|上用吗?|能在|上使用)$/;
+    var topic = terms.filter(function (t) {
+      return !brand.test(t) && !filler.test(t) && !(terms.length > 1 && /^[\u4e00-\u9fff]$/.test(t));
+    });
+    if (/\bcan (?:i|we) use\b/.test(words)) topic.push("eligibility");
+    if (/能在|能用吗/.test(words)) topic.push("能用");
+    if (!topic.length && terms.indexOf("use") !== -1) topic = ["first", "launch"];
+    if (!topic.length && terms.some(function (t) { return brand.test(t); })) topic = ["skydive", "wiki"];
+    return topic;
   }
 
   function cjkBigrams(terms) {
@@ -305,59 +318,48 @@
   }
 
   function runSearch(index, query) {
-    var parsed = tokenizeQuery(query);
-    if (!parsed.terms.length) return { results: [], terms: [] };
-    function exact(terms) {
-      return index
-        .map(function (item) {
-          var title = norm(item.title);
-          var hay = title + " " + norm(item.desc) + " " + norm(item.keywords) + " " + norm(item.cat);
-          var score = 0;
-          for (var i = 0; i < terms.length; i++) {
-            if (hay.indexOf(terms[i]) === -1) return null;
-            score += title.indexOf(terms[i]) !== -1 ? 3 : 1;
-          }
-          if (item.url) score += 1;
-          return { item: item, score: score };
-        })
-        .filter(Boolean)
-        .sort(function (a, b) { return b.score - a.score; })
-        .map(function (r) { return r.item; });
+    var terms = tokenizeQuery(query);
+    if (!terms.length) return { results: [], terms: [] };
+
+    // Keep "Pro" distinct from "prompt", and "100%" distinct from "Pro 100".
+    function searchable(text) { return norm(text).replace(/[a-z0-9]+%?/g, " $& "); }
+    var rows = index.map(function (item) {
+      var title = searchable(item.title);
+      return { item: item, title: title, hay: title + searchable([item.desc, item.keywords, item.cat].join(" ")) };
+    });
+
+    function rank(tokens, prefix) {
+      var needles = tokens.map(function (t) {
+        return /^[a-z0-9]/.test(t) ? " " + t + (prefix ? "" : " ") : t;
+      });
+      return rows.map(function (row) {
+        var hits = 0;
+        var score = row.item.url ? 1 : 0;
+        // Break ties in favor of a guide's summary on the homepage.
+        if (/^(?:\/(?:zh\/)?)?#/.test(row.item.url)) score++;
+        needles.forEach(function (needle) {
+          if (row.hay.indexOf(needle) !== -1) hits++;
+          if (row.title.indexOf(needle) !== -1) score += 3;
+        });
+        return { item: row.item, hits: hits, score: score };
+      }).sort(function (a, b) { return b.hits - a.hits || b.score - a.score; });
     }
 
-    var results = exact(parsed.topic);
-    var matchTerms = parsed.terms;
-    if (!results.length) {
-      var hasLongCjk = parsed.topic.some(function (t) { return /[\u4e00-\u9fff]{3,}/.test(t); });
-      var stopRe = /^(怎么|如何|什么|为什么|可以|能不能|请问|一下|怎么用)$/;
-      var rawTokens = hasLongCjk ? cjkBigrams(parsed.topic) : parsed.topic;
-      var filtered = rawTokens.filter(function (t) { return !stopRe.test(t); });
-      var tokens = filtered.length ? filtered : rawTokens;
-      if (hasLongCjk || tokens.length >= 2) {
-        var minHits = hasLongCjk && tokens.length >= 4 ? 2 : 1;
-        results = index
-          .map(function (item) {
-            var title = norm(item.title);
-            var hay = title + " " + norm(item.desc) + " " + norm(item.keywords) + " " + norm(item.cat);
-            var hits = 0;
-            var score = 0;
-            for (var i = 0; i < tokens.length; i++) {
-              if (hay.indexOf(tokens[i]) !== -1) {
-                hits++;
-                score += title.indexOf(tokens[i]) !== -1 ? 3 : 1;
-              }
-            }
-            if (hits < minHits) return null;
-            if (item.url) score += 1;
-            return { item: item, score: score + hits * 2 };
-          })
-          .filter(Boolean)
-          .sort(function (a, b) { return b.score - a.score; })
-          .map(function (r) { return r.item; });
-        matchTerms = Array.from(new Set(parsed.terms.concat(tokens)));
+    var ranked = rank(terms, false);
+    if (ranked.length && ranked[0].hits < terms.length) {
+      if (terms.some(function (t) { return /^[\u4e00-\u9fff]{3,}$/.test(t); })) {
+        terms = cjkBigrams(terms);
+        ranked = rank(terms, false);
+      } else if (terms.length === 1 && /^[a-z]{3,}$/.test(terms[0])) {
+        // Keep partial words useful while the user is typing.
+        ranked = rank(terms, true);
       }
     }
-    return { results: results, terms: matchTerms };
+    // A complete match wins. For longer questions, keep the closest matches.
+    var results = ranked.filter(function (row) {
+      return row.hits && row.hits === ranked[0].hits;
+    }).map(function (row) { return row.item; });
+    return { results: results, terms: terms };
   }
 
   function renderResults(index, q, box, status, list) {
@@ -534,6 +536,13 @@
   var modalTimer;
   var pendingSubmit = false;
 
+  function searchOnHomepage() {
+    var url = new URL(searchLinks[0].href);
+    if (modalInput.value.trim()) url.searchParams.set("q", modalInput.value.trim());
+    modalEl.close();
+    window.location.href = url.href;
+  }
+
   function renderModal(focusFirst) {
     window.clearTimeout(modalTimer);
     pendingSubmit = focusFirst;
@@ -586,7 +595,8 @@
       if (e.target.closest("a[href]")) modalEl.close();
     });
     modalEl.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !e.isComposing && modalLoading) {
+      // A native search input can otherwise consume Escape and erase the draft.
+      if (e.key === "Escape" && !e.isComposing) {
         e.preventDefault();
         modalEl.close();
       }
@@ -602,6 +612,7 @@
     });
     mForm.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (!modalIndex && !modalLoading) return searchOnHomepage();
       renderModal(true);
     });
     Array.prototype.forEach.call(modalEl.querySelectorAll("[data-modal-query]"), function (b) {
@@ -614,7 +625,7 @@
     return modalEl;
   }
 
-  function openModal(fallbackHref) {
+  function openModal() {
     // Accept typing and cancellation immediately, even on a cold cache.
     var dialog = ensureModal();
     if (dialog.open) return;
@@ -629,9 +640,12 @@
     modalStatus.textContent = T.loading;
     if (modalLoading) return;
     modalLoading = true;
-    window.fetch(indexMeta.getAttribute("content"))
+    var controller = window.AbortController && new AbortController();
+    var timeout = controller && window.setTimeout(function () { controller.abort(); }, 8000);
+    window.fetch(indexMeta.content, controller ? { signal: controller.signal } : {})
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
+        window.clearTimeout(timeout);
         if (!Array.isArray(data) || !data.length || !data.every(function (item) {
           return item && typeof item.title === "string" && typeof item.desc === "string" &&
             typeof item.cat === "string" && typeof item.keywords === "string" &&
@@ -642,12 +656,12 @@
         if (dialog.open) renderModal(pendingSubmit && document.activeElement === modalInput);
       })
       .catch(function () {
+        window.clearTimeout(timeout);
         modalLoading = false;
-        if (!dialog.open || !fallbackHref) return;
-        var fallbackUrl = new URL(fallbackHref, window.location.href);
-        if (pendingSubmit && modalInput.value.trim()) fallbackUrl.searchParams.set("q", modalInput.value.trim());
-        dialog.close();
-        window.location.href = fallbackUrl.href;
+        if (!dialog.open) return;
+        // Keep drafts local even if the request fails while the reader is typing.
+        if (pendingSubmit) searchOnHomepage();
+        else modalStatus.textContent = T.unavailable;
       });
   }
 
@@ -655,7 +669,7 @@
     a.addEventListener("click", function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      openModal(a.getAttribute("href"));
+      openModal();
     });
   });
 
@@ -665,6 +679,6 @@
     if (/INPUT|TEXTAREA|SELECT/.test(tag) || (doc.activeElement && doc.activeElement.isContentEditable)) return;
     if (modalEl && modalEl.open) return;
     e.preventDefault();
-    openModal(searchLinks[0].getAttribute("href"));
+    openModal();
   });
 })();

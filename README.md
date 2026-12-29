@@ -23,6 +23,10 @@ python3 -m http.server 8000 --bind 127.0.0.1 -d src
 
 Open `http://127.0.0.1:8000/en/` or `http://127.0.0.1:8000/zh/` for a source preview. The built site needs a server that resolves extensionless URLs to HTML. Python’s file server cannot do that for `dist/`. Subpage search uses the homepage fallback in the source preview.
 
+The build checks a temporary copy of the site before replacing `dist/`. Missing sources, broken links, duplicate IDs and invalid search destinations leave the previous build in place. If replacement fails and the old directory cannot be restored, the error includes the backup path.
+
+To check search ranking, optionally run `node --test scripts/test_search.js` with Node.js 18+ and no npm packages. The checks use the bilingual question panel in `aeo-monitor/prompts.json`, common shortcuts and direct queries. On built subpages, a failed or stalled index request keeps the draft in the dialog. Submit to run the search on the homepage, or reopen the dialog to retry.
+
 > Note: Edit files under `src/`, never inside `dist/`. Update `LASTMOD` in `scripts/build.py` when editing page content so `sitemap.xml` and JSON-LD `dateModified` reflect real content updates.
 
 On pages with separate dates, keep **Content updated** in the page metadata and footer in sync with `LASTMOD`. Change **Official sources checked** in the footer and the corresponding date in `#facts` or `#sources` only when you review those sources. Keep each visible date identical to its `<time datetime>` value.
@@ -43,7 +47,7 @@ The build generates `dist/`. You don’t need to commit or deploy it for these c
 
 ### Assets for older tabs
 
-`src/assets/retained/` holds four original files from the build of `2d4d662`, verified against two production snapshots, plus the English and Chinese search indexes served by skydive.wiki on 2026-12-27 before the bilingual guide update. Older tabs may still request those URLs, especially when opening search for the first time. The build copies only files pinned by full SHA-256 in `RETAINED_ASSETS` to their original paths under `dist/assets/`. The two exact search indexes from the local build of 1fb8da1 are also retained for older tabs. Keep the bytes unchanged. A conflict stops the build before it replaces `dist/`.
+`src/assets/retained/` holds four original files from the build of `2d4d662`, verified against two production snapshots, plus the English and Chinese search indexes served by skydive.wiki on 2026-12-27 before the bilingual guide update. It also includes both search indexes from local builds of `1fb8da1` and `a75304f`, and the script from `a75304f`. Older tabs may still request those URLs, especially when opening search for the first time. The build copies only files pinned by full SHA-256 in `RETAINED_ASSETS` to their original paths under `dist/assets/`. Keep the bytes unchanged. A conflict stops the build before it replaces `dist/`.
 
 Run `python3 -B -m unittest scripts.test_retained_assets` to check retention. For later releases, verify and pin any additional assets that older pages need. Retaining files cannot invalidate a 404 already cached in a browser or change the files available in an earlier deployment.
 
@@ -68,6 +72,8 @@ python3 aeo-monitor/monitor.py report
 ```
 
 By default, reports include only real API answers (including identifiable legacy records), not simulations. Use `report --mock` for a separately labeled `report-mock-YYYY-MM-DD.md`; it never overwrites the live API report. Older failed records with no mock marker or model are excluded because their origin cannot be distinguished. The raw JSONL files are unchanged. The Plus eligibility checks switch at 2027-01-02 18:00 UTC (2027-01-03 02:00 Singapore/Beijing), using each answer's timezone-aware `asked_at`, not the run label. Historical Plus answers with no trustworthy timestamp are excluded from accuracy, and the keyword heuristic still requires human spot checks.
+
+Blank API answers count as failures and can be retried with `ask --resume`. After an interruption, the monitor separates any unfinished final line from new entries. It skips unreadable records and reports the filename and line number without printing the answer. The report includes a count of skipped rows.
 
 ## Deployment
 

@@ -19,6 +19,111 @@ spec.loader.exec_module(monitor)
 
 
 class MonitorReportTest(unittest.TestCase):
+    def test_invalid_mock_success_is_retried_and_does_not_warn_in_live_report(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(io.StringIO()) as err:
+            data = Path(tmp)
+            args = SimpleNamespace(data=data, reports=data, date="2026-12-29", mock=False,
+                                   engines="openai", prompts="en-what", samples=1,
+                                   concurrency=1, resume=True)
+            log = data / "answers" / f"{args.date}.jsonl"
+            log.parent.mkdir()
+            row = dict(date=args.date, engine="openai", prompt_id="en-what", prompt="Synthetic",
+                       sample=1, mock=True, error=None, text="ok", searched=False, citations=[],
+                       eval={"accurate": False})
+            log.write_text(json.dumps(row), encoding="utf-8")
+            monitor.cmd_report(args)
+            self.assertEqual(err.getvalue(), "")
+            self.assertNotIn("跳过了", (data / f"report-{args.date}.md").read_text(encoding="utf-8"))
+            args.mock = True
+            with patch.object(monitor, "_mock", wraps=monitor._mock) as ask:
+                monitor.cmd_ask(args)
+                monitor.cmd_ask(args)
+                ask.assert_called_once()
+            monitor.cmd_report(args)
+            report = (data / f"report-mock-{args.date}.md").read_text(encoding="utf-8")
+            self.assertIn("跳过了 1 条", report)
+            self.assertIn(f"| {args.date} | openai | 1 |", report)
+
+    def test_incomplete_json_objects_do_not_break_report_tables(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(io.StringIO()) as err:
+            data = Path(tmp)
+            log = data / "answers" / "2026-12-29.jsonl"
+            log.parent.mkdir()
+            good = dict(date="2026-12-29", engine="openai", mock=True, error=None, text="ok",
+                        prompt_id="en-what", prompt="Synthetic", searched=False, citations=[],
+                        eval=monitor.evaluate({}, "ok", []))
+            rows = [dict(good, eval={"accurate": False}), dict(good, citations=["private-marker"]), good]
+            log.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+            monitor.cmd_report(SimpleNamespace(data=data, reports=data, mock=True, date="2026-12-29"))
+            report = (data / "report-mock-2026-12-29.md").read_text(encoding="utf-8")
+            self.assertIn("跳过了 2 条", report)
+            self.assertIn("| 2026-12-29 | openai | 1 |", report)
+            self.assertNotIn("private-marker", err.getvalue() + report)
+
+    def test_resume_and_report_preserve_physical_jsonl_lines(self):
+        for tail in (b"", b'\n{"text":"private-marker', b'\n{"text":"private-marker\xe4\xb8'):
+            with self.subTest(tail=tail), tempfile.TemporaryDirectory() as tmp, \
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
+                data = Path(tmp)
+                args = SimpleNamespace(data=data, date="2026-12-27", reports=data, mock=True,
+                                       engines="openai", prompts="en-what", samples=2,
+                                       concurrency=1, resume=True)
+                log = data / "answers" / f"{args.date}.jsonl"
+                log.parent.mkdir()
+                row = dict(date=args.date, engine="openai", prompt_id="en-what", sample=1,
+                           prompt="Synthetic", mock=True, error=None, searched=False, citations=[],
+                           text="mac\u2028screen\u2029desktop", eval=monitor.evaluate({}, "mac", []))
+                raw = json.dumps(row, ensure_ascii=False).encode() + tail
+                log.write_bytes(raw)
+                response = {"output": [{"type": "message", "content": [{"type": "output_text", "text": "ok"}]}]}
+                with patch.object(monitor, "_mock", return_value=response) as ask:
+                    monitor.cmd_ask(args)
+                    monitor.cmd_ask(args)
+                    ask.assert_called_once()
+                self.assertTrue(log.read_bytes().startswith(raw + b"\n"))
+                self.assertEqual([r["sample"] for r in monitor._load_answers(data, mock=True)[args.date]], [1, 2])
+                monitor.cmd_report(args)
+                report = (data / f"report-mock-{args.date}.md").read_text(encoding="utf-8")
+                self.assertIn(f"| {args.date} | openai | 2 |", report)
+                if tail:
+                    self.assertIn(f"{log.name}:2", err.getvalue())
+                    self.assertIn("跳过了 1 条", report)
+                    self.assertNotIn("private-marker", err.getvalue() + report)
+                else:
+                    self.assertEqual(err.getvalue(), "")
+
+    def test_blank_answers_are_failures_and_can_be_retried(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            data = Path(tmp)
+            args = SimpleNamespace(data=data, date="2026-12-27", reports=data, mock=True,
+                                   engines="openai,perplexity,gemini", prompts="en-what", samples=1,
+                                   concurrency=3, resume=True)
+            log = data / "answers" / f"{args.date}.jsonl"
+            log.parent.mkdir()
+            legacy = dict(date=args.date, engine="openai", prompt_id="en-what", sample=1,
+                          model="mock", text=" \t\n", error=None, eval={"accurate": False})
+            raw = json.dumps(legacy) + "\n"
+            log.write_bytes(raw.encode())
+            with patch.object(monitor, "_mock", return_value={}) as ask:
+                monitor.cmd_ask(args)
+                self.assertEqual(ask.call_count, 3)
+            failures = monitor._load_answers(data, mock=True)[args.date]
+            self.assertEqual(len(failures), 4)
+            self.assertTrue(all(r["error"] == "Empty answer" and r["eval"] is None for r in failures))
+            monitor.cmd_ask(args)
+            before = log.read_bytes()
+            self.assertTrue(before.startswith(raw.encode()))
+            monitor.cmd_ask(args)
+            monitor.cmd_report(args)
+            self.assertEqual(log.read_bytes(), before)
+            report = (data / f"report-mock-{args.date}.md").read_text(encoding="utf-8")
+            for engine in args.engines.split(","):
+                line = next(s for s in report.splitlines() if s.startswith(f"| {args.date} | {engine} |"))
+                self.assertIn(f"| {engine} | 1 |", line)
+                self.assertTrue(line.endswith(" | 2 |" if engine == "openai" else " | 1 |"))
+
     def test_mock_data_does_not_change_live_rate(self):
         base = dict(date="2027-01-01", engine="openai", error=None, searched=True,
                     prompt_id="en-what", sample=1, prompt="Synthetic",
@@ -42,23 +147,23 @@ class MonitorReportTest(unittest.TestCase):
             legacy_failure.pop("mock")
             rows = [base, mock, legacy_mock, legacy_live, mock_failure, legacy_failure]
             raw = "\n".join(json.dumps(row) for row in rows)
-            answer.write_text(raw)
+            answer.write_text(raw, encoding="utf-8")
             with contextlib.redirect_stdout(io.StringIO()):
                 monitor.cmd_report(args)
                 args.mock = True
                 monitor.cmd_report(args)
-            real = (data / "report-2027-01-01.md").read_text()
-            simulated = (data / "report-mock-2027-01-01.md").read_text()
+            real = (data / "report-2027-01-01.md").read_text(encoding="utf-8")
+            simulated = (data / "report-mock-2027-01-01.md").read_text(encoding="utf-8")
             self.assertIn("| 2027-01-01 | openai | 2 | 100% | 0% | 0% | 0% | 0% | 0% | 0 |", real)
             self.assertIn("| 2027-01-01 | openai | 2 | 100% | 100% | 100% | 0% | 100% | 0% | 1 |", simulated)
             self.assertIn("真实 API 数据", real)
             self.assertIn("模拟 API 数据", simulated)
-            self.assertEqual(answer.read_text(), raw)
-            answer.write_text(json.dumps(mock))
+            self.assertEqual(answer.read_text(encoding="utf-8"), raw)
+            answer.write_text(json.dumps(mock), encoding="utf-8")
             args.mock = False
             with contextlib.redirect_stdout(io.StringIO()):
                 monitor.cmd_report(args)
-            self.assertIn("还没有真实 API 数据", (data / "report-2027-01-01.md").read_text())
+            self.assertIn("还没有真实 API 数据", (data / "report-2027-01-01.md").read_text(encoding="utf-8"))
             self.assertEqual(monitor._load_answers(data), {})
 
     def test_plus_cutoff_evaluates_observation_time_not_run_label(self):
@@ -98,6 +203,6 @@ class MonitorReportTest(unittest.TestCase):
                     dict(base, text="Plus does not currently include Skydive.", asked_at="2027-01-03T02:00:00+08:00"),
                     dict(base, text="Plus users get 60 minutes each week")]
             raw = "\n".join(json.dumps(r) for r in rows)
-            f.write_text(raw)
+            f.write_text(raw, encoding="utf-8")
             self.assertEqual([r["eval"]["accurate"] for r in monitor._load_answers(data)["2026-12-27"]], [False, True, None])
-            self.assertEqual(f.read_text(), raw)
+            self.assertEqual(f.read_text(encoding="utf-8"), raw)

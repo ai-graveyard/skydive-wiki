@@ -225,7 +225,7 @@ def cmd_site(args):
         snap["ai_access"][name] = r["status"]
     out = Path(args.data) / "site" / f"{args.date}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(snap, ensure_ascii=False, indent=2) + "\n")
+    out.write_text(json.dumps(snap, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     blocked = [k for k, v in snap["ai_access"].items() if v != 200]
     bad = [k for k, v in snap["redirects"].items() if not v["ok"]]
     print(f"site snapshot -> {out}")
@@ -346,7 +346,7 @@ def evaluate(prompt, text, cites, asked_at=None):
     if prompt.get("promo_cutoff"):
         try:
             when = dt.datetime.fromisoformat(asked_at) if isinstance(asked_at, str) else asked_at
-            if when is None or when.tzinfo is None or when.utcoffset() is None:
+            if not isinstance(when, dt.datetime) or when.utcoffset() is None:
                 raise ValueError("missing timezone-aware asked_at")
             cutoff = dt.datetime.fromisoformat(prompt["promo_cutoff"])
             if when >= cutoff:
@@ -371,7 +371,7 @@ def evaluate(prompt, text, cites, asked_at=None):
 
 
 def load_prompts(selection):
-    prompts = json.loads((ROOT / "prompts.json").read_text())
+    prompts = json.loads((ROOT / "prompts.json").read_text(encoding="utf-8"))
     if selection and selection != "all":
         wanted = set(selection.split(","))
         prompts = [p for p in prompts if p["id"] in wanted or p["lang"] in wanted]
@@ -387,6 +387,60 @@ def is_mock_record(rec):
     if model:
         return model == "mock"
     return None
+
+
+def _has_answer(rec):
+    return isinstance(rec.get("text"), str) and bool(rec["text"].strip())
+
+
+def _reportable(rec):
+    """Check the fields consumed by the per-engine, citation and question tables."""
+    if rec.get("error"):
+        return True
+    scores = rec.get("eval")
+    citations = rec.get("citations")
+    return (
+        isinstance(rec.get("prompt_id"), str) and isinstance(rec.get("prompt"), str)
+        and isinstance(rec.get("searched"), bool)
+        and isinstance(scores, dict) and isinstance(scores.get("accurate"), (bool, type(None)))
+        and all(isinstance(scores.get(k), bool) for k in ("cited", "consulted", "mentioned", "confused"))
+        and isinstance(citations, list)
+        and all(isinstance(c, dict) and isinstance(c.get("domain"), str)
+                and isinstance(c.get("kind"), str) for c in citations)
+    )
+
+
+def _answer_rows(path, validate, *, mock, skipped=None):
+    # Split only at physical line endings. Unicode separators such as U+2028
+    # are valid inside JSON strings, and a truncated UTF-8 tail can be skipped.
+    with path.open("rb") as f:
+        for number, line in enumerate(f, 1):
+            if not line.strip():
+                continue
+            try:
+                rec = json.loads(line.decode("utf-8"))
+                if not isinstance(rec, dict):
+                    raise ValueError
+                # Keep known simulations out of live diagnostics, and vice versa.
+                if is_mock_record(rec) != mock:
+                    continue
+                if not isinstance(rec.get("engine"), str):
+                    raise ValueError
+                # Some legacy records omit text entirely. An explicitly empty
+                # answer is a failed attempt even when an old client saved error=null.
+                if not rec.get("error") and "text" in rec and not _has_answer(rec):
+                    rec.update(error="Empty answer", eval=None)
+                rec.setdefault("error", None)
+                if not validate(rec):
+                    raise ValueError
+            except ValueError:
+                # No exception text or provider payload in diagnostics.
+                location = f"{path.name}:{number}"
+                print(f"Skipping invalid answer at {location}", file=sys.stderr)
+                if skipped is not None:
+                    skipped.append(location)
+                continue
+            yield rec
 
 
 def cmd_ask(args):
@@ -405,17 +459,16 @@ def cmd_ask(args):
 
     completed = set()
     if args.resume and out.exists():
-        for line in out.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            try:
-                rec = json.loads(line)
-                # Older successful simulations were identified only by their model.
-                simulated = is_mock_record(rec)
-                if not rec.get("error") and simulated == args.mock:
-                    completed.add((rec["engine"], rec["prompt_id"], rec["sample"]))
-            except (json.JSONDecodeError, KeyError):
-                continue
+        def has_sample(rec):
+            if not isinstance(rec.get("prompt_id"), str) or type(rec.get("sample")) is not int:
+                return False
+            # Older model-only logs may predate the report fields. Modern
+            # successes should count as complete only if the report can use them.
+            return not isinstance(rec.get("mock"), bool) or (rec.get("date") == args.date and _reportable(rec))
+
+        for rec in _answer_rows(out, has_sample, mock=args.mock):
+            if not rec["error"]:
+                completed.add((rec["engine"], rec["prompt_id"], rec["sample"]))
 
     tasks = []
     for p in prompts:
@@ -450,6 +503,9 @@ def cmd_ask(args):
                    "asked_at": dt.datetime.now().astimezone().isoformat(timespec="seconds")}
             try:
                 res = fn(p["prompt"], args.mock)
+                if not _has_answer(res):
+                    raise _APIError("Empty answer")
+                res.setdefault("searched", bool(res["citations"]))
                 rec.update(res, eval=evaluate(p, res["text"], res["citations"], rec["asked_at"]), error=None)
             except Exception as e:  # keep the run going; the error is recorded
                 reason = str(e) if isinstance(e, _APIError) else type(e).__name__
@@ -459,7 +515,13 @@ def cmd_ask(args):
             return rec
 
     workers = max(1, min(args.concurrency, len(engines) if not args.mock else args.concurrency))
-    with out.open("a", encoding="utf-8") as f:
+    with out.open("a", encoding="utf-8", newline="\n") as f:
+        # Preserve an unterminated last record, valid or not, before appending.
+        if f.tell():
+            with out.open("rb") as prior:
+                prior.seek(-1, os.SEEK_END)
+                if prior.read(1) != b"\n":
+                    f.write("\n")
         if workers == 1:
             for task in tasks:
                 rec = run_one(task)
@@ -524,23 +586,24 @@ def _pct(n, d):
     return "–" if not d else f"{100 * n / d:.0f}%"
 
 
-def _load_answers(data, mock=False):
+def _load_answers(data, mock=False, *, for_report=False, skipped=None):
+    # Older logs can support historical regrading without every dashboard field.
+    def valid(rec):
+        return isinstance(rec.get("date"), str) and (not for_report or _reportable(rec))
+
     runs = defaultdict(list)
     time_sensitive = {p["id"]: p for p in load_prompts("all") if p.get("promo_cutoff")}
     for path in sorted((data / "answers").glob("*.jsonl")):
-        for line in path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                rec = json.loads(line)
-                if is_mock_record(rec) != mock:
-                    continue
-                # Regrade only time-sensitive answers for this view; the raw
-                # JSONL and the original observation stay unchanged.
-                prompt = time_sensitive.get(rec.get("prompt_id"))
-                if prompt and not rec.get("error") and rec.get("eval") is not None:
+        for rec in _answer_rows(path, valid, mock=mock, skipped=skipped):
+            # Regrade only time-sensitive answers for this view; the raw
+            # JSONL and the original observation stay unchanged.
+            if not rec["error"] and isinstance(rec.get("eval"), dict):
+                rec["eval"].setdefault("accurate", None)
+                pid = rec.get("prompt_id")
+                if isinstance(pid, str) and pid in time_sensitive:
                     rec["eval"]["accurate"] = evaluate(
-                        prompt, rec.get("text", ""), rec.get("citations", []),
-                        rec.get("asked_at"))["accurate"]
-                runs[rec["date"]].append(rec)
+                        time_sensitive[pid], rec.get("text", ""), [], rec.get("asked_at"))["accurate"]
+            runs[rec["date"]].append(rec)
     return dict(sorted(runs.items()))
 
 
@@ -551,9 +614,12 @@ def _yes(v):
 def cmd_report(args):
     data = Path(args.data)
     mock = getattr(args, "mock", False)
-    runs = _load_answers(data, mock=mock)
+    skipped = []
+    runs = _load_answers(data, mock=mock, for_report=True, skipped=skipped)
     label = "（模拟 API 数据，不代表线上表现）" if mock else "（真实 API 数据，不含模拟记录）"
     lines = [f"# Skydive Wiki AEO 监控报告（生成于 {args.date}）", "", label, ""]
+    if skipped:
+        lines += [f"> 读取日志时跳过了 {len(skipped)} 条损坏的回答记录。文件名和行号见命令行提示。", ""]
     lines += ["自动检查是关键词启发式，“准确”“疑似混淆”需要抽样人工复核。“展示引用”指用户在回答里能看到的来源链接；"
               "“检索到”还包括模型查过但没展示的来源。", ""]
 
@@ -679,7 +745,7 @@ def cmd_report(args):
         lines += ["| 日期 | 首页标题 | http→https | www→主域 | 案例页结构化数据 | og:image | llms.txt | llms-full.txt | AI 爬虫非 200 |",
                   "|---|---|---|---|---|---|---|---|---|"]
         for s in snaps:
-            snap = json.loads(s.read_text())
+            snap = json.loads(s.read_text(encoding="utf-8"))
             home = snap["pages"].get("/", {})
             case = snap["pages"].get("/en/cases/edit-a-slide-chart", {})
             blocked = [k for k, v in snap["ai_access"].items() if v != 200]

@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from html import unescape
 from pathlib import Path
 from unittest.mock import patch
-from urllib.parse import urljoin
+from urllib.parse import unquote, urljoin, urlsplit
 
 from scripts import build
 
@@ -106,6 +106,49 @@ class SiteTest(unittest.TestCase):
             for anchor in re.findall(r'\bid="([^"]+)"', main):
                 self.assertIn(f'id="{anchor}"', self.pages[target], (src, anchor))
 
+    def test_link_rewriting_preserves_queries_and_fragments(self):
+        assets = {"/assets/site.css": "/assets/site.12345678.css"}
+        for raw, expected in (
+                ("?q=dark#steps", "?q=dark#steps"),
+                ("../index.html?q=dark+mode#facts", "/zh/?q=dark+mode#facts"),
+                ("./first-launch.html?from=nav#answer", "/zh/cases/first-launch?from=nav#answer"),
+                ("../../assets/site.css?v=2#x", "/assets/site.12345678.css?v=2#x"),
+                ("/assets/site.css?v=2", "/assets/site.12345678.css?v=2")):
+            with self.subTest(raw=raw):
+                self.assertEqual(build.rewrite_ref(raw, build.ZH_CASE, assets), expected)
+
+    def test_link_validation_checks_same_origin_fragments_and_duplicate_ids(self):
+        pages = {src: self.pages[build.clean_path(src)] for src in build.PAGES}
+        pages[build.ZH_CASE] += (
+            '<a href="?q=dark#steps">local</a><a href="/zh/?q=dark#%66acts">home</a>'
+            '<a href="https://example.org/elsewhere#external">offsite</a>'
+            f'<a href="{build.ORIGIN}/absent?q=dark">missing</a>'
+            f'<a href="{build.ORIGIN}/zh/?q=dark#missing">invalid fragment</a>'
+            '<div id="steps"></div>')
+        errors, _ = build.validate_build(pages, self.out)
+        self.assertEqual(len(errors), 3, errors)
+        for problem in ("duplicate id='steps'", "broken href", "broken anchor"):
+            self.assertTrue(any(problem in error for error in errors), errors)
+
+    def test_build_checks_current_search_result_pages_and_anchors_only(self):
+        pages = {src: self.pages[build.clean_path(src)] for src in build.PAGES}
+        current = re.search(r'name="search-index" content="/([^"]+)"', pages[build.EN_HOME])[1]
+        rows = json.loads((self.out / current).read_bytes())
+        for row, url in zip(rows, ("/absent", "/?q=dark#absent", "/favicon.svg", "/?q=dark#facts")):
+            row["url"] = url
+        data = json.dumps(rows).encode()
+        candidate = f"assets/search-en.{build.short_hash(data)}.json"
+        path = self.out / candidate
+        self.assertFalse(path.exists())
+        path.write_bytes(data)
+        self.addCleanup(path.unlink)
+        self.assertEqual(build.validate_build(pages, self.out)[0], [])
+        pages[build.EN_HOME] = pages[build.EN_HOME].replace(current, candidate)
+        errors, _ = build.validate_build(pages, self.out)
+        self.assertEqual(len(errors), 3, errors)
+        for bad in ("/absent", "/?q=dark#absent", "/favicon.svg"):
+            self.assertTrue(any(bad in error and "search result" in error for error in errors), errors)
+
     def test_search_indexes_and_destinations(self):
         for home, slug in (("/", "en"), ("/zh/", "zh")):
             html = self.pages[home]
@@ -122,7 +165,8 @@ class SiteTest(unittest.TestCase):
                 for row in json.loads(index.read_bytes()):
                     if not row["url"]:
                         continue
-                    route, _, fragment = row["url"].partition("#")
+                    link = urlsplit(row["url"])
+                    route, fragment = unquote(link.path), unquote(link.fragment)
                     self.assertIn(route, self.pages)
                     if fragment:
                         self.assertIn(f'id="{fragment}"', self.pages[route])
@@ -214,6 +258,28 @@ class SiteTest(unittest.TestCase):
         for html in ('', '<script type="application/json" id="search-index">[]</script>'):
             with self.assertRaisesRegex(SystemExit, "search index"):
                 build.build_search_index_json(build.EN_HOME, html)
+
+    def test_search_entries_match_the_dialog_contract(self):
+        def build_index(row):
+            html = f'<script type="application/json" id="search-index">{json.dumps([row])}</script>'
+            return json.loads(build.build_search_index_json(build.ZH_HOME, html))[0]
+
+        entry = dict(title="Guide", desc="", cat="Setup", url="", keywords="start")
+        self.assertEqual(build_index(entry), entry)
+        self.assertEqual(build_index(dict(entry, url="?q=test#search"))["url"], "/zh/?q=test#search")
+        for bad in (None, {}, dict(entry, title=" "), dict(entry, keywords=[]), dict(entry, url=None),
+                    dict(entry, url="https://example.org/"), dict(entry, url="//example.org/"),
+                    dict(entry, url="/\\example.org/"), dict(entry, url="java\nscript:void(0)")):
+            with self.subTest(row=bad), self.assertRaisesRegex(SystemExit, "search index"):
+                build_index(bad)
+
+    def test_old_tabs_keep_pre_ranking_assets(self):
+        for name in ("site.36918c24.js", "search-en.f0059968.json", "search-zh.3075ce9e.json"):
+            with self.subTest(name=name):
+                self.assertEqual((self.out / "assets" / name).read_bytes(),
+                                 (build.SRC / "assets/retained" / name).read_bytes())
+                for page in self.pages.values():
+                    self.assertNotIn(f"/assets/{name}", page)
 
     def test_official_artwork_is_linked_only(self):
         self.assertFalse((self.out / "assets/official").exists())

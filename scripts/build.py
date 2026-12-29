@@ -2,7 +2,7 @@
 """Build the public upload folder for https://skydive.wiki from src/.
 
 Usage: python3 scripts/build.py
-Output: dist/ (wiped and rebuilt each run).
+Output: dist/ (replaced only after a successful build and validation).
 
 URL map (Cloudflare static assets, html_handling auto-trailing-slash):
   /                              English home   (source en/index.html)
@@ -21,8 +21,10 @@ import posixpath
 import re
 import shutil
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
 
 ORIGIN = "https://skydive.wiki"
 REPO_URL = "https://github.com/ai-graveyard/skydive-wiki"
@@ -55,8 +57,8 @@ ZH_ALT = "zh/open-source-alternatives.html"
 
 # Keep sitemap dates tied to content edits, independent of rebuild time.
 LASTMOD = {
-    EN_HOME: "2026-12-29",
-    ZH_HOME: "2026-12-29",
+    EN_HOME: "2026-12-30",
+    ZH_HOME: "2026-12-30",
     "en/cases/first-launch.html": "2026-12-29",
     "zh/cases/first-launch.html": "2026-12-29",
     "en/cases/usage-and-credits.html": "2026-12-29",
@@ -112,6 +114,10 @@ RETAINED_ASSETS = {
     # Exact local build indexes from 1fb8da1 before promo wording update.
     "search-en.38259a36.json": "38259a3658b4a9468db50951de2799a6d82d46b3af07cdb068a092ceb7348501",
     "search-zh.2c241a96.json": "2c241a963de0028d42fe25f32474be12decba36088475cd7dd9a2b0fcacd2658",
+    # Exact local build of a75304f before search ranking changes.
+    "site.36918c24.js": "36918c2444088ac0c8c1146a5e6dc9e961bb46dbb377a203b3cccc36fc18254e",
+    "search-en.f0059968.json": "f0059968462e04f7274b0f96b58300a02832450d528764322b09ec0668216412",
+    "search-zh.3075ce9e.json": "3075ce9e27c1110b216d91eace7f95102bbb456370b3ca6942f1f26ee90cfd92",
 }
 
 # source page -> language versions; x-default is always the English version
@@ -174,16 +180,15 @@ PUBLIC_PAGES = [clean_path(p) for p in PAGES]
 
 
 def rewrite_ref(ref, page, asset_map=None):
-    if not ref or ref.startswith(("/", "#", "http://", "https://", "mailto:", "data:")):
-        if asset_map and ref in asset_map:
-            return asset_map[ref]
+    link = urlsplit(ref)
+    if link.scheme or link.netloc or not link.path:
         return ref
-    path, hash_, frag = ref.partition("#")
-    resolved = posixpath.normpath(posixpath.join(posixpath.dirname(page), path))
-    out = clean_path(resolved)
-    if asset_map and out in asset_map:
-        out = asset_map[out]
-    return out + (hash_ + frag if hash_ else "")
+    path = link.path
+    if not path.startswith("/"):
+        path = clean_path(posixpath.normpath(posixpath.join(posixpath.dirname(page), path)))
+    if asset_map:
+        path = asset_map.get(path, path)
+    return link._replace(path=path).geturl()
 
 
 def strip_tags(fragment):
@@ -438,12 +443,18 @@ def build_search_index_json(home_page, home_html):
     if not isinstance(items, list) or not items:
         sys.exit(f"ERROR: {home_page}: expected a nonempty search index")
     base = clean_path(home_page)
-    for item in items:
-        url = item.get("url") or ""
-        if url.startswith("#"):
-            item["url"] = base + url
-        elif url:
-            item["url"] = rewrite_ref(url, home_page)
+    fields = ("title", "desc", "cat", "keywords", "url")
+    for number, item in enumerate(items, 1):
+        if (not isinstance(item, dict) or any(not isinstance(item.get(k), str) for k in fields)
+                or not item["title"].strip()):
+            sys.exit(f"ERROR: {home_page}: invalid search index entry #{number}")
+        url = item["url"]
+        if not url:  # Planned entries have no destination yet.
+            continue
+        if (url != url.strip() or "\\" in url or url.startswith("//")
+                or re.search(r"[\x00-\x1f]", url) or urlsplit(url).scheme):
+            sys.exit(f"ERROR: {home_page}: expected a local search index URL at #{number}")
+        item["url"] = base + url if url.startswith(("#", "?")) else rewrite_ref(url, home_page)
     return json.dumps(items, ensure_ascii=False, separators=(",", ":"))
 
 
@@ -599,7 +610,10 @@ def build_headers(assets):
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()"""]
     for rel in sorted(assets):
-        if re.fullmatch(r"assets/(?:site\.[0-9a-f]{8}\.(?:css|js)|search-(?:en|zh)\.[0-9a-f]{8}\.json)", rel):
+        if re.fullmatch(
+            r"assets/(?:site\.[0-9a-f]{8}\.(?:css|js)|search-(?:en|zh)\.[0-9a-f]{8}\.json"
+            r"|(?:day|night)\.[0-9a-f]{8}\.svg)", rel
+        ):
             rules.append(f"/{rel}\n  Cache-Control: public, max-age=31536000, immutable")
 
     for rel in sorted(STATIC_ASSETS):
@@ -721,27 +735,43 @@ def validate_page_dates(src, html, footer):
     return errors
 
 
-def validate_build(built_pages):
-    """Run automated integrity checks over dist/: links, anchors, JSON-LD, hreflang, and promo dates."""
+def validate_build(built_pages, output_dir):
+    """Check links, anchors, JSON-LD, hreflang and promo dates in the staged site."""
     errors = []
     warnings = []
 
-    # Map public URL path -> HTML text and set of element IDs.
+    # Validate against the current staged files only, including same-origin URLs.
+    files = {"/" + f.relative_to(output_dir).as_posix() for f in output_dir.rglob("*") if f.is_file()}
+    origin = urlsplit(ORIGIN)
+    aliases = {"/" + dest: clean_path(src) for src, dest in PAGES.items()}
+    aliases.update({old: new for old, new, _ in REDIRECTS})
     url_to_ids = {}
     for src, html in built_pages.items():
         pub = clean_path(src)
-        url_to_ids[pub] = set(re.findall(r'\bid="([^"]+)"', html))
+        ids = set()
+        for anchor in re.findall(r'\sid="([^"]+)"', html):
+            if anchor in ids:
+                errors.append(f"{pub}: duplicate id={anchor!r}")
+            ids.add(anchor)
+        url_to_ids[pub] = ids
 
-    def target_exists(path):
-        if path in url_to_ids:
-            return True
-        if (OUT / path.lstrip("/")).is_file():
-            return True
-        if (OUT / (path.lstrip("/") + ".html")).is_file():
-            return True
-        if (OUT / path.lstrip("/") / "index.html").is_file():
-            return True
-        return False
+    def check_link(pub, attr, ref):
+        if not ref:
+            return
+        link = urlsplit(urljoin(ORIGIN + pub, ref))
+        if link.scheme != origin.scheme or link.hostname != origin.hostname or link.port not in (None, 443):
+            return
+        path = unquote(link.path) or "/"
+        target = aliases.get(path, path)
+        if target + "/" in url_to_ids:
+            target += "/"
+        if target not in url_to_ids:
+            if attr == "search result" or (path not in files and path + ".html" not in files):
+                errors.append(f"{pub}: broken {attr} -> {ref}")
+            return
+        fragment = unquote(link.fragment)
+        if fragment and fragment not in url_to_ids[target]:
+            errors.append(f"{pub}: broken anchor {ref} in {attr} (missing id={fragment!r} on {target})")
 
     for src, html in built_pages.items():
         pub = clean_path(src)
@@ -759,18 +789,17 @@ def validate_build(built_pages):
                 errors.append(f"{pub}: invalid JSON-LD #{idx}: {e}")
 
         # 2. Internal href/src & anchor validation
-        for attr, ref in re.findall(r'(href|src|action)="([^"]*)"', html):
-            if not ref or ref.startswith(("http://", "https://", "mailto:", "data:")):
-                continue
-            path, hash_, frag = ref.partition("#")
-            target_path = pub if not path else path
-            if not target_exists(target_path):
-                errors.append(f"{pub}: broken {attr} -> {ref}")
-                continue
-            if hash_ and frag:
-                ids = url_to_ids.get(target_path)
-                if ids is not None and frag not in ids:
-                    errors.append(f"{pub}: broken anchor {ref} (missing id={frag!r} on {target_path})")
+        for attr, ref in re.findall(r'\s(href|src|action)="([^"]*)"', html):
+            check_link(pub, attr, unescape(ref))
+
+        # Check only the current index advertised by each language's homepage.
+        if src in (EN_HOME, ZH_HOME):
+            index = re.search(r'<meta name="search-index" content="(/assets/search-(?:en|zh)\.[0-9a-f]{8}\.json)"', html)
+            if not index or index[1] not in files:
+                errors.append(f"{pub}: missing search index")
+            else:
+                for row in json.loads((output_dir / index[1].lstrip("/")).read_bytes()):
+                    check_link(pub, "search result", row["url"])
 
         # The external repository link is shared across all static footers.
         footer = html.partition('<footer class="site-footer">')[2].partition("</footer>")[0]
@@ -825,8 +854,8 @@ def validate_build(built_pages):
     return errors, warnings
 
 
-def write(rel, text):
-    dest = OUT / rel
+def write(output_dir, rel, text):
+    dest = output_dir / rel
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(text.encode("utf-8"))
 
@@ -845,7 +874,7 @@ def add_retained_assets(assets):
         assets[rel] = data
 
 
-def main():
+def build_into(output_dir):
     # Prepare immutable paths before touching the previous output directory.
     assets = {}
     asset_map = {}
@@ -876,10 +905,8 @@ def main():
         if dest.is_symlink() or (dest.exists() and (not dest.is_file() or dest.read_bytes() != data)):
             sys.exit(f"ERROR: conflicting bytes at {dest}, leaving dist untouched")
 
-    if OUT.exists():
-        shutil.rmtree(OUT)
     for rel, data in assets.items():
-        dest = OUT / rel
+        dest = output_dir / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data)
 
@@ -889,32 +916,58 @@ def main():
         raw = (SRC / src).read_text(encoding="utf-8")
         rendered = transform_page(src, raw, asset_map, search_urls[page_lang(src)])
         built_pages[src] = rendered
-        write(dest, rendered)
+        write(output_dir, dest, rendered)
 
     # Copy non-fingerprinted static assets
     for asset in STATIC_ASSETS:
-        (OUT / asset).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(SRC / asset, OUT / asset)
+        (output_dir / asset).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(SRC / asset, output_dir / asset)
 
-    write(EN_HOME, LEGACY_EN_HOME)
-    write("_redirects", "".join("%s %s %d\n" % r for r in REDIRECTS))
-    write("_headers", headers)
-    write("404.html", not_found_html(asset_map["/assets/site.css"]))
-    write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % ORIGIN)
-    write("sitemap.xml", sitemap())
-    write("llms-full.txt", build_llms_full(built_pages))
+    write(output_dir, EN_HOME, LEGACY_EN_HOME)
+    write(output_dir, "_redirects", "".join("%s %s %d\n" % r for r in REDIRECTS))
+    write(output_dir, "_headers", headers)
+    write(output_dir, "404.html", not_found_html(asset_map["/assets/site.css"]))
+    write(output_dir, "robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % ORIGIN)
+    write(output_dir, "sitemap.xml", sitemap())
+    write(output_dir, "llms-full.txt", build_llms_full(built_pages))
 
-    errors, warnings = validate_build(built_pages)
-    for f in sorted(OUT.rglob("*")):
-        if f.is_file():
-            print(f.relative_to(OUT))
+    errors, warnings = validate_build(built_pages, output_dir)
     for w in warnings:
         print(f"WARNING: {w}", file=sys.stderr)
     if errors:
         for e in errors:
             print(f"ERROR: {e}", file=sys.stderr)
         sys.exit(1)
-    print(f"Build OK: {len(built_pages)} pages validated, 0 errors.", file=sys.stderr)
+    return len(built_pages)
+
+
+def main():
+    if OUT.is_symlink() or (OUT.exists() and not OUT.is_dir()):
+        sys.exit(f"ERROR: expected a regular output directory at {OUT}")
+
+    # Keep both renames on one filesystem. Manage cleanup explicitly so a failed
+    # rollback can never delete the only copy of the previous build.
+    work = Path(tempfile.mkdtemp(prefix=f".{OUT.name}-", dir=OUT.parent))
+    staged, previous = work / "new", work / "previous"
+    published = False
+    try:
+        page_count = build_into(staged)
+        if OUT.exists():
+            OUT.rename(previous)
+        staged.rename(OUT)
+        published = True
+    finally:
+        if not published and previous.exists():
+            try:
+                previous.rename(OUT)
+            except OSError as exc:
+                raise RuntimeError(f"Cannot restore {OUT}. Previous build preserved at {previous}") from exc
+        shutil.rmtree(work)
+
+    for f in sorted(OUT.rglob("*")):
+        if f.is_file():
+            print(f.relative_to(OUT))
+    print(f"Build OK: {page_count} pages validated, 0 errors.", file=sys.stderr)
 
 
 if __name__ == "__main__":
