@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ChatGPT Skydive 需要哪些权限？Mac 与 Windows 设置指南 · Skydive Wiki</title>
-  <meta name="description" content="Skydive 看不到屏幕、点不了按钮或听不到声音？按 Mac 和 Windows 分别检查屏幕录制、控制权限和麦克风，了解只打字时可以跳过哪一步。" />
+  <title>下载 ChatGPT 并设置 Skydive 权限（Mac 和 Windows）· Skydive Wiki</title>
+  <meta name="description" content="从 OpenAI 下载 ChatGPT 桌面应用，在 Mac 或 Windows 上打开 Skydive。核对系统、芯片和账号资格，排查屏幕录制、点击控制和麦克风权限。" />
   <link rel="alternate" hreflang="zh-CN" href="./first-launch.html" />
   <link rel="alternate" hreflang="en" href="../../en/cases/first-launch.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Skydive Wiki" />
   <meta property="og:locale" content="zh_CN" />
-  <meta property="og:title" content="ChatGPT Skydive 的 Mac 与 Windows 权限设置" />
-  <meta property="og:description" content="按现象排查屏幕、点击和语音问题，附首次设置步骤、快捷键及停止方法。" />
+  <meta property="og:title" content="下载 ChatGPT 并设置 Skydive 权限（Mac 和 Windows）" />
+  <meta property="og:description" content="找到官方下载入口，核对系统兼容性，再按现象排查屏幕、点击和语音问题。" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="stylesheet" href="../../assets/site.css" />
 </head>
@@ -48,7 +48,7 @@
         </ol>
       </nav>
       <h1>Skydive 首次设置与权限排查</h1>
-      <p class="case-hero__lead">按你遇到的现象检查对应权限。只想打字的话，Mac 和 Windows 都可以跳过麦克风授权。</p>
+      <p class="case-hero__lead">在 ChatGPT 桌面应用里打开 Skydive。还没安装的话，先看<a href="#download-mac">官方下载入口和安装步骤</a>。已经打开的用户可以直接排查权限。</p>
       <div class="case-hero__tags">
         <span class="tag tag--verified">已核对官方文档</span>
         <span class="tag tag--untested">本站未做真机实测</span>
@@ -57,7 +57,7 @@
         <div><dt>任务类别</dt><dd>上手与设置</dd></div>
         <div><dt>平台</dt><dd>Mac 与 Windows</dd></div>
         <div><dt>用时</dt><dd>待实测</dd></div>
-        <div><dt>内容更新日期</dt><dd><time datetime="2026-12-29">2026-12-29</time></dd></div>
+        <div><dt>内容更新日期</dt><dd><time datetime="2026-12-30">2026-12-30</time></dd></div>
       </dl>
     </div>
 
@@ -66,6 +66,7 @@
         <h2>本页目录</h2>
         <ol>
           <li><a href="#answer">该检查哪项权限</a></li>
+          <li><a href="#download-mac">下载与安装</a></li>
           <li><a href="#before">开始前</a></li>
           <li><a href="#steps">Mac 设置步骤</a></li>
           <li><a href="#windows">Windows 设置与操作</a></li>
@@ -78,6 +79,7 @@
           <summary>本页目录</summary>
           <ol>
             <li><a href="#answer">该检查哪项权限</a></li>
+            <li><a href="#download-mac">下载与安装</a></li>
             <li><a href="#before">开始前</a></li>
             <li><a href="#steps">Mac 设置步骤</a></li>
             <li><a href="#windows">Windows 设置与操作</a></li>
@@ -102,11 +104,26 @@
           <p class="muted">可对照 <a href="https://help.openai.com/zh-hans-cn/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener">OpenAI 中文设置说明</a>和 <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener" hreflang="en">ChatGPT Learn 的交互演示</a>。</p>
         </section>
 
+        <section id="download-mac" aria-labelledby="download-mac-h">
+          <h2 id="download-mac-h">Mac 和 Windows 版 Skydive 在哪里下载？</h2>
+          <p>前往 <a href="https://chatgpt.com/download/" rel="noopener">OpenAI 官方下载页</a>，下载 ChatGPT 桌面应用。应用里已经集成了 Skydive，无需另找安装包。</p>
+          <h3>在 Mac 上安装 ChatGPT</h3>
+          <ol>
+            <li>打开苹果菜单，选<strong>“关于本机”</strong>，查看系统版本和芯片或处理器。ChatGPT 桌面应用从 macOS 14 起就能运行，<strong>Skydive 需要 macOS 26 或更高版本</strong>。</li>
+            <li>下载 macOS 版 ChatGPT，运行安装程序。装好后打开 <strong>ChatGPT</strong> 并登录。如果同时装了 ChatGPT Classic，选择 ChatGPT。</li>
+            <li>如果 Mac 搭载 Apple 芯片（M1 或更新型号），在访达里选中 ChatGPT，点<strong>“文件 › 显示简介”</strong>。如果“种类”显示为“应用程序（Intel）”，可在原机上重新下载安装 Apple 芯片原生版。对于搭载 Intel 处理器的 Mac，OpenAI 将于 <time datetime="2027-01-15">2027-01-15</time> 结束对 ChatGPT 桌面应用的官方支持。</li>
+          </ol>
+          <h3>在 Windows 上安装 ChatGPT</h3>
+          <p>在同一个下载页选择 Windows 版，安装 ChatGPT 并登录。Skydive 需要 Windows 10 版本 2004（内部版本 19041）及以上或 Windows 11。通过 Microsoft Store 安装的用户可以到商店检查更新。</p>
+          <p>登录后，在侧边栏底部、头像旁边选择 Skydive，继续完成 <a href="#steps">Mac 设置</a>或 <a href="#windows">Windows 设置</a>。系统达标后还要看账号资格。没有按钮时，先核对<a href="./missing-from-sidebar.html#step-2">套餐、地区和工作区</a>。</p>
+          <p class="muted">本站于 <time datetime="2026-12-30">2026-12-30</time> 单独核对了下载入口和 Mac 芯片说明，详见<a href="#sources">官方来源</a>。</p>
+        </section>
+
         <section id="before" aria-labelledby="before-h">
           <h2 id="before-h">开始前</h2>
           <ul class="checklist">
             <li>
-              <span>系统需要 macOS 26 及以上、Windows 10 版本 2004（内部版本 19041）及以上或 Windows 11。确认当前账号有符合条件的 Pro 套餐或 Business Premium 席位。Plus / Business Standard 试用仅限北京时间 2027-01-03 02:00 之前，参见<a href="./usage-and-credits.html#promo">限时试用规则</a>。</span>
+              <span>确认当前账号有符合条件的 Pro 套餐或 Business Premium 席位。符合条件的 Plus 和 Business Standard 用户仅在北京时间 2027-01-03 02:00 前可参加<a href="./usage-and-credits.html#promo">假日试用</a>。</span>
               <span class="tag tag--verified">官方已核实</span>
               <small>详见首页的 <a href="../index.html#fact-access">谁能用</a>。</small>
             </li>
@@ -115,7 +132,7 @@
               <span class="tag tag--verified">官方已核实</span>
             </li>
             <li>
-              <span>只打算打字的话，可以不给麦克风权限。</span>
+              <span>只打算打字的话，可以跳过麦克风授权。共享屏幕前，可以先了解<a href="./safety-and-privacy.html#data">屏幕和音频数据如何处理</a>。</span>
               <span class="tag tag--verified">官方已核实</span>
             </li>
           </ul>
@@ -267,7 +284,7 @@
             <li><i class="is-unknown"></i>官方没写清楚，本站未实测</li>
           </ul>
           <div class="callout">
-            <p><strong>后台聆听也计入用量。</strong>不用的时候请静音或退出，只点 X 最小化，它可能还在听。详见<a href="./usage-and-credits.html">用量、额度与 credits</a>。</p>
+            <p><strong>后台聆听也计入用量。</strong>不用的时候请静音或退出。点 X 只会最小化，它可能还在听。查看<a href="./usage-and-credits.html#hours">各套餐每周可用时长</a>。</p>
           </div>
           <div class="callout callout--soft">
             <p>官方说法有一处不一致：帮助中心说再按一次快捷键是最小化，《Meet Skydive》说按同一个快捷键可以停止并退出。本站还没实测，以你的应用实际表现为准。</p>
@@ -279,11 +296,12 @@
           <p class="muted">帮助中心说 Skydive 的设置在 ChatGPT 应用的 Skydive 设置里，ChatGPT Learn 写的位置是 Settings › Integrations › Skydive。</p>
           <ul>
             <li><strong>换快捷键。</strong>ChatGPT 设置 › Keyboard shortcuts，在 Skydive 下面给 Open Skydive 换一个组合。<span class="tag tag--verified">官方已核实</span></li>
-            <li><strong>自定义指令。</strong>选 Custom instructions 旁边的 Edit，告诉它你的习惯。官方的例子是：比起 Gmail 更习惯用 Apple Mail，就写“Use Apple Mail for email.” 更多安全与效率模板见<a href="./custom-instructions.html">自定义指令与实用模板</a>。<span class="tag tag--verified">官方已核实</span></li>
+            <li><strong>自定义指令。</strong>选 Custom instructions 旁边的 Edit，告诉它你常用哪些应用。比如可以指定用 Apple Mail 处理邮件。这里有<a href="./custom-instructions.html#templates">四套可复制的指令模板</a>。<span class="tag tag--verified">官方已核实</span></li>
             <li><strong>动作速度。</strong>控制它点击和输入有多快。帮助中心叫 Action speed，有 Deliberate（慢）、Balanced（默认）和 Fast 三档；ChatGPT Learn 叫 Mouse speed。刚上手建议调慢，方便看清每一步（本站建议）。<span class="tag tag--verified">官方已核实</span></li>
             <li><strong>模型速度。</strong>大家默认都是 Default，只有 Pro 500 能切到 Fastest，额度消耗也更快。ChatGPT Learn 说改动要等下次停止 Skydive 后才生效。调动作速度不会改变模型速度。<span class="tag tag--verified">官方已核实</span></li>
           </ul>
           <p class="muted">ChatGPT Learn 的设置示意图里还能看到 Keep focus in Skydive（在它操作应用时继续给它打字）和 Reset Skydive's memory 两项，帮助中心没有进一步说明。</p>
+          <p>第一次操作想自己点？可以先<a href="./show-me-where.html#steps">让 Skydive 指出深色模式的开关</a>。</p>
         </section>
 
         <section id="untested" aria-labelledby="untested-h">
@@ -299,8 +317,12 @@
 
         <section id="sources" aria-labelledby="sources-h">
           <h2 id="sources-h">来源</h2>
-          <p class="muted">本站于 <time datetime="2026-12-27">2026-12-27</time> 核对了以下官方来源。请以 OpenAI 最新说明为准。</p>
+          <p class="muted">本站于 <time datetime="2026-12-27">2026-12-27</time> 核对了 Skydive 设置说明。<a href="#download-mac">下载与安装</a>小节另列核对日期。</p>
           <ul class="sources">
+            <li>
+              <a href="https://chatgpt.com/download/" rel="noopener">ChatGPT 桌面应用官方下载页</a>
+              <span>另见 OpenAI 关于<a href="https://help.openai.com/zh-hans-cn/articles/20001276-moving-to-the-new-chatgpt-desktop-app" rel="noopener">从 ChatGPT Classic 切换到新版</a>、<a href="https://help.openai.com/zh-hans-cn/articles/9275200-downloading-the-chatgpt-macos-app" rel="noopener">Mac 系统要求</a>和<a href="https://help.openai.com/zh-hans-cn/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex" rel="noopener">检查 Apple 芯片原生版本</a>的说明。</span>
+            </li>
             <li>
               <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener" hreflang="en">OpenAI 帮助中心：Using Skydive on Mac and Windows</a>
               <span>Mac 和 Windows 的更新方式、设置步骤、权限、快捷键、Command + D、静音、Stop 与 Esc、X 与 Quit、Send Feedback、自定义指令、Action speed、Model speed。</span>
@@ -331,7 +353,7 @@
       <div>
         <p><strong>Skydive Wiki（非官方）</strong></p>
         <p>本站与 OpenAI 无关联。ChatGPT 和 Skydive 是 OpenAI 的产品名称。内容仅供参考，请以 OpenAI 官方说明为准。</p>
-        <p>内容更新日期 <time datetime="2026-12-29">2026-12-29</time><br />官方来源核对日期 <time datetime="2026-12-27">2026-12-27</time></p>
+        <p>内容更新日期 <time datetime="2026-12-30">2026-12-30</time><br />官方来源核对日期 <time datetime="2026-12-27">2026-12-27</time></p>
         <p class="site-footer__repo">
           <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">本站 GitHub 仓库<span aria-hidden="true">↗</span></a>
           <span>查看源码、反馈问题或参与贡献</span>

@@ -59,22 +59,22 @@ ZH_ALT = "zh/open-source-alternatives.html"
 LASTMOD = {
     EN_HOME: "2026-12-30",
     ZH_HOME: "2026-12-30",
-    "en/cases/first-launch.html": "2026-12-29",
-    "zh/cases/first-launch.html": "2026-12-29",
-    "en/cases/usage-and-credits.html": "2026-12-29",
-    "zh/cases/usage-and-credits.html": "2026-12-29",
-    "en/cases/missing-from-sidebar.html": "2026-12-29",
-    "zh/cases/missing-from-sidebar.html": "2026-12-29",
-    "en/cases/show-me-where.html": "2026-12-16",
-    "zh/cases/show-me-where.html": "2026-12-16",
-    "en/cases/custom-instructions.html": "2026-12-25",
-    "zh/cases/custom-instructions.html": "2026-12-25",
-    "en/cases/safety-and-privacy.html": "2026-12-25",
-    "zh/cases/safety-and-privacy.html": "2026-12-25",
-    "en/cases/cross-app-research.html": "2026-12-25",
-    "zh/cases/cross-app-research.html": "2026-12-25",
-    EN_CASE: "2026-12-29",
-    ZH_CASE: "2026-12-29",
+    "en/cases/first-launch.html": "2026-12-30",
+    "zh/cases/first-launch.html": "2026-12-30",
+    "en/cases/usage-and-credits.html": "2026-12-30",
+    "zh/cases/usage-and-credits.html": "2026-12-30",
+    "en/cases/missing-from-sidebar.html": "2026-12-30",
+    "zh/cases/missing-from-sidebar.html": "2026-12-30",
+    "en/cases/show-me-where.html": "2026-12-30",
+    "zh/cases/show-me-where.html": "2026-12-30",
+    "en/cases/custom-instructions.html": "2026-12-30",
+    "zh/cases/custom-instructions.html": "2026-12-30",
+    "en/cases/safety-and-privacy.html": "2026-12-30",
+    "zh/cases/safety-and-privacy.html": "2026-12-30",
+    "en/cases/cross-app-research.html": "2026-12-30",
+    "zh/cases/cross-app-research.html": "2026-12-30",
+    EN_CASE: "2026-12-30",
+    ZH_CASE: "2026-12-30",
     EN_ALT: "2026-12-27",
     ZH_ALT: "2026-12-27",
 }
@@ -118,6 +118,9 @@ RETAINED_ASSETS = {
     "site.36918c24.js": "36918c2444088ac0c8c1146a5e6dc9e961bb46dbb377a203b3cccc36fc18254e",
     "search-en.f0059968.json": "f0059968462e04f7274b0f96b58300a02832450d528764322b09ec0668216412",
     "search-zh.3075ce9e.json": "3075ce9e27c1110b216d91eace7f95102bbb456370b3ca6942f1f26ee90cfd92",
+    # Indexes used by the be85d81 release before adding downloads and official docs.
+    "search-en.762381a0.json": "762381a031a4bc40fb3b6cd8ce58359c55baa89959a45f301aa360458906f397",
+    "search-zh.619bc19e.json": "619bc19e7fd689ccc4bff7ca41defe5d4a9592481b92733bc8ce72c474a88cc5",
 }
 
 # source page -> language versions; x-default is always the English version
@@ -507,9 +510,11 @@ class _MainTextExtractor(HTMLParser):
         ):
             self.skip_depth = 1
             return
-        if tag == "section" and attr.get("id") == "answer":
+        # Keep direct links to the concise answer and high-value reference sections.
+        anchor = attr.get("id")
+        if anchor in {"answer", "official-docs", "download-mac", "hours", "promo", "notices", "example"}:
             self._flush()
-            self.lines.append(f"<{self.url}#answer>")
+            self.lines.append(f"<{self.url}#{anchor}>")
         elif tag == "small":
             self.buf.append(" ")
         elif tag == "a":
@@ -841,6 +846,8 @@ def validate_build(built_pages, output_dir):
     # 5. llms.txt coverage check (every public page should be indexed in src/llms.txt)
     llms_text = (SRC / "llms.txt").read_text(encoding="utf-8")
     llms_links = set(re.findall(r"\]\((https?://[^)\s]+)\)", llms_text))
+    for link in sorted(llms_links):
+        check_link("/llms.txt", "Markdown link", link)
     for src in PAGES:
         full_url = ORIGIN + clean_path(src)
         if full_url not in llms_links:

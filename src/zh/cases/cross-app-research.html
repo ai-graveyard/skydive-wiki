@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>用 ChatGPT Skydive 跨应用收集网页资料并整理成表格 · Skydive Wiki（非官方）</title>
-  <meta name="description" content="发挥 ChatGPT Skydive 的跨应用实时操控优势：从浏览器查阅产品价格或参数，直接整理成结构化表格，并在操作过程中随时语音打断改排序、加列。附六步流程与可复制口令。" />
+  <meta name="description" content="怎样用 ChatGPT Skydive 把网页报价整理到 Excel、Numbers 或 Google Sheets？附六步流程、可复制口令和两行练习，教你核对排序和缺失的参数。" />
   <link rel="alternate" hreflang="zh-CN" href="./cross-app-research.html" />
   <link rel="alternate" hreflang="en" href="../../en/cases/cross-app-research.html" />
   <meta property="og:type" content="article" />
@@ -48,7 +48,7 @@
         </ol>
       </nav>
       <h1>跨应用收集资料并整理成表格</h1>
-      <p class="case-hero__lead">这是 Skydive 最具实用价值的玩法之一：让它在浏览器和表格软件（Excel / Numbers / Google Sheets）之间来回切换，查价或摘录参数并排版，你边看边开口纠偏。</p>
+      <p class="case-hero__lead">价格从低到高排好了，型号还对得上吗？先用 Excel、Numbers 或 Google Sheets 做两行练习，看看排序后价格和参数有没有跟着型号一起移动。</p>
       <div class="case-hero__tags">
         <span class="tag tag--advice">工作流为本站整理</span>
         <span class="tag tag--untested">本站待实测</span>
@@ -57,7 +57,7 @@
         <div><dt>任务类别</dt><dd>网页与资料 · 表格</dd></div>
         <div><dt>平台</dt><dd>Mac 与 Windows</dd></div>
         <div><dt>风险</dt><dd>较低：只读公开网页、写本地表</dd></div>
-        <div><dt>事实核对</dt><dd>2026-12-25</dd></div>
+        <div><dt>内容更新日期</dt><dd><time datetime="2026-12-30">2026-12-30</time></dd></div>
       </dl>
     </div>
 
@@ -65,10 +65,12 @@
       <aside class="case-toc" aria-label="本页目录">
         <h2>本页目录</h2>
         <ol>
+          <li><a href="#answer">先填一行</a></li>
           <li><a href="#task">任务与思路</a></li>
           <li><a href="#fit">适用场景</a></li>
           <li><a href="#before">开始前布置</a></li>
           <li><a href="#steps">6 个步骤</a></li>
+          <li><a href="#example">两行核对练习</a></li>
           <li><a href="#cautions">注意事项</a></li>
           <li><a href="#untested">待实测</a></li>
           <li><a href="#sources">来源</a></li>
@@ -76,10 +78,12 @@
         <details>
           <summary>本页目录</summary>
           <ol>
+            <li><a href="#answer">先填一行</a></li>
             <li><a href="#task">任务与思路</a></li>
             <li><a href="#fit">适用场景</a></li>
             <li><a href="#before">开始前布置</a></li>
             <li><a href="#steps">6 个步骤</a></li>
+            <li><a href="#example">两行核对练习</a></li>
             <li><a href="#cautions">注意事项</a></li>
             <li><a href="#untested">待实测</a></li>
             <li><a href="#sources">来源</a></li>
@@ -88,10 +92,15 @@
       </aside>
 
       <article class="prose">
+        <section id="answer" aria-labelledby="answer-h">
+          <h2 id="answer-h">怎么用 Skydive 把网页报价填进表格？</h2>
+          <p>把公开产品页和空白表格并排放好，请 ChatGPT Skydive 先把一个型号、价格和币种填到第一行数据里。对照原网页核对这一行，确认无误后再让它继续。按价格排序时要整行一起移动，避免型号和报价错位。本站尚未在真机上验证这套流程。</p>
+          <p><a href="https://openai.com/index/meet-skydive/" rel="noopener" hreflang="en">OpenAI 的发布说明</a>介绍了跨应用操作和中途打断。下面的<a href="#example">两行练习</a>由本站编写，方便手动核对结果。</p>
+        </section>
+
         <section id="task" aria-labelledby="task-h">
           <h2 id="task-h">任务与思路</h2>
-          <p class="lead">你要把几个公开网页里的产品型号、起售价和关键规格整理成一张可对比的表格，不想一遍遍手动切屏、复制粘贴和调格式。</p>
-          <p>Skydive 的优势在于<strong>跨应用“无 API 胶水”</strong>和<strong>实时打断</strong>：你可以把浏览器和表格窗口并排放在屏幕上，让它一边查一边填，中途随时加列、改排序或切到打字输入精确链接。</p>
+          <p>比较同一地区、同一币种下不同型号的起售价。网页上如果还列出选配件价格，就单独记一列。经常做比价表的话，可以把<a href="./custom-instructions.html#ci-apps">常用表格软件</a>写进自定义指令。</p>
         </section>
 
         <section id="fit" aria-labelledby="fit-h">
@@ -108,9 +117,9 @@
             <div>
               <h3><span aria-hidden="true">✕</span>不太合适</h3>
               <ul>
-                <li>几百条数据批量采集（写脚本或直接用 ChatGPT 网页联网生成 CSV 更省额度）。</li>
+                <li>一次采集几百条数据。先看看网站能否直接导出 CSV。</li>
                 <li>需要登录私密后台、含个人订单或公司机密的页面。</li>
-                <li>来路不明的陌生网页（存在屏幕提示注入风险，见<a href="./safety-and-privacy.html">安全指南</a>）。</li>
+                <li>来路不明、夹杂陌生人评论的网页。可先看<a href="./safety-and-privacy.html#injection">屏幕提示注入示例</a>。</li>
               </ul>
             </div>
           </div>
@@ -120,7 +129,7 @@
           <h2 id="before-h">开始前布置</h2>
           <ul class="checklist">
             <li>
-              <span>把浏览器和空白表格（Excel / Numbers / Google Sheets）<strong>左右并排</strong>放在同一块屏幕上，减少来回切窗时间，也能省用量。</span>
+              <span>把浏览器和空白表格<strong>左右并排</strong>放在同一块屏幕上，方便逐行对照。</span>
               <span class="tag tag--advice">本站建议</span>
             </li>
             <li>
@@ -143,23 +152,23 @@
               <p>按快捷键呼出 Skydive（Mac 默认 <kbd>Control</kbd> + <kbd>Space</kbd>，Windows 默认 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd>），确认动作速度设为 <strong>Balanced</strong> 或 <strong>Deliberate</strong>。</p>
             </li>
             <li class="step" id="step-2">
-              <h3>一句话说清来源、列名和目标应用</h3>
+              <h3>指定来源和列名，先填一行</h3>
               <div class="step__tags"><span class="tag tag--advice">本站建议</span><span class="tag tag--untested">中文指令待实测</span></div>
               <p>Skydive 可能在你话还没说完时就开始行动，所以把“去哪查、建哪几列、写到哪个软件”一次性说清。</p>
               <div class="say">
                 <div class="say__bar"><span>示例口令（查官网并建表）</span><button class="copy" type="button" data-copy="ca-1" hidden>复制</button></div>
-                <p class="say__text" id="ca-1">在左边的浏览器打开苹果官网，查一下 MacBook Air 各尺寸的起售价和芯片配置，然后填到右边的表格里，列名分别是：型号、尺寸、芯片、起售价。</p>
-                <p class="say__orig" lang="en">英文写法参考：“In the browser on the left, open Apple’s website, look up the starting prices and chip specs for each MacBook Air size, and fill them into the spreadsheet on the right with columns: Model, Size, Chip, Starting Price.”</p>
+                <p class="say__text" id="ca-1">在左侧苹果官网查一个尺寸的 MacBook Air。在右侧空白表格里只填一行，列出型号、尺寸、芯片、起售价和币种。填完停下，等我核对。</p>
+                <p class="say__orig" lang="en">英文写法参考：“On Apple’s website in the left window, find one MacBook Air size. In the blank sheet on the right, enter just one row with model, size, chip, starting price and currency. Stop so I can check it.”</p>
               </div>
             </li>
             <li class="step" id="step-3">
-              <h3>边看边实时打断、加要求</h3>
+              <h3>核对首行，再继续填表</h3>
               <div class="step__tags"><span class="tag tag--verified">打断机制官方已核实</span><span class="tag tag--advice">口令为本站建议</span></div>
-              <p>不用等它全部填完。看到它填到一半，如果临时想加一列或调整顺序，直接开口打断即可。</p>
+              <p>对照原网页核实第一行，再让它继续。后续发现价格有误或需要加一列，仍可随时打断。</p>
               <div class="say">
-                <div class="say__bar"><span>中途追加指令</span><button class="copy" type="button" data-copy="ca-2" hidden>复制</button></div>
-                <p class="say__text" id="ca-2">等一下，多加一列“基础内存”，再把表头加粗、按起售价从低到高排序。</p>
-                <p class="say__orig" lang="en">英文写法参考：“Hold on, add a Base Memory column, bold the header row, and sort by starting price from low to high.”</p>
+                <div class="say__bar"><span>核对后继续</span><button class="copy" type="button" data-copy="ca-2" hidden>复制</button></div>
+                <p class="say__text" id="ca-2">继续填同一地区官网上的其他尺寸。给每一行补上基础内存，第一行也要补。币种相同就按起售价从低到高排序，整行一起移动。如果币种不同，停下来标出差异。</p>
+                <p class="say__orig" lang="en">英文写法参考：“Add the other sizes from the same regional store. Include base memory for every row, including the first. If all prices use the same currency, sort whole rows by starting price, lowest first. Otherwise stop and flag the different currencies.”</p>
               </div>
             </li>
             <li class="step" id="step-4">
@@ -168,9 +177,9 @@
               <p>语音容易听错产品型号、URL 或特殊缩写。Mac 按 <kbd>Command</kbd> + <kbd>D</kbd>（或点麦克风图标）随时切到打字输入精确信息，再继续让它操作。</p>
             </li>
             <li class="step" id="step-5">
-              <h3>完成后立刻静音或退出</h3>
+              <h3>核对表格前先停止聆听</h3>
               <div class="step__tags"><span class="tag tag--verified">官方已核实</span></div>
-              <p>它停手后，立刻点麦克风图标静音，或直接右键程序坞/任务栏图标完全退出。<strong>不要开着它一边核对数字一边聊天</strong>——后台聆听即使不说话也在消耗额度。</p>
+              <p>在 Mac 上点波形按钮停止聆听，也可以从程序坞退出 Skydive。在 Windows 上点 Stop。核对表格前，请确认<a href="./first-launch.html#daily">聆听已关闭</a>。即使不说话，后台聆听也会消耗额度。</p>
             </li>
             <li class="step" id="step-6">
               <h3>逐项核对价格与数字</h3>
@@ -180,11 +189,32 @@
           </ol>
         </section>
 
+        <section id="example" aria-labelledby="example-h">
+          <h2 id="example-h">两行练习，自己就能核对结果</h2>
+          <p class="muted">以下台灯和报价均为虚构，预期结果由本站手工整理。这个例子尚未经过真机实测。</p>
+          <p><strong>来源 A</strong> 列出台灯 A12，售价 120 美元，功率 9 W。<strong>来源 B</strong> 列出台灯 B07，售价 95 美元，没有写功率。</p>
+          <div class="say">
+            <div class="say__bar"><span>练习口令</span><button class="copy" type="button" data-copy="ca-example" hidden>复制</button></div>
+            <p class="say__text" id="ca-example">只把来源 A 和来源 B 的资料填到空白表格里，列名用型号、价格（美元）、功率。没写功率就填“未注明”。按价格从低到高排序，整行一起移动。</p>
+          </div>
+          <div class="table-scroll" role="region" aria-labelledby="example-cap" tabindex="0">
+            <table class="compare compare--narrow">
+              <caption id="example-cap">排序后的预期结果</caption>
+              <thead><tr><th scope="col">型号</th><th scope="col">价格（美元）</th><th scope="col">功率</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">B07</th><td>95</td><td>未注明</td></tr>
+                <tr><th scope="row">A12</th><td>120</td><td>9 W</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>核对 B07 是否排在前面，9 W 是否还跟着 A12。如果 120 排在 95 前面，检查价格列是不是存成了文本。想自己排序，可以<a href="./show-me-where.html#more">让 Skydive 指出排序按钮的位置</a>。</p>
+        </section>
+
         <section id="cautions" aria-labelledby="cautions-h">
           <h2 id="cautions-h">注意事项</h2>
           <ul>
             <li><strong>随时硬停：</strong>发现它点错窗口或误填到了别的单元格，直接点 <strong>Stop</strong> 或在输入框外 1 秒内连按两次 <kbd>Esc</kbd>。<span class="tag tag--verified">官方已核实</span></li>
-            <li><strong>注意用量节奏：</strong>跨多个网页查资料耗时较长；如果中途弹出 50% 用量暂停提醒，评估剩余条目是否还值得继续。<span class="tag tag--verified">官方已核实</span></li>
+            <li>看到<a href="./usage-and-credits.html#notices">用量达到 50% 的暂停提醒</a>时，先想想是否值得继续花额度把表格填完。<span class="tag tag--advice">本站建议</span></li>
             <li><strong>防网页恶意指令：</strong>只在官网等可信页面运行此类任务，避开夹杂未知用户评论的页面。<span class="tag tag--advice">本站建议</span></li>
           </ul>
         </section>
@@ -199,10 +229,10 @@
 
         <section id="sources" aria-labelledby="sources-h">
           <h2 id="sources-h">来源</h2>
-          <p class="muted">交互机制（跨应用操控、实时打断、Command+D、停止与后台计费）核对于 2026-12-25；本案例流程与口令为本站整理。</p>
+          <p class="muted">本站于 <time datetime="2026-12-25">2026-12-25</time> 核对了 OpenAI 对跨应用操控、中途打断和快捷键的说明。口令与两行练习由本站编写。</p>
           <ul class="sources">
             <li>
-              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener" hreflang="en">OpenAI 帮助中心：Using Skydive on your Mac</a>
+              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener" hreflang="en">OpenAI 帮助中心：Using Skydive on Mac and Windows</a>
               <span>快捷键、语音/打字切换、Stop 与双 Esc、50% 暂停提醒与后台聆听计费。</span>
             </li>
             <li>
@@ -227,7 +257,7 @@
       <div>
         <p><strong>Skydive Wiki（非官方）</strong></p>
         <p>本站与 OpenAI 无关联。ChatGPT 和 Skydive 是 OpenAI 的产品名称。内容仅供参考，请以 OpenAI 官方说明为准。</p>
-        <p>事实核对日期：2026-12-25</p>
+        <p>内容更新日期 <time datetime="2026-12-30">2026-12-30</time><br />官方来源核对日期 <time datetime="2026-12-25">2026-12-25</time></p>
         <p class="site-footer__repo">
           <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">本站 GitHub 仓库<span aria-hidden="true">↗</span></a>
           <span>查看源码、反馈问题或参与贡献</span>

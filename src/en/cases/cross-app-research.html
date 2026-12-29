@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Collect Web Info into a Spreadsheet with ChatGPT Skydive | Skydive Wiki (Unofficial)</title>
-  <meta name="description" content="Use ChatGPT Skydive as cross-app glue: pull product specs or prices from the browser into Excel, Numbers or Google Sheets while steering and re-sorting mid-task." />
+  <meta name="description" content="Try a ChatGPT Skydive workflow for copying web prices into Excel, Numbers or Google Sheets. Check a two-row example for sorting errors and missing specs." />
   <link rel="alternate" hreflang="en" href="./cross-app-research.html" />
   <link rel="alternate" hreflang="zh-CN" href="../../zh/cases/cross-app-research.html" />
   <meta property="og:type" content="article" />
@@ -48,7 +48,7 @@
         </ol>
       </nav>
       <h1>Collect web info into a spreadsheet</h1>
-      <p class="case-hero__lead">One of Skydive’s most practical strengths is moving data between apps that have no integration—reading specs or prices in a browser, formatting a table in Excel, Numbers or Google Sheets, and letting you steer mid-task.</p>
+      <p class="case-hero__lead">A price comparison can look right even when the prices belong to the wrong models. Try two rows in Excel, Numbers or Google Sheets and check what stays together after sorting.</p>
       <div class="case-hero__tags">
         <span class="tag tag--advice">Workflow is our advice</span>
         <span class="tag tag--untested">Not yet tested by us</span>
@@ -57,7 +57,7 @@
         <div><dt>Task</dt><dd>Web &amp; research · Tables</dd></div>
         <div><dt>Platforms</dt><dd>Mac &amp; Windows</dd></div>
         <div><dt>Risk</dt><dd>Low: public sites &amp; local sheet</dd></div>
-        <div><dt>Facts checked</dt><dd>2026-12-25</dd></div>
+        <div><dt>Content updated</dt><dd><time datetime="2026-12-30">2026-12-30</time></dd></div>
       </dl>
     </div>
 
@@ -65,10 +65,12 @@
       <aside class="case-toc" aria-label="On this page">
         <h2>On this page</h2>
         <ol>
+          <li><a href="#answer">Start with one row</a></li>
           <li><a href="#task">The task</a></li>
           <li><a href="#fit">When to use it</a></li>
           <li><a href="#before">Before you start</a></li>
           <li><a href="#steps">6 steps</a></li>
+          <li><a href="#example">Two-row example</a></li>
           <li><a href="#cautions">Cautions</a></li>
           <li><a href="#untested">Not yet tested</a></li>
           <li><a href="#sources">Sources</a></li>
@@ -76,10 +78,12 @@
         <details>
           <summary>On this page</summary>
           <ol>
+            <li><a href="#answer">Start with one row</a></li>
             <li><a href="#task">The task</a></li>
             <li><a href="#fit">When to use it</a></li>
             <li><a href="#before">Before you start</a></li>
             <li><a href="#steps">6 steps</a></li>
+            <li><a href="#example">Two-row example</a></li>
             <li><a href="#cautions">Cautions</a></li>
             <li><a href="#untested">Not yet tested</a></li>
             <li><a href="#sources">Sources</a></li>
@@ -88,10 +92,15 @@
       </aside>
 
       <article class="prose">
+        <section id="answer" aria-labelledby="answer-h">
+          <h2 id="answer-h">How do I move web prices into a spreadsheet with Skydive?</h2>
+          <p>Put the public product page beside a blank spreadsheet. Ask ChatGPT Skydive to copy one model, its price and the currency into the first data row. Check the row against the page before requesting the rest. Sort whole rows to keep each price with its model. We haven’t tested this workflow on a device.</p>
+          <p><a href="https://openai.com/index/meet-skydive/" rel="noopener">OpenAI describes working across apps</a> and changing directions mid-task. We wrote the <a href="#example">two-row exercise</a> as a reference for checking your work.</p>
+        </section>
+
         <section id="task" aria-labelledby="task-h">
           <h2 id="task-h">The task</h2>
-          <p class="lead">You want to pull product models, starting prices and key specs from public web pages into a clean comparison table without manually switching windows and reformatting.</p>
-          <p>This workflow takes advantage of Skydive’s live video stream and mid-task interruption: put the browser and spreadsheet side by side, watch it populate cells, and speak up if you want an extra column or a different sort order.</p>
+          <p>Compare starting prices for models sold in the same region and currency. If the page shows a price for an optional upgrade, keep it in a separate column. If you do this often, you can name your <a href="./custom-instructions.html#ci-apps">preferred spreadsheet app</a> in Custom instructions.</p>
         </section>
 
         <section id="fit" aria-labelledby="fit-h">
@@ -108,9 +117,9 @@
             <div>
               <h3><span aria-hidden="true">✕</span>Skip it for</h3>
               <ul>
-                <li>Scraping hundreds of rows (a script or a normal ChatGPT web-search CSV is faster and uses far less quota).</li>
+                <li>Collecting hundreds of rows. Check whether the site offers a CSV export first.</li>
                 <li>Logged-in private portals, customer data or confidential internal pages.</li>
-                <li>Untrusted sites with arbitrary user comments (risk of on-screen prompt injection; see <a href="./safety-and-privacy.html">Safety guide</a>).</li>
+                <li>Untrusted sites with arbitrary user comments. Review the <a href="./safety-and-privacy.html#injection">prompt injection examples</a>.</li>
               </ul>
             </div>
           </div>
@@ -120,7 +129,7 @@
           <h2 id="before-h">Before you start</h2>
           <ul class="checklist">
             <li>
-              <span>Place your browser and a blank spreadsheet <strong>side by side</strong> on the same display so Skydive wastes less time (and usage) switching windows.</span>
+              <span>Place your browser and a blank spreadsheet <strong>side by side</strong> on the same display so you can check both at a glance.</span>
               <span class="tag tag--advice">Our advice</span>
             </li>
             <li>
@@ -143,21 +152,21 @@
               <p>Press your shortcut (<kbd>Control</kbd> + <kbd>Space</kbd> on Mac; <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd> on Windows) and verify Action speed is set to <strong>Balanced</strong> or <strong>Deliberate</strong>.</p>
             </li>
             <li class="step" id="step-2">
-              <h3>State the source, columns and target app in one sentence</h3>
+              <h3>Request one row and a review stop</h3>
               <div class="step__tags"><span class="tag tag--advice">Our advice</span><span class="tag tag--untested">Untested</span></div>
               <p>Because Skydive may begin acting before you finish speaking, give the full structure upfront.</p>
               <div class="say">
                 <div class="say__bar"><span>Sample prompt</span><button class="copy" type="button" data-copy="ca-1" hidden>Copy</button></div>
-                <p class="say__text" id="ca-1">In the browser on the left, open Apple’s website, look up the starting prices and chip specs for each MacBook Air size, and fill them into the spreadsheet on the right with columns: Model, Size, Chip, Starting Price.</p>
+                <p class="say__text" id="ca-1">On Apple’s website in the left window, find one MacBook Air size. In the blank sheet on the right, enter just one row with model, size, chip, starting price and currency. Stop so I can check it.</p>
               </div>
             </li>
             <li class="step" id="step-3">
-              <h3>Interrupt and refine while it works</h3>
+              <h3>Check the first row, then continue</h3>
               <div class="step__tags"><span class="tag tag--verified">Interruption verified</span><span class="tag tag--advice">Prompt is our advice</span></div>
-              <p>No need to wait until every row is finished—speak up mid-run to add a column or adjust formatting.</p>
+              <p>Check the first row against the page. Once it matches, request the remaining rows. You can still interrupt to correct a price or add a column.</p>
               <div class="say">
-                <div class="say__bar"><span>Mid-task steer</span><button class="copy" type="button" data-copy="ca-2" hidden>Copy</button></div>
-                <p class="say__text" id="ca-2">Hold on, add a Base Memory column, bold the header row, and sort by starting price from low to high.</p>
+                <div class="say__bar"><span>Follow-up prompt</span><button class="copy" type="button" data-copy="ca-2" hidden>Copy</button></div>
+                <p class="say__text" id="ca-2">Add the other sizes from the same regional store. Include base memory for every row, including the first. If all prices use the same currency, sort whole rows by starting price, lowest first. Otherwise stop and flag the different currencies.</p>
               </div>
             </li>
             <li class="step" id="step-4">
@@ -166,9 +175,9 @@
               <p>Voice recognition can stumble on SKUs or exact URLs. Press <kbd>Command</kbd> + <kbd>D</kbd> on Mac (or click the microphone toggle) to type exact strings without restarting the session.</p>
             </li>
             <li class="step" id="step-5">
-              <h3>Mute or quit immediately once done</h3>
+              <h3>Stop listening before reviewing the sheet</h3>
               <div class="step__tags"><span class="tag tag--verified">Verified</span></div>
-              <p>Mute via the microphone icon—or fully quit from the Dock / taskbar—before you spend time reviewing the sheet. Background listening still counts toward usage even when you’re silent.</p>
+              <p>On Mac, select the waveform to stop listening or quit Skydive from the Dock. On Windows, select Stop. Check the <a href="./first-launch.html#daily">listening controls</a> before reviewing the sheet. Background listening counts even when you’re silent.</p>
             </li>
             <li class="step" id="step-6">
               <h3>Verify every number against the source page</h3>
@@ -178,11 +187,32 @@
           </ol>
         </section>
 
+        <section id="example" aria-labelledby="example-h">
+          <h2 id="example-h">Two rows you can check by hand</h2>
+          <p class="muted">These lamps and prices are fictional. We prepared the expected result by hand. We haven’t run this example on a device.</p>
+          <p><strong>Source A</strong> lists lamp A12 at USD 120 with a power rating of 9 W. <strong>Source B</strong> lists lamp B07 at USD 95 and gives no power rating.</p>
+          <div class="say">
+            <div class="say__bar"><span>Practice prompt</span><button class="copy" type="button" data-copy="ca-example" hidden>Copy</button></div>
+            <p class="say__text" id="ca-example">Copy only Source A and Source B into a blank sheet. Use columns Model, Price (USD) and Power. Write “Not listed” for missing power ratings. Sort whole rows by price, lowest first.</p>
+          </div>
+          <div class="table-scroll" role="region" aria-labelledby="example-cap" tabindex="0">
+            <table class="compare compare--narrow">
+              <caption id="example-cap">Expected rows after sorting</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">Price (USD)</th><th scope="col">Power</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">B07</th><td>95</td><td>Not listed</td></tr>
+                <tr><th scope="row">A12</th><td>120</td><td>9 W</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Check that B07 comes first and 9 W stays with A12. If 120 sorts before 95, check whether the sheet treats prices as text. To do the sort yourself, <a href="./show-me-where.html#more">ask Skydive to point out the sort command</a>.</p>
+        </section>
+
         <section id="cautions" aria-labelledby="cautions-h">
           <h2 id="cautions-h">Cautions</h2>
           <ul>
             <li><strong>Hard stop anytime:</strong> If it targets the wrong cell or window, select <strong>Stop</strong> or press <kbd>Esc</kbd> twice within 1 second outside the Skydive text box.<span class="tag tag--verified">Verified</span></li>
-            <li><strong>Watch your allowance:</strong> Multi-page browsing takes longer; if the 50% pause appears, decide whether finishing the table is worth the remaining quota.<span class="tag tag--verified">Verified</span></li>
+            <li>If you see the <a href="./usage-and-credits.html#notices">50% usage pause</a>, decide whether to spend more of your allowance finishing the table.<span class="tag tag--advice">Our advice</span></li>
             <li><strong>Untrusted pages:</strong> Run this only on official or trusted sites to minimize prompt-injection risk.<span class="tag tag--advice">Our advice</span></li>
           </ul>
         </section>
@@ -197,10 +227,10 @@
 
         <section id="sources" aria-labelledby="sources-h">
           <h2 id="sources-h">Sources</h2>
-          <p class="muted">Core mechanics (cross-app control, mid-task steering, Command + D, stopping and background metering) checked on 2026-12-25; workflow and sample prompts are our own.</p>
+          <p class="muted">We checked OpenAI’s descriptions of cross-app control, interruptions and shortcuts on <time datetime="2026-12-25">2026-12-25</time>. We wrote the prompts and the two-row exercise.</p>
           <ul class="sources">
             <li>
-              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener">OpenAI Help Center: Using Skydive on your Mac</a>
+              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener">OpenAI Help Center: Using Skydive on Mac and Windows</a>
               <span>Shortcuts, voice/typing switch, Stop and double-Esc, 50% usage pause and background metering.</span>
             </li>
             <li>
@@ -225,7 +255,7 @@
       <div>
         <p><strong>Skydive Wiki (unofficial)</strong></p>
         <p>Not affiliated with OpenAI. ChatGPT and Skydive are OpenAI product names. For reference only — OpenAI’s documentation is the authority.</p>
-        <p>Facts checked: 2026-12-25</p>
+        <p>Content updated <time datetime="2026-12-30">2026-12-30</time><br />Official sources checked <time datetime="2026-12-25">2026-12-25</time></p>
         <p class="site-footer__repo">
           <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">Skydive Wiki on GitHub<span aria-hidden="true">↗</span></a>
           <span>View source, report issues or contribute.</span>

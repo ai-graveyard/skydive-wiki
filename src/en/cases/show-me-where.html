@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ask ChatGPT Skydive Where a Setting Is (Dark Mode Example) | Skydive Wiki (Unofficial)</title>
-  <meta name="description" content="Have Skydive show you instead of doing it for you: ask where to turn on dark mode, and it points to the switch or explains in text. Then decide whether to click yourself. Prompts from OpenAI’s example." />
+  <meta name="description" content="Ask ChatGPT Skydive to point out a setting on screen. Try OpenAI’s dark mode prompts and check which app or system setting you’re about to change." />
   <link rel="alternate" hreflang="en" href="./show-me-where.html" />
   <link rel="alternate" hreflang="zh-CN" href="../../zh/cases/show-me-where.html" />
   <meta property="og:type" content="article" />
@@ -48,16 +48,16 @@
         </ol>
       </nav>
       <h1>Ask where a setting is</h1>
-      <p class="case-hero__lead">Not sure which menu a switch is hiding in? Ask Skydive. It can point to it on your screen or tell you in text how to get there. Click it yourself once you see it, or let Skydive do it.</p>
+      <p class="case-hero__lead">Want dark mode in just one app? Check which switch Skydive points to before you change the appearance of your whole desktop.</p>
       <div class="case-hero__tags">
         <span class="tag tag--verified">Prompts from OpenAI’s example</span>
         <span class="tag tag--untested">Not yet tested by us</span>
       </div>
       <dl class="case-meta">
         <div><dt>Task</dt><dd>Show me where</dd></div>
-        <div><dt>Risk</dt><dd>Low: asking changes nothing; letting it act flips one switch</dd></div>
+        <div><dt>Risk</dt><dd>Check which app the setting affects</dd></div>
         <div><dt>Time</dt><dd>Untested</dd></div>
-        <div><dt>Facts checked</dt><dd>2026-12-16</dd></div>
+        <div><dt>Content updated</dt><dd><time datetime="2026-12-30">2026-12-30</time></dd></div>
       </dl>
     </div>
 
@@ -65,6 +65,7 @@
       <aside class="case-toc" aria-label="On this page">
         <h2>On this page</h2>
         <ol>
+          <li><a href="#answer">Point without clicking</a></li>
           <li><a href="#fit">When to use it</a></li>
           <li><a href="#steps">How to ask</a></li>
           <li><a href="#more">Other ways to ask</a></li>
@@ -74,6 +75,7 @@
         <details>
           <summary>On this page</summary>
           <ol>
+            <li><a href="#answer">Point without clicking</a></li>
             <li><a href="#fit">When to use it</a></li>
             <li><a href="#steps">How to ask</a></li>
             <li><a href="#more">Other ways to ask</a></li>
@@ -84,6 +86,12 @@
       </aside>
 
       <article class="prose">
+        <section id="answer" aria-labelledby="answer-h">
+          <h2 id="answer-h">How do I ask Skydive to point without clicking?</h2>
+          <p>Bring the app to the front and ask ChatGPT Skydive “Where do I turn on dark mode?” Skydive can point to the switch or describe the menu in text. Check whether the setting applies to the app or the whole system before you click.</p>
+          <p>The <a href="#step-2">two prompts below</a> come from the <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener">OpenAI Help Center</a>. To make this a standing preference, try our <a href="./custom-instructions.html#ci-coach">coach template</a>. Keep watching the screen even with that preference set.</p>
+        </section>
+
         <section id="fit" aria-labelledby="fit-h">
           <h2 id="fit-h">When to use it</h2>
           <div class="split">
@@ -98,7 +106,7 @@
             <div>
               <h3><span aria-hidden="true">✕</span>Not a good fit</h3>
               <ul>
-                <li>Something’s on screen you don’t want it to see. It sees what your screen shows, so close or move it first.</li>
+                <li>Private content is visible. Close it first and review the <a href="./safety-and-privacy.html#checklist">screen privacy checklist</a>.</li>
                 <li>The setting is in an app that isn’t open (our advice: open it so it’s on screen).</li>
               </ul>
             </div>
@@ -131,7 +139,7 @@
                 <p class="say__text" id="say-2">Can you turn it on for me?</p>
               </div>
               <div class="callout callout--soft">
-                <p>Moving your mouse or typing while it works can pause it, but some actions may continue. To stop right away, select Stop or press <kbd>Esc</kbd> twice within 1 second.<span class="tag tag--verified">Verified</span></p>
+                <p>Moving your mouse or typing while it works can pause it, but some actions may continue. Select Stop to end the task. Outside the Skydive text box you can also press <kbd>Esc</kbd> twice within one second. Use Stop while editing a draft to avoid clearing it. <span class="tag tag--verified">Verified</span></p>
               </div>
             </li>
             <li class="step" id="step-4">
@@ -149,6 +157,7 @@
             <li>It can answer with on-screen text, which is faster than turn-by-turn voice. If the text is hard to read, ask it to change the color of the text or background.<span class="tag tag--verified">Verified</span></li>
             <li>If its clicks and typing are too quick to follow, slow down the action speed in settings. See <a href="./first-launch.html#settings">First launch · Settings you can change</a>.<span class="tag tag--verified">Verified</span></li>
             <li>The same approach works for other menus, like “where to change the chart type” in the <a href="./edit-a-slide-chart.html#step-2">slide chart case</a>.</li>
+            <li>For the <a href="./cross-app-research.html#example">two-row spreadsheet exercise</a>, try asking “Where do I sort the whole table by price?” Select both rows and all columns yourself before sorting.</li>
           </ul>
         </section>
 
@@ -163,10 +172,10 @@
 
         <section id="sources" aria-labelledby="sources-h">
           <h2 id="sources-h">Sources</h2>
-          <p class="muted">Checked on 2026-12-16. Official pages may change; the latest version is the authority.</p>
+          <p class="muted">We checked OpenAI’s dark mode example and on-screen guidance on <time datetime="2026-12-16">2026-12-16</time>.</p>
           <ul class="sources">
             <li>
-              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener">OpenAI Help Center: Using Skydive on your Mac</a>
+              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener">OpenAI Help Center: Using Skydive on Mac and Windows</a>
               <span>Both dark-mode prompts, seeing only what’s on screen, taking over and stopping, clearing drawings.</span>
             </li>
             <li>
@@ -195,7 +204,7 @@
       <div>
         <p><strong>Skydive Wiki (unofficial)</strong></p>
         <p>Not affiliated with OpenAI. ChatGPT and Skydive are OpenAI product names. For reference only — OpenAI’s documentation is the authority.</p>
-        <p>Facts checked: 2026-12-16</p>
+        <p>Content updated <time datetime="2026-12-30">2026-12-30</time><br />Official sources checked <time datetime="2026-12-16">2026-12-16</time></p>
         <p class="site-footer__repo">
           <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">Skydive Wiki on GitHub<span aria-hidden="true">↗</span></a>
           <span>View source, report issues or contribute.</span>

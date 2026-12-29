@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>用 ChatGPT Skydive 问某个设置在哪里：以深色模式为例 · Skydive Wiki（非官方）</title>
-  <meta name="description" content="不让它代劳，只让它指给你看：问 Skydive 深色模式在哪里打开，它会在屏幕上指出开关或用文字说明，你再决定自己点还是让它点。指令取自 OpenAI 官方示例。" />
+  <meta name="description" content="怎样让 ChatGPT Skydive 指出开关的位置？用 OpenAI 的深色模式示例，学会区分应用和系统设置，确认后再自己点。附中文口令和官方英文原句。" />
   <link rel="alternate" hreflang="zh-CN" href="./show-me-where.html" />
   <link rel="alternate" hreflang="en" href="../../en/cases/show-me-where.html" />
   <meta property="og:type" content="article" />
@@ -48,16 +48,16 @@
         </ol>
       </nav>
       <h1>问它某个设置在哪里</h1>
-      <p class="case-hero__lead">不知道某个开关藏在哪个菜单里？直接问 Skydive。它会在屏幕上指出来，或者用文字告诉你怎么找。看明白了自己点，想省事再让它点。</p>
+      <p class="case-hero__lead">只想让一个应用变成深色？先看清 Skydive 指的是哪个开关，免得把整个桌面的外观都改了。</p>
       <div class="case-hero__tags">
         <span class="tag tag--verified">指令取自官方示例</span>
         <span class="tag tag--untested">本站待实测</span>
       </div>
       <dl class="case-meta">
         <div><dt>任务类别</dt><dd>让它指给你看</dd></div>
-        <div><dt>风险</dt><dd>低：只问不改；让它动手时只改一个开关</dd></div>
+        <div><dt>风险</dt><dd>先确认设置会影响哪些应用</dd></div>
         <div><dt>用时</dt><dd>待实测</dd></div>
-        <div><dt>事实核对</dt><dd>2026-12-16</dd></div>
+        <div><dt>内容更新日期</dt><dd><time datetime="2026-12-30">2026-12-30</time></dd></div>
       </dl>
     </div>
 
@@ -65,6 +65,7 @@
       <aside class="case-toc" aria-label="本页目录">
         <h2>本页目录</h2>
         <ol>
+          <li><a href="#answer">只问位置</a></li>
           <li><a href="#fit">适用场景</a></li>
           <li><a href="#steps">怎么问</a></li>
           <li><a href="#more">其他问法</a></li>
@@ -74,6 +75,7 @@
         <details>
           <summary>本页目录</summary>
           <ol>
+            <li><a href="#answer">只问位置</a></li>
             <li><a href="#fit">适用场景</a></li>
             <li><a href="#steps">怎么问</a></li>
             <li><a href="#more">其他问法</a></li>
@@ -84,6 +86,12 @@
       </aside>
 
       <article class="prose">
+        <section id="answer" aria-labelledby="answer-h">
+          <h2 id="answer-h">怎么让 Skydive 只指位置，留给我自己点？</h2>
+          <p>把要设置的应用切到前台，问 ChatGPT Skydive“深色模式在哪里打开？”它可以在屏幕上指出开关，也可以用文字说明菜单路径。自己点击前，先确认这个开关只影响当前应用，还是会改变整个系统的外观。</p>
+          <p>下面的<a href="#step-2">两句示例</a>译自 <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener" hreflang="en">OpenAI 帮助中心</a>。如果经常这样问，可以试试本站的<a href="./custom-instructions.html#ci-coach">“只指不动”模板</a>。设好偏好后，仍要留意屏幕上的操作。</p>
+        </section>
+
         <section id="fit" aria-labelledby="fit-h">
           <h2 id="fit-h">适用场景</h2>
           <div class="split">
@@ -98,7 +106,7 @@
             <div>
               <h3><span aria-hidden="true">✕</span>不太合适</h3>
               <ul>
-                <li>屏幕上开着你不想让它看到的内容。它看到的就是你屏幕上显示的内容，先关掉或挪开。</li>
+                <li>屏幕上还有私人内容。先关掉相关窗口，再对照<a href="./safety-and-privacy.html#checklist">屏幕隐私检查清单</a>确认。</li>
                 <li>你要找的设置在另一个应用里，而那个应用没打开（本站建议：先打开，让它出现在屏幕上）。</li>
               </ul>
             </div>
@@ -133,7 +141,7 @@
                 <p class="say__orig" lang="en">官方英文原句：“Can you turn it on for me?”</p>
               </div>
               <div class="callout callout--soft">
-                <p>它操作时你动鼠标或打字，可能让它暂停，但有些操作可能还会继续。想马上停下，选 Stop，或在 1 秒内按两次 <kbd>Esc</kbd>。<span class="tag tag--verified">官方已核实</span></p>
+                <p>它操作时你动鼠标或打字，可能让它暂停，但有些操作可能还会继续。要结束任务，点 Stop，或在 Skydive 文本框外 1 秒内按两次 <kbd>Esc</kbd>。正在编辑草稿时请点 Stop，避免误清空文字。<span class="tag tag--verified">官方已核实</span></p>
               </div>
             </li>
             <li class="step" id="step-4">
@@ -151,6 +159,7 @@
             <li>它可以用屏幕上的文字回答你，比一来一回的语音更快。觉得字看不清，可以直接让它改文字或背景的颜色。<span class="tag tag--verified">官方已核实</span></li>
             <li>它的点击和输入太快、跟不上的话，可以在设置里把动作速度调慢。详见<a href="./first-launch.html#settings">第一次打开 · 可以调的设置</a>。<span class="tag tag--verified">官方已核实</span></li>
             <li>同样的问法也能用在别的菜单上，比如<a href="./edit-a-slide-chart.html#step-2">修改幻灯片图表</a>案例里的“图表类型在哪里改”。</li>
+            <li>做<a href="./cross-app-research.html#example">两行表格练习</a>时，可以问“按价格给整张表排序的按钮在哪里？”自己排序前，确认已选中两行数据的所有列。</li>
           </ul>
         </section>
 
@@ -166,10 +175,10 @@
 
         <section id="sources" aria-labelledby="sources-h">
           <h2 id="sources-h">来源</h2>
-          <p class="muted">以下页面均为英文，核对于 2026-12-16。官方页面可能更新，请以最新内容为准。</p>
+          <p class="muted">本站于 <time datetime="2026-12-16">2026-12-16</time> 核对了 OpenAI 的深色模式示例和屏幕标注说明。</p>
           <ul class="sources">
             <li>
-              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener" hreflang="en">OpenAI 帮助中心：Using Skydive on your Mac</a>
+              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener" hreflang="en">OpenAI 帮助中心：Using Skydive on Mac and Windows</a>
               <span>深色模式的两句官方示例、只能看到屏幕上的内容、接管与停止、清除标注。</span>
             </li>
             <li>
@@ -198,7 +207,7 @@
       <div>
         <p><strong>Skydive Wiki（非官方）</strong></p>
         <p>本站与 OpenAI 无关联。ChatGPT 和 Skydive 是 OpenAI 的产品名称。内容仅供参考，请以 OpenAI 官方说明为准。</p>
-        <p>事实核对日期：2026-12-16</p>
+        <p>内容更新日期 <time datetime="2026-12-30">2026-12-30</time><br />官方来源核对日期 <time datetime="2026-12-16">2026-12-16</time></p>
         <p class="site-footer__repo">
           <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">本站 GitHub 仓库<span aria-hidden="true">↗</span></a>
           <span>查看源码、反馈问题或参与贡献</span>

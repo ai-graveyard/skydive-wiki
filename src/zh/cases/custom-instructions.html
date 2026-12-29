@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ChatGPT Skydive 自定义指令与实用模板 · Skydive Wiki（非官方）</title>
-  <meta name="description" content="学会配置 ChatGPT Skydive 的 Custom instructions（自定义指令），提前设定常用软件、保存路径与高风险操作边界。附四套可一键复制的实用模板与速度档位搭配建议。" />
+  <meta name="description" content="在 ChatGPT 桌面应用中找到 Skydive 自定义指令。用四套可复制模板说明常用软件、导出目录、如何指路、何时先确认和怎样简短回复。" />
   <link rel="alternate" hreflang="zh-CN" href="./custom-instructions.html" />
   <link rel="alternate" hreflang="en" href="../../en/cases/custom-instructions.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Skydive Wiki" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:title" content="Skydive 自定义指令与实用模板" />
-  <meta property="og:description" content="一次写好默认应用、文件夹和安全边界，附四套可复制模板。设置路径核对自 OpenAI 官方说明。" />
+  <meta property="og:description" content="查看 Skydive 自定义指令的设置路径，试试四套可复制的日常任务模板。" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="stylesheet" href="../../assets/site.css" />
 </head>
@@ -48,7 +48,7 @@
         </ol>
       </nav>
       <h1>Skydive 自定义指令与实用模板</h1>
-      <p class="case-hero__lead">不用每次打开都重复交代“用哪个邮箱、文件存哪、删除前先问我”。把这些偏好写进 Custom instructions，一次设置，后续会话持续生效。</p>
+      <p class="case-hero__lead">如果你总要重复交代“用哪个邮箱、文件存哪”，可以把这些偏好写进自定义指令。先挑一条容易核对的试试。</p>
       <div class="case-hero__tags">
         <span class="tag tag--verified">设置入口官方已核实</span>
         <span class="tag tag--advice">模板为本站建议</span>
@@ -58,7 +58,7 @@
         <div><dt>任务类别</dt><dd>上手与设置</dd></div>
         <div><dt>平台</dt><dd>Mac 与 Windows</dd></div>
         <div><dt>风险</dt><dd>低：辅助规范习惯</dd></div>
-        <div><dt>事实核对</dt><dd>2026-12-25</dd></div>
+        <div><dt>内容更新日期</dt><dd><time datetime="2026-12-30">2026-12-30</time></dd></div>
       </dl>
     </div>
 
@@ -66,6 +66,7 @@
       <aside class="case-toc" aria-label="本页目录">
         <h2>本页目录</h2>
         <ol>
+          <li><a href="#answer">哪些偏好值得保存</a></li>
           <li><a href="#where">在哪里设置</a></li>
           <li><a href="#templates">四套可复制模板</a></li>
           <li><a href="#speeds">配合速度档位使用</a></li>
@@ -76,6 +77,7 @@
         <details>
           <summary>本页目录</summary>
           <ol>
+            <li><a href="#answer">哪些偏好值得保存</a></li>
             <li><a href="#where">在哪里设置</a></li>
             <li><a href="#templates">四套可复制模板</a></li>
             <li><a href="#speeds">配合速度档位使用</a></li>
@@ -87,6 +89,12 @@
       </aside>
 
       <article class="prose">
+        <section id="answer" aria-labelledby="answer-h">
+          <h2 id="answer-h">Skydive 自定义指令适合写什么？</h2>
+          <p>在 ChatGPT 桌面应用里打开 Settings › Integrations › Skydive，点 Custom instructions（自定义指令）旁的 Edit。建议保存经常重复的偏好，例如邮件用哪个应用。今天的收件人这类一次性信息留到具体任务里说，发送前自己检查草稿。</p>
+          <p>可对照 <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener" hreflang="en">ChatGPT Learn 的设置路径</a>和下方<a href="#ci-official">使用 Apple Mail 的官方示例</a>。<a href="#templates">四套模板</a>由本站编写。即使写了“先问我”，也不能保证 Skydive 每次都会暂停。</p>
+        </section>
+
         <section id="where" aria-labelledby="where-h">
           <h2 id="where-h">在哪里设置</h2>
           <ol class="steps">
@@ -107,7 +115,7 @@
             <li class="step" id="step-3">
               <h3>保持简短、分条书写</h3>
               <div class="step__tags"><span class="tag tag--advice">本站建议</span></div>
-              <p>指令越具体、越短，越容易稳定遵循。每次只挑 3–5 条最常重复的规则，不必写成一整篇长文。</p>
+              <p>一次写一条偏好。比如写了“先指位置”，就打开空白文档，问一个菜单在哪里，看看它能否按要求指给你看。</p>
             </li>
           </ol>
         </section>
@@ -125,7 +133,7 @@
           </div>
 
           <h3>2. “只指不动”教练模式</h3>
-          <p>适合刚学专业软件或不想让 AI 直接乱点菜单时，让它默认先在屏幕上圈出位置。</p>
+          <p>用<a href="./show-me-where.html#step-2">深色模式的问法</a>试试，检查 Skydive 有没有只指出开关，保留原来的设置。</p>
           <div class="say">
             <div class="say__bar"><span>教练模式模板</span><button class="copy" type="button" data-copy="ci-coach" hidden>复制</button></div>
             <p class="say__text" id="ci-coach">By default, point to buttons or annotate on screen and wait for me to click. Only click or type for me when I explicitly say "do it for me" or "go ahead".</p>
@@ -133,7 +141,7 @@
           </div>
 
           <h3>3. 常用软件与导出目录</h3>
-          <p>把你常用的浏览器、邮箱、表格软件和保存目录提前写清，减少来回确认。按自己的系统把中括号内容替换掉。</p>
+          <p>每个中括号里只保留一个应用或目录。再用<a href="./cross-app-research.html#example">两行表格练习</a>检查 Skydive 打开了哪个表格软件。</p>
           <div class="say">
             <div class="say__bar"><span>默认环境模板</span><button class="copy" type="button" data-copy="ci-apps" hidden>复制</button></div>
             <p class="say__text" id="ci-apps">Use [Apple Mail / Outlook] for email, [Safari / Chrome] for browsing, and [Numbers / Excel / Google Sheets] for spreadsheets. Save exported files to [Desktop/Reports] unless I specify another folder.</p>
@@ -141,7 +149,7 @@
           </div>
 
           <h3>4. 省额度精简工作流</h3>
-          <p>减少冗长的语音寒暄，让它在屏幕用简洁文字反馈，做完直接停下方便你静音。</p>
+          <p>请它简短回复，做完停下来等你检查。麦克风一直开着时，留意<a href="./usage-and-credits.html#counts">哪些时间会计入用量</a>。</p>
           <div class="say">
             <div class="say__bar"><span>省额度模板</span><button class="copy" type="button" data-copy="ci-concise" hidden>复制</button></div>
             <p class="say__text" id="ci-concise">Keep responses brief and prefer short on-screen text over long spoken explanations. Stop promptly once the requested step is done so I can review.</p>
@@ -175,10 +183,10 @@
 
         <section id="sources" aria-labelledby="sources-h">
           <h2 id="sources-h">来源</h2>
-          <p class="muted">设置入口与官方示例核对于 2026-12-25；四套模板为本站整理建议。</p>
+          <p class="muted">本站于 <time datetime="2026-12-25">2026-12-25</time> 核对了设置路径和 Apple Mail 示例。四套模板由本站编写。</p>
           <ul class="sources">
             <li>
-              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel="noopener" hreflang="en">OpenAI 帮助中心：Using Skydive on your Mac</a>
+              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener" hreflang="en">OpenAI 帮助中心：Using Skydive on Mac and Windows</a>
               <span>Custom instructions 设置方法、Apple Mail 官方示例、Action speed 与 Model speed。</span>
             </li>
             <li>
@@ -203,7 +211,7 @@
       <div>
         <p><strong>Skydive Wiki（非官方）</strong></p>
         <p>本站与 OpenAI 无关联。ChatGPT 和 Skydive 是 OpenAI 的产品名称。内容仅供参考，请以 OpenAI 官方说明为准。</p>
-        <p>事实核对日期：2026-12-25</p>
+        <p>内容更新日期 <time datetime="2026-12-30">2026-12-30</time><br />官方来源核对日期 <time datetime="2026-12-25">2026-12-25</time></p>
         <p class="site-footer__repo">
           <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">本站 GitHub 仓库<span aria-hidden="true">↗</span></a>
           <span>查看源码、反馈问题或参与贡献</span>

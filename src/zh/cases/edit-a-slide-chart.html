@@ -48,7 +48,7 @@
         </ol>
       </nav>
       <h1>用 Skydive 修改幻灯片图表</h1>
-      <p class="case-hero__lead">先让 Skydive 指出“图表类型在哪里改”，你自己动手；或者让它直接改成柱状图，你在旁边看着、随时纠正。</p>
+      <p class="case-hero__lead">打开演示文稿副本，选中可编辑的图表，让 Skydive 改成柱状图并移动图例。保存前，和原图逐项对照数字。</p>
       <div class="case-hero__tags">
         <span class="tag tag--verified">指令取自官方示例</span>
         <span class="tag tag--untested">本站待实测</span>
@@ -56,9 +56,9 @@
       </div>
       <dl class="case-meta">
         <div><dt>任务类别</dt><dd>文档与演示</dd></div>
-        <div><dt>风险</dt><dd>较低：不发送、不删除</dd></div>
+        <div><dt>风险</dt><dd>会修改当前打开的文件</dd></div>
         <div><dt>用时</dt><dd>待实测</dd></div>
-        <div><dt>内容更新日期</dt><dd><time datetime="2026-12-29">2026-12-29</time></dd></div>
+        <div><dt>内容更新日期</dt><dd><time datetime="2026-12-30">2026-12-30</time></dd></div>
       </dl>
     </div>
 
@@ -97,7 +97,7 @@
         </div>
         <figcaption>
           <span class="tag tag--illus">示意</span>
-          <p id="scene-cap">示意动画，不是 Skydive 实录，界面为简化绘制。四个片段依次对应下文第 2、3、4、6 步。真实录屏待实测后替换，并注明录制日期、应用版本和 macOS 版本。</p>
+          <p id="scene-cap">示意动画依次对应下文第 2、3、4、6 步。本站尚未在真机上录制这段操作。</p>
           <button class="scene__toggle" type="button" hidden>
             <svg viewBox="0 0 12 12" aria-hidden="true"></svg><span>暂停示意动画</span>
           </button>
@@ -109,7 +109,8 @@
       <aside class="case-toc" aria-label="本页目录">
         <h2>本页目录</h2>
         <ol>
-          <li><a href="#task">任务</a></li>
+          <li><a href="#answer">怎样改图表和图例？</a></li>
+          <li><a href="#task">判断图表能否编辑</a></li>
           <li><a href="#fit">适用场景</a></li>
           <li><a href="#before">开始前</a></li>
           <li><a href="#steps">步骤</a></li>
@@ -121,7 +122,8 @@
         <details>
           <summary>本页目录</summary>
           <ol>
-            <li><a href="#task">任务</a></li>
+            <li><a href="#answer">怎样改图表和图例？</a></li>
+            <li><a href="#task">判断图表能否编辑</a></li>
             <li><a href="#fit">适用场景</a></li>
             <li><a href="#before">开始前</a></li>
             <li><a href="#steps">步骤</a></li>
@@ -134,12 +136,17 @@
       </aside>
 
       <article class="prose">
+        <section id="answer" aria-labelledby="answer-h">
+          <h2 id="answer-h">怎样用 ChatGPT Skydive 改幻灯片的图表类型和图例？</h2>
+          <p>在演示文稿副本中选中可编辑的图表。让 Skydive 指出修改图表类型的菜单，或让它把图表改成柱状图、将图例移到下方。操作过程中可以随时要求它换个图例位置。最后对照原图核对各系列的名称和数值。本站尚未在演示软件中实测这个示例。</p>
+          <p><a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener" hreflang="en">OpenAI 帮助中心</a>给出了三句英文示例。可直接查看<a href="#step-2">第一句指令</a>或<a href="#step-6">改完后的核对方法</a>。</p>
+        </section>
+
         <section id="task" aria-labelledby="task-h">
-          <h2 id="task-h">任务</h2>
-          <p class="lead">你有一页带可编辑图表的幻灯片，想把折线图换成柱状图，再调整图例的位置。</p>
-          <p>有两种做法。想学会自己改，就让 Skydive 在屏幕上指出该点哪里；想省事，就让它直接改，你在旁边看着，随时纠正。两种做法可以在同一次会话里切换。</p>
+          <h2 id="task-h">这页幻灯片里的图表能直接改吗？</h2>
+          <p>点一下图表，找找有没有“图表类型”或“编辑数据”选项。如果只看到裁剪、缩放等图片工具，先确认插入的是否为截图。遇到截图，先找回原始图表或源数据表，再让 Skydive 改图。</p>
           <div class="callout">
-            <p>本案例的三句指令来自 OpenAI 帮助中心的官方示例（原文为英文）。开始前的布置和检查建议是本站整理的，还没有在真机上录屏验证。</p>
+            <p>即使在演示文稿副本里，也请核对将要修改的文件。以 Google 幻灯片为例，你可以从<a href="https://support.google.com/docs/answer/7009814?hl=zh-Hans" rel="noopener">图表的链接选项</a>进入原始文件。如果意外打开了共享表格，先停止任务。</p>
           </div>
         </section>
 
@@ -178,7 +185,7 @@
             <li>
               <span>已允许屏幕录制。Mac 还需允许辅助功能（或“设备控制与数据访问”）。想用语音再开麦克风。</span>
               <span class="tag tag--verified">官方已核实</span>
-              <small>权限名称随 macOS 版本不同，详见 <a href="../index.html#fact-permissions">需要哪些权限</a>。</small>
+              <small>能看到图表却点不动时，先核对 <a href="./first-launch.html#answer">Mac 和 Windows 的权限设置</a>。</small>
             </li>
             <li>
               <span>先另存一份副本，在副本上操作。</span>
@@ -204,13 +211,13 @@
             <li class="step" id="step-1">
               <h3>打开 Skydive</h3>
               <div class="step__tags"><span class="tag tag--verified">官方已核实</span></div>
-              <p>在 ChatGPT 侧边栏底部、头像旁边选择 Skydive 图标，或按快捷键（Mac 默认 <kbd>Control</kbd> + <kbd>Space</kbd>，Windows 默认 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd>）。它会出现在屏幕顶部中间，可以拖到左上角或右上角。</p>
+              <p>在 ChatGPT 侧边栏底部、头像旁边选择 Skydive 图标，或按快捷键（Mac 默认 <kbd>Control</kbd> + <kbd>Space</kbd>，Windows 默认 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd>）。在 Mac 上，浮窗出现在屏幕顶部中间，可以拖到左上角或右上角。</p>
               <p class="asset-note">在 <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener" hreflang="en">ChatGPT Learn</a> 查看按钮位置，或在 <a href="https://openai.com/index/meet-skydive/" rel="noopener" hreflang="en">Meet Skydive</a> 查看侧边栏截图。</p>
             </li>
             <li class="step" id="step-2">
               <h3>先让它指给你看</h3>
               <div class="step__tags"><span class="tag tag--verified">官方示例</span><span class="tag tag--untested">中文指令待实测</span></div>
-              <p>如果你想自己学会改，先问位置。它可以在屏幕上指出控件，或者用文字说明在哪里。</p>
+              <p>想自己点击按钮，可以先<a href="./show-me-where.html#steps">让 Skydive 指路</a>。它可以在屏幕上指出控件，或者用文字说明在哪里。</p>
               <div class="say">
                 <div class="say__bar"><span>你可以这样说</span><button class="copy" type="button" data-copy="say-2" hidden>复制</button></div>
                 <p class="say__text" id="say-2">图表类型在哪里改？指给我看。</p>
@@ -229,7 +236,7 @@
             </li>
             <li class="step" id="step-4">
               <h3>边做边纠正</h3>
-              <div class="step__tags"><span class="tag tag--verified">官方示例</span></div>
+              <div class="step__tags"><span class="tag tag--verified">官方示例</span><span class="tag tag--untested">中文指令待实测</span></div>
               <p>在它操作时就可以说出或打出新的要求。在 Mac 上按 <kbd>Command</kbd> + <kbd>D</kbd> 可以在语音和打字之间切换。</p>
               <div class="say">
                 <div class="say__bar"><span>你可以这样说</span><button class="copy" type="button" data-copy="say-4" hidden>复制</button></div>
@@ -245,7 +252,8 @@
             <li class="step" id="step-6">
               <h3>自己检查结果</h3>
               <div class="step__tags"><span class="tag tag--advice">本站建议</span><span class="tag tag--untested">撤销效果待实测</span></div>
-              <p>逐项看数据系列、坐标轴、颜色和图例文字。不满意可以继续口头调整，或用该软件的撤销功能（多数 Mac 应用是 <kbd>Command</kbd> + <kbd>Z</kbd>）。一次撤销能否退回它做的全部修改，本站还没有验证。</p>
+              <p>以上面的示意图为例，先看图例里的 2025 和 2026 是否各出现一次。选一个类别，对照原图核对两年的数值，再逐项检查其余数字、坐标轴单位和系列颜色。最后用放映模式看一遍，确认标签没有被截断。</p>
+              <p>如果数字变了，先<a href="#stop">停止任务</a>，对照原件和副本确认差异后再保存。一次撤销能退回多少项修改，本站还没有验证。</p>
             </li>
           </ol>
         </section>
@@ -290,14 +298,14 @@
             <li><strong>它可能先动手。</strong>官方说明 Skydive 可能在你说完之前就开始执行。没想好之前，可以先打字，或者先只问位置。</li>
             <li><strong>确认暂停只针对部分动作。</strong>官方称在发送消息、永久删除文件等动作前，它会请你确认并暂停几秒。这不代表每一步都会停下来等你，改图表的过程中请一直看着屏幕。</li>
             <li><strong>速度受应用影响。</strong>应用加载或渲染慢时，它也只能等待；有些应用本身会限制操作速度。</li>
-            <li><strong>注意用量。</strong>Pro 和 Business Premium 上，Skydive 与 ChatGPT Work、Codex 共用额度。第一次用到 5 小时或每周额度的 50% 时，它会暂停并询问是否继续。<a href="./usage-and-credits.html#promo">假日试用</a>仅在截止前单独计时。</li>
-            <li><strong>数据与保密。</strong>OpenAI 称不保留 Skydive 应用的视频和音频，也不用于训练；但安全检查标记到问题时，可能保留文字记录、屏幕内容的文字摘要和操作记录。处理公司文件前，请先确认你所在组织是否允许（本站建议）。</li>
+            <li><strong>注意用量。</strong>Pro 和 Business Premium 用户的 Skydive 与 ChatGPT Work、Codex 共用额度。首次检测到<a href="./usage-and-credits.html#notices">5 小时或每周额度已用到 50% 或以上</a>时，Skydive 会暂停并询问是否继续。<a href="./usage-and-credits.html#promo">假日试用</a>仅在截止前单独计时。</li>
+            <li><strong>注意保密。</strong>链接的表格可能露出其他行的数据或客户姓名。打开前请先了解 <a href="./safety-and-privacy.html#answer">OpenAI 可能保留的记录</a>，并核对所在组织对屏幕共享的规定。</li>
           </ul>
         </section>
 
         <section id="untested" aria-labelledby="untested-h">
           <h2 id="untested-h">待实测</h2>
-          <p class="muted">下面这些问题本站还没有在真机上验证。实测后会更新本页，并附上录屏、应用版本、macOS 版本和日期。</p>
+          <p class="muted">下面这些问题本站还没有在 Mac 或 Windows 真机上验证。上面的示意动画只展示预期效果。</p>
           <ul class="checklist">
             <li><span>在 Keynote、PowerPoint、Google 幻灯片中，能否识别并修改可编辑图表</span><span class="tag tag--untested">待实测</span></li>
             <li><span>中文语音指令的识别和执行效果（官方示例为英文）</span><span class="tag tag--untested">待实测</span></li>
@@ -309,7 +317,7 @@
 
         <section id="sources" aria-labelledby="sources-h">
           <h2 id="sources-h">来源</h2>
-          <p class="muted">本站于 <time datetime="2026-12-27">2026-12-27</time> 核对了以下官方来源。请以 OpenAI 最新说明为准。</p>
+          <p class="muted">本站于 <time datetime="2026-12-27">2026-12-27</time> 核对了以下 OpenAI 来源。请以 OpenAI 最新说明为准。</p>
           <ul class="sources">
             <li>
               <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener" hreflang="en">OpenAI 帮助中心：Using Skydive on Mac and Windows</a>
@@ -317,7 +325,7 @@
             </li>
             <li>
               <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener" hreflang="en">ChatGPT Learn：Skydive</a>
-              <span>打断与引导、设置项（自定义指令、Mouse speed）。</span>
+              <span>Windows 系统要求与快捷键、如何中断任务，以及 Mouse speed 设置。</span>
             </li>
             <li>
               <a href="https://openai.com/index/meet-skydive/" rel="noopener" hreflang="en">OpenAI：Meet Skydive（2026-12-14）</a>
@@ -326,6 +334,10 @@
             <li>
               <a href="https://www.youtube.com/watch?v=suIHOhNhgao" rel="noopener" hreflang="en">OpenAI 官方发布直播（YouTube，23:13）</a>
               <span>OpenAI 发布的真实演示，不是本站录制，也不是本案例的操作过程。</span>
+            </li>
+            <li>
+              <a href="https://support.google.com/docs/answer/7009814?hl=zh-Hans" rel="noopener">Google 文档编辑器帮助 · 打开已链接图表的源文件</a>
+              <span>Google 幻灯片的链接选项单独核对于 <time datetime="2026-12-30">2026-12-30</time>。</span>
             </li>
           </ul>
         </section>
@@ -345,7 +357,7 @@
       <div>
         <p><strong>Skydive Wiki（非官方）</strong></p>
         <p>本站与 OpenAI 无关联。ChatGPT 和 Skydive 是 OpenAI 的产品名称。内容仅供参考，请以 OpenAI 官方说明为准。</p>
-        <p>内容更新日期 <time datetime="2026-12-29">2026-12-29</time><br />官方来源核对日期 <time datetime="2026-12-27">2026-12-27</time></p>
+        <p>内容更新日期 <time datetime="2026-12-30">2026-12-30</time><br />官方来源核对日期 <time datetime="2026-12-27">2026-12-27</time></p>
         <p class="site-footer__repo">
           <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">本站 GitHub 仓库<span aria-hidden="true">↗</span></a>
           <span>查看源码、反馈问题或参与贡献</span>

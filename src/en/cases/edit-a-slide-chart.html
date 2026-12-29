@@ -48,7 +48,7 @@
         </ol>
       </nav>
       <h1>Edit a slide chart with Skydive</h1>
-      <p class="case-hero__lead">Ask Skydive where to change the chart type and do it yourself — or have it switch to a bar chart while you watch and correct it as it goes.</p>
+      <p class="case-hero__lead">Open a copy of your slide and select the editable chart. Ask Skydive to switch it to a bar chart and move the legend. Compare the numbers with the original before saving.</p>
       <div class="case-hero__tags">
         <span class="tag tag--verified">Prompts from OpenAI’s example</span>
         <span class="tag tag--untested">Not yet tested by us</span>
@@ -56,9 +56,9 @@
       </div>
       <dl class="case-meta">
         <div><dt>Task</dt><dd>Docs &amp; slides</dd></div>
-        <div><dt>Risk</dt><dd>Low: nothing sent or deleted</dd></div>
+        <div><dt>Risk</dt><dd>Edits the open file</dd></div>
         <div><dt>Time</dt><dd>Untested</dd></div>
-        <div><dt>Content updated</dt><dd><time datetime="2026-12-29">2026-12-29</time></dd></div>
+        <div><dt>Content updated</dt><dd><time datetime="2026-12-30">2026-12-30</time></dd></div>
       </dl>
     </div>
 
@@ -97,7 +97,7 @@
         </div>
         <figcaption>
           <span class="tag tag--illus">Illustration</span>
-          <p id="scene-cap">An illustration, not a Skydive recording; the interface is simplified. Its four beats match steps 2, 3, 4 and 6 below. A verified recording — with date, app version and macOS version — will replace it after testing.</p>
+          <p id="scene-cap">This illustration shows steps 2, 3, 4 and 6. We haven’t recorded the workflow on a device.</p>
           <button class="scene__toggle" type="button" hidden>
             <svg viewBox="0 0 12 12" aria-hidden="true"></svg><span>Pause illustration</span>
           </button>
@@ -109,7 +109,8 @@
       <aside class="case-toc" aria-label="On this page">
         <h2>On this page</h2>
         <ol>
-          <li><a href="#task">The task</a></li>
+          <li><a href="#answer">How to change a chart</a></li>
+          <li><a href="#task">Check if it’s editable</a></li>
           <li><a href="#fit">When to use it</a></li>
           <li><a href="#before">Before you start</a></li>
           <li><a href="#steps">Steps</a></li>
@@ -121,7 +122,8 @@
         <details>
           <summary>On this page</summary>
           <ol>
-            <li><a href="#task">The task</a></li>
+            <li><a href="#answer">How to change a chart</a></li>
+            <li><a href="#task">Check if it’s editable</a></li>
             <li><a href="#fit">When to use it</a></li>
             <li><a href="#before">Before you start</a></li>
             <li><a href="#steps">Steps</a></li>
@@ -134,12 +136,17 @@
       </aside>
 
       <article class="prose">
+        <section id="answer" aria-labelledby="answer-h">
+          <h2 id="answer-h">How do I change a slide chart with ChatGPT Skydive?</h2>
+          <p>In a copy of the presentation, select an editable chart. Ask Skydive to show you the chart type control or change the chart to bars and place the legend below it. You can request a different legend position as it works. Compare the series labels and values with the original. We haven’t tested this example in a slide app.</p>
+          <p>The <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener">OpenAI Help Center</a> gives three sample prompts. Jump to <a href="#step-2">the first prompt</a> or <a href="#step-6">the final checks</a>.</p>
+        </section>
+
         <section id="task" aria-labelledby="task-h">
-          <h2 id="task-h">The task</h2>
-          <p class="lead">You have a slide with an editable chart. You want to turn the line chart into a bar chart and move the legend.</p>
-          <p>There are two ways to go. To learn it yourself, ask Skydive to point to the right control. To save time, let it make the change while you watch and correct it. You can switch between the two in the same session.</p>
+          <h2 id="task-h">Can you edit the chart on this slide?</h2>
+          <p>Click the chart once. Look for a chart type menu or an option to edit the data. If you only see picture controls such as crop or resize, check whether the slide contains a screenshot. Find the original chart or source spreadsheet before asking for a chart edit.</p>
           <div class="callout">
-            <p>The three prompts in this case are OpenAI’s own example from its Help Center. The setup and review advice is ours and hasn’t been recorded on a real Mac yet.</p>
+            <p>Check which file you’re about to edit, even in a copy of the deck. In Google Slides, <a href="https://support.google.com/docs/answer/7009814?hl=en" rel="noopener">Open source on a linked chart</a> takes you to the original file. Stop if a shared spreadsheet opens unexpectedly.</p>
           </div>
         </section>
 
@@ -178,7 +185,7 @@
             <li>
               <span>Allow screen recording. On Mac, also allow Accessibility (or Device Control and Data Access). Turn on the microphone only if you want to talk.</span>
               <span class="tag tag--verified">Verified</span>
-              <small>Names vary by macOS version. See <a href="../index.html#fact-permissions">Permissions it needs</a>.</small>
+              <small>See the <a href="./first-launch.html#answer">Mac and Windows permission checks</a> if Skydive can see the chart but can’t click it.</small>
             </li>
             <li>
               <span>Save a copy of the file and work on the copy.</span>
@@ -204,13 +211,13 @@
             <li class="step" id="step-1">
               <h3>Open Skydive</h3>
               <div class="step__tags"><span class="tag tag--verified">Verified</span></div>
-              <p>Select the Skydive icon next to your profile at the bottom of the ChatGPT sidebar, or press your shortcut (<kbd>Control</kbd> + <kbd>Space</kbd> on Mac; <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd> on Windows). It opens at the top center of your screen; you can drag it to either top corner.</p>
+              <p>Select Skydive next to your profile at the bottom of the ChatGPT sidebar. The default shortcut is <kbd>Control</kbd> + <kbd>Space</kbd> on Mac and <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd> on Windows. On Mac, you can drag the window from the top center to either top corner.</p>
               <p class="asset-note">See the button in <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener">ChatGPT Learn</a> or view the sidebar screenshot in <a href="https://openai.com/index/meet-skydive/" rel="noopener">Meet Skydive</a>.</p>
             </li>
             <li class="step" id="step-2">
               <h3>Ask it to show you where</h3>
               <div class="step__tags"><span class="tag tag--verified">OpenAI example</span></div>
-              <p>If you want to learn to do it yourself, ask where first. It can point to the control on screen or explain where it is in a text reply.</p>
+              <p>If you want to click the control yourself, <a href="./show-me-where.html#steps">ask for directions</a>. Skydive can point to it on screen or explain where to find it in a text reply.</p>
               <div class="say">
                 <div class="say__bar"><span>Say or type</span><button class="copy" type="button" data-copy="say-2" hidden>Copy</button></div>
                 <p class="say__text" id="say-2">Can you show me where to change the chart type?</p>
@@ -242,7 +249,8 @@
             <li class="step" id="step-6">
               <h3>Check the result yourself</h3>
               <div class="step__tags"><span class="tag tag--advice">Our advice</span><span class="tag tag--untested">Undo untested</span></div>
-              <p>Go through the data series, axes, colors and legend labels. If something’s off, keep steering, or use the app’s Undo (<kbd>Command</kbd> + <kbd>Z</kbd> in most Mac apps). We haven’t checked whether a single Undo reverses everything it changed.</p>
+              <p>For the illustrated slide, check that 2025 and 2026 each appear once in the legend. Pick one category and compare both years’ values with the original. Check the remaining values, axis units and series colors, then view the slide at presentation size to catch clipped labels.</p>
+              <p>If the figures changed, select <a href="#stop">Stop</a> and compare the copy with the original before saving. We haven’t verified how many changes a single Undo reverses.</p>
             </li>
           </ol>
         </section>
@@ -287,14 +295,14 @@
             <li><strong>It may act early.</strong> OpenAI notes Skydive can start working before you finish speaking. If you’re still deciding, type instead, or only ask where things are.</li>
             <li><strong>The review pause covers certain actions.</strong> OpenAI says it asks for review and pauses for a few seconds before actions like sending a message or permanently deleting files. That doesn’t mean it stops before every step, so keep watching while it edits.</li>
             <li><strong>Apps set the pace.</strong> If an app is slow to load or render, Skydive has to wait too, and some apps limit how fast they can be operated.</li>
-            <li><strong>Watch your usage.</strong> On Pro and Business Premium, Skydive shares usage with ChatGPT Work and Codex. It pauses the first time you reach 50% of your 5-hour or weekly allowance. The <a href="./usage-and-credits.html#promo">holiday trial</a> has a separate limit only before its published cutoff.</li>
-            <li><strong>Data and confidentiality.</strong> OpenAI says Skydive app video and audio aren’t retained or used for training; if safety checks flag a concern, a transcript, a text summary of the screen and a record of actions may be kept. Check your organization’s policy before using it on work files (our advice).</li>
+            <li><strong>Watch your usage.</strong> On Pro and Business Premium, Skydive shares usage with ChatGPT Work and Codex. It pauses when it first detects that you’ve used <a href="./usage-and-credits.html#notices">at least 50% of a 5-hour or weekly allowance</a>. The <a href="./usage-and-credits.html#promo">holiday trial</a> has a separate limit only before its published cutoff.</li>
+            <li><strong>Check for confidential data.</strong> A linked spreadsheet may reveal other rows or customer names. Before opening it, review <a href="./safety-and-privacy.html#answer">what OpenAI may retain</a> and your organization’s rules for sharing screens.</li>
           </ul>
         </section>
 
         <section id="untested" aria-labelledby="untested-h">
           <h2 id="untested-h">Not yet tested</h2>
-          <p class="muted">We haven’t verified these on a real Mac. Once tested, this page will be updated with a recording, app and macOS versions, and the date.</p>
+          <p class="muted">We haven’t verified these on a Mac or Windows PC. The illustration above shows the intended result.</p>
           <ul class="checklist">
             <li><span>Whether it recognizes and edits charts in Keynote, PowerPoint and Google Slides</span><span class="tag tag--untested">Untested</span></li>
             <li><span>How well non-English voice prompts work (OpenAI’s example is in English)</span><span class="tag tag--untested">Untested</span></li>
@@ -306,7 +314,7 @@
 
         <section id="sources" aria-labelledby="sources-h">
           <h2 id="sources-h">Sources</h2>
-          <p class="muted">We checked the official sources on <time datetime="2026-12-27">2026-12-27</time>. See OpenAI’s documentation for the latest details.</p>
+          <p class="muted">We checked the OpenAI sources on <time datetime="2026-12-27">2026-12-27</time>. See OpenAI’s documentation for the latest details.</p>
           <ul class="sources">
             <li>
               <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener">OpenAI Help Center: Using Skydive on Mac and Windows</a>
@@ -314,7 +322,7 @@
             </li>
             <li>
               <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener">ChatGPT Learn: Skydive</a>
-              <span>Interrupting and steering; settings (custom instructions, Mouse speed).</span>
+              <span>Windows requirements and shortcuts, interrupting a task, and the Mouse speed setting.</span>
             </li>
             <li>
               <a href="https://openai.com/index/meet-skydive/" rel="noopener">OpenAI: Meet Skydive (2026-12-14)</a>
@@ -323,6 +331,10 @@
             <li>
               <a href="https://www.youtube.com/watch?v=suIHOhNhgao" rel="noopener">OpenAI launch livestream (YouTube, 23:13)</a>
               <span>A real demo published by OpenAI — not recorded by us, and not a recording of this case.</span>
+            </li>
+            <li>
+              <a href="https://support.google.com/docs/answer/7009814?hl=en" rel="noopener">Google Docs Editors Help — Open a linked chart’s source</a>
+              <span>Google Slides link options checked on <time datetime="2026-12-30">2026-12-30</time>.</span>
             </li>
           </ul>
         </section>
@@ -342,7 +354,7 @@
       <div>
         <p><strong>Skydive Wiki (unofficial)</strong></p>
         <p>Not affiliated with OpenAI. ChatGPT and Skydive are OpenAI product names. For reference only — OpenAI’s documentation is the authority.</p>
-        <p>Content updated <time datetime="2026-12-29">2026-12-29</time><br />Official sources checked <time datetime="2026-12-27">2026-12-27</time></p>
+        <p>Content updated <time datetime="2026-12-30">2026-12-30</time><br />Official sources checked <time datetime="2026-12-27">2026-12-27</time></p>
         <p class="site-footer__repo">
           <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">Skydive Wiki on GitHub<span aria-hidden="true">↗</span></a>
           <span>View source, report issues or contribute.</span>

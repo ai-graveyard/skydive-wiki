@@ -82,3 +82,19 @@ test("usage durations and percentages stay distinct from plan and version number
     assert.ok(search(lang, query)[0]?.endsWith(target), query);
   }
 });
+
+test("both indexes route download, documentation and usage questions to their own sections", () => {
+  for (const lang of ["en", "zh"]) {
+    for (const [target, queries] of [
+      ["#official-docs", ["skydive docs", "documentation", "官方文档"]],
+      ["./cases/first-launch.html#download-mac", ["skydive for mac download", "download",
+        "Windows install", "下载", "安装"]],
+      ["./cases/usage-and-credits.html#answer", ["openai chatgpt skydive usage limits", "usage limits",
+        ...(lang === "zh" ? ["使用上限", "用量限制", "额度什么时候重置"] : [])]],
+      ["./cases/usage-and-credits.html#credits", ["计费", "billing", "skydive price", "pricing", "Skydive 价格", "Skydive多少钱"]],
+      ["./cases/cross-app-research.html#example", ["报价练习", "price quotes"]]
+    ]) {
+      for (const q of queries) assert.equal(search(lang, q)[0], target, lang + " " + q);
+    }
+  }
+});

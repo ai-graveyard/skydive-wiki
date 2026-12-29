@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ChatGPT Skydive Permissions on Mac and Windows | Skydive Wiki</title>
-  <meta name="description" content="Set up Skydive on Mac or Windows. Check screen recording, Mac control access and optional microphone permissions if it can’t see, click or hear you." />
+  <title>Download ChatGPT and Set Up Skydive on Mac or Windows | Skydive Wiki</title>
+  <meta name="description" content="Download ChatGPT for Mac or Windows, find Skydive and check screen recording, Mac control access and microphone permissions if it can’t see, click or hear you." />
   <link rel="alternate" hreflang="en" href="./first-launch.html" />
   <link rel="alternate" hreflang="zh-CN" href="../../zh/cases/first-launch.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Skydive Wiki" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="ChatGPT Skydive setup and permissions on Mac and Windows" />
-  <meta property="og:description" content="Match a missing screen, click or voice response to the right permission. Includes shortcuts and stop controls." />
+  <meta property="og:title" content="Download ChatGPT and set up Skydive on Mac or Windows" />
+  <meta property="og:description" content="Find the official desktop download, check compatibility and fix missing screen, click or voice access." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="stylesheet" href="../../assets/site.css" />
 </head>
@@ -48,7 +48,7 @@
         </ol>
       </nav>
       <h1>Skydive setup and permissions</h1>
-      <p class="case-hero__lead">Start with the symptom. If you prefer to type, you can skip microphone access on both Mac and Windows.</p>
+      <p class="case-hero__lead">Skydive opens inside the ChatGPT desktop app. Start with the <a href="#download-mac">official download and installation steps</a> or check the permissions below.</p>
       <div class="case-hero__tags">
         <span class="tag tag--verified">Checked against OpenAI docs</span>
         <span class="tag tag--untested">Not yet tested by us</span>
@@ -57,7 +57,7 @@
         <div><dt>Task</dt><dd>Get set up</dd></div>
         <div><dt>Platforms</dt><dd>Mac &amp; Windows</dd></div>
         <div><dt>Time</dt><dd>Untested</dd></div>
-        <div><dt>Content updated</dt><dd><time datetime="2026-12-29">2026-12-29</time></dd></div>
+        <div><dt>Content updated</dt><dd><time datetime="2026-12-30">2026-12-30</time></dd></div>
       </dl>
     </div>
 
@@ -66,6 +66,7 @@
         <h2>On this page</h2>
         <ol>
           <li><a href="#answer">Which permission?</a></li>
+          <li><a href="#download-mac">Download &amp; install</a></li>
           <li><a href="#before">Before you start</a></li>
           <li><a href="#steps">Mac setup steps</a></li>
           <li><a href="#windows">Windows setup &amp; controls</a></li>
@@ -78,6 +79,7 @@
           <summary>On this page</summary>
           <ol>
             <li><a href="#answer">Which permission?</a></li>
+            <li><a href="#download-mac">Download &amp; install</a></li>
             <li><a href="#before">Before you start</a></li>
             <li><a href="#steps">Mac setup steps</a></li>
             <li><a href="#windows">Windows setup &amp; controls</a></li>
@@ -102,11 +104,26 @@
           <p class="muted">See <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener">OpenAI’s setup instructions</a> and the <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener">interactive preview on ChatGPT Learn</a>.</p>
         </section>
 
+        <section id="download-mac" aria-labelledby="download-mac-h">
+          <h2 id="download-mac-h">Where do I download Skydive for Mac or Windows?</h2>
+          <p>Use <a href="https://chatgpt.com/download/" rel="noopener">OpenAI’s official ChatGPT download page</a>. Skydive comes with the desktop app, so you don’t need a separate Skydive installer.</p>
+          <h3>Install ChatGPT on a Mac</h3>
+          <ol>
+            <li>Open the Apple menu and choose <strong>About This Mac</strong>. Check the macOS version and the chip or processor. The ChatGPT app runs on macOS 14 or later. <strong>Skydive requires macOS 26 or later.</strong></li>
+            <li>Download ChatGPT for macOS, run the installer, then open <strong>ChatGPT</strong> and sign in. If ChatGPT Classic is also installed, choose ChatGPT.</li>
+            <li>On an Apple silicon Mac (M1 or later), select ChatGPT in Finder and choose <strong>File › Get Info</strong>. If Kind says <strong>Application (Intel)</strong>, download and install the native version on the same Mac. For Macs with an Intel processor, OpenAI lists <time datetime="2027-01-15">January 15, 2027</time> as the end of official desktop app support.</li>
+          </ol>
+          <h3>Install ChatGPT on Windows</h3>
+          <p>Choose Windows on the same download page, install ChatGPT and sign in. Skydive requires Windows 10 version 2004 (build 19041) or later, including Windows 11. If you installed ChatGPT through the Microsoft Store, check for updates there.</p>
+          <p>Once you’re signed in, look beside your profile at the bottom of the sidebar. Select Skydive to start <a href="#steps">Mac setup</a> or <a href="#windows">Windows setup</a>. A compatible computer alone doesn’t guarantee access. If the button is missing, check <a href="./missing-from-sidebar.html#step-2">your plan, region and workspace</a>.</p>
+          <p class="muted">Download and Mac processor guidance checked separately on <time datetime="2026-12-30">2026-12-30</time>. See <a href="#sources">sources</a>.</p>
+        </section>
+
         <section id="before" aria-labelledby="before-h">
           <h2 id="before-h">Before you start</h2>
           <ul class="checklist">
             <li>
-              <span>Check for macOS 26 or later, Windows 10 version 2004 (build 19041) or later, or Windows 11. Use an eligible Pro account or Business Premium seat. Eligible Plus / Business Standard trial access applies only before Jan 2, 2027, 18:00 UTC; see the <a href="./usage-and-credits.html#promo">dated trial terms</a>.</span>
+              <span>Use an eligible Pro account or Business Premium seat. Eligible Plus and Business Standard users can try Skydive only before Jan 2, 2027, 18:00 UTC under the <a href="./usage-and-credits.html#promo">holiday trial terms</a>.</span>
               <span class="tag tag--verified">Verified</span>
               <small>See <a href="../index.html#fact-access">Who can use it</a> on the home page.</small>
             </li>
@@ -115,7 +132,7 @@
               <span class="tag tag--verified">Verified</span>
             </li>
             <li>
-              <span>If you only plan to type, you don’t need to grant microphone access.</span>
+              <span>If you only plan to type, you can skip microphone access. See <a href="./safety-and-privacy.html#data">what happens to screen and audio data</a> before sharing.</span>
               <span class="tag tag--verified">Verified</span>
             </li>
           </ul>
@@ -267,7 +284,7 @@
             <li><i class="is-unknown"></i>Not spelled out by OpenAI, not tested by us</li>
           </ul>
           <div class="callout">
-            <p><strong>Background listening counts toward your usage.</strong> Mute or quit when you’re not using it — selecting X only minimizes, and it may still be listening. See <a href="./usage-and-credits.html">Usage, limits and credits</a>.</p>
+            <p><strong>Background listening counts toward your usage.</strong> Mute or quit when you’re not using it. Selecting X only minimizes the app, and it may still be listening. Check <a href="./usage-and-credits.html#hours">weekly hours by plan</a>.</p>
           </div>
           <div class="callout callout--soft">
             <p>The official sources differ on one point: the Help Center says pressing the shortcut again minimizes Skydive, while “Meet Skydive” says the same shortcut stops and exits it. We haven’t tested this; trust what your app actually does.</p>
@@ -279,11 +296,12 @@
           <p class="muted">The Help Center refers to Skydive settings in the ChatGPT app; ChatGPT Learn gives the location as Settings › Integrations › Skydive.</p>
           <ul>
             <li><strong>Shortcut.</strong> In ChatGPT, go to Settings › Keyboard shortcuts and, under Skydive, choose a new shortcut for Open Skydive.<span class="tag tag--verified">Verified</span></li>
-            <li><strong>Custom instructions.</strong> Select Edit next to Custom instructions to tell it how you like to work. OpenAI’s example: if you prefer Apple Mail to Gmail, enter “Use Apple Mail for email.” See our <a href="./custom-instructions.html">Custom instructions &amp; workflow templates</a> for copyable presets.<span class="tag tag--verified">Verified</span></li>
+            <li><strong>Custom instructions.</strong> Select Edit next to Custom instructions to tell Skydive which apps you prefer. For example, you can ask it to use Apple Mail for email. See our <a href="./custom-instructions.html#templates">four instruction templates</a>.<span class="tag tag--verified">Verified</span></li>
             <li><strong>Action speed.</strong> How quickly it clicks and types. The Help Center calls it Action speed, with Deliberate, Balanced (default) and Fast; ChatGPT Learn calls it Mouse speed. Slowing it down at first makes each step easier to follow (our advice).<span class="tag tag--verified">Verified</span></li>
             <li><strong>Model speed.</strong> Everyone starts on Default; only Pro 500 can switch to Fastest, which uses your allowance faster. ChatGPT Learn says changes apply the next time you stop Skydive. Changing Action speed doesn’t change Model speed.<span class="tag tag--verified">Verified</span></li>
           </ul>
           <p class="muted">The settings illustration on ChatGPT Learn also shows Keep focus in Skydive (keep typing to Skydive while it controls your apps) and Reset Skydive’s memory. The Help Center doesn’t describe them further.</p>
+          <p>Want to make the first click yourself? Try <a href="./show-me-where.html#steps">asking Skydive to point out the dark mode switch</a>.</p>
         </section>
 
         <section id="untested" aria-labelledby="untested-h">
@@ -298,8 +316,12 @@
 
         <section id="sources" aria-labelledby="sources-h">
           <h2 id="sources-h">Sources</h2>
-          <p class="muted">We checked the official sources on <time datetime="2026-12-27">2026-12-27</time>. See OpenAI’s documentation for the latest details.</p>
+          <p class="muted">We checked the Skydive setup instructions on <time datetime="2026-12-27">2026-12-27</time>. The <a href="#download-mac">download section</a> has its own review date.</p>
           <ul class="sources">
+            <li>
+              <a href="https://chatgpt.com/download/" rel="noopener">Download ChatGPT for desktop</a>
+              <span>See OpenAI’s guides to <a href="https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app" rel="noopener">switching from ChatGPT Classic</a>, <a href="https://help.openai.com/en/articles/9275200-downloading-the-chatgpt-macos-app" rel="noopener">Mac requirements</a> and <a href="https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex" rel="noopener">checking the installed app on Apple silicon</a>.</span>
+            </li>
             <li>
               <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener">OpenAI Help Center: Using Skydive on Mac and Windows</a>
               <span>Update instructions for Mac and Windows, setup steps, permissions, shortcut, Command + D, mute, Stop and Esc, X and Quit, Send Feedback, custom instructions, Action speed, Model speed.</span>
@@ -330,7 +352,7 @@
       <div>
         <p><strong>Skydive Wiki (unofficial)</strong></p>
         <p>Not affiliated with OpenAI. ChatGPT and Skydive are OpenAI product names. For reference only — OpenAI’s documentation is the authority.</p>
-        <p>Content updated <time datetime="2026-12-29">2026-12-29</time><br />Official sources checked <time datetime="2026-12-27">2026-12-27</time></p>
+        <p>Content updated <time datetime="2026-12-30">2026-12-30</time><br />Official sources checked <time datetime="2026-12-27">2026-12-27</time></p>
         <p class="site-footer__repo">
           <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">Skydive Wiki on GitHub<span aria-hidden="true">↗</span></a>
           <span>View source, report issues or contribute.</span>

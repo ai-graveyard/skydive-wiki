@@ -56,17 +56,19 @@ class SiteTest(unittest.TestCase):
     def test_answers_match_visible_content_and_sources(self):
         mirror = (self.out / "llms-full.txt").read_text(encoding="utf-8")
         for lang in ("en", "zh"):
-            for slug in ("cases/first-launch", "cases/missing-from-sidebar",
-                         "cases/usage-and-credits", "open-source-alternatives"):
+            for slug in ("cases/edit-a-slide-chart", "open-source-alternatives",
+                         *(f"cases/{name}" for name in build.GUIDES)):
                 path = f"/{lang}/{slug}"
                 with self.subTest(path=path):
                     page = self.pages[path]
                     blocks = [json.loads(raw) for raw in re.findall(
                         r'<script type="application/ld\+json">(.*?)</script>', page, re.S)]
                     article = next(obj for obj in blocks if obj["@type"] == "TechArticle")
+                    self.assertEqual(page.count('<section id="answer"'), 1)
                     answer = page.split('<section id="answer"', 1)[1].split("</section>", 1)[0]
                     paragraph = re.search(r'<p\b[^>]*>(.*?)</p>', answer, re.S)[1]
-                    self.assertEqual(article["abstract"], unescape(re.sub(r"<[^>]+>", "", paragraph)))
+                    self.assertTrue(article["abstract"].strip())
+                    self.assertEqual(article["abstract"], unescape(re.sub(r"<[^>]+>", "", paragraph)).strip())
                     self.assertIn(f"<{build.ORIGIN}{path}#answer>", mirror)
                     sources = page.split('<section id="sources"', 1)[1].split("</section>", 1)[0]
                     self.assertTrue(article["citation"])
@@ -93,6 +95,38 @@ class SiteTest(unittest.TestCase):
             for term in ("Pro", "Business", "Premium", "Standard"):
                 self.assertIn(term, steps[1]["text"])
             self.assertNotIn(steps[2]["name"], steps[1]["text"])
+
+    def test_official_directory_and_reference_sections(self):
+        index = (self.out / "llms.txt").read_text(encoding="utf-8")
+        mirror = (self.out / "llms-full.txt").read_text(encoding="utf-8")
+        for home, prefix in (("/", "/en/cases/"), ("/zh/", "/zh/cases/")):
+            docs = self.pages[home].split('id="official-docs"', 1)[1].split("</nav>", 1)[0]
+            launch = self.pages[prefix + "first-launch"]
+            usage = self.pages[prefix + "usage-and-credits"]
+            for html in (docs, launch.split('<section id="download-mac"', 1)[1].split("</section>", 1)[0]):
+                self.assertIn('href="https://chatgpt.com/download/"', html)
+            for source in ("learn.chatgpt.com/docs/features/skydive", "20001745-", "12642688-", "20001753-"):
+                self.assertIn(source, docs)
+            for page in (docs, launch, self.pages[prefix + "missing-from-sidebar"]):
+                self.assertIn(f'href="{prefix}usage-and-credits#hours"', page)
+            for ref in (home + "#official-docs", prefix + "first-launch#download-mac",
+                        prefix + "usage-and-credits#hours", prefix + "cross-app-research#example"):
+                self.assertIn(f"({build.ORIGIN}{ref})", index)
+                self.assertIn(f"<{build.ORIGIN}{ref}>", mirror)
+            answer = usage.split('<section id="answer"', 1)[1].split("</section>", 1)[0]
+            for term in ("Pro 100", "Pro 200", "Pro 500", "Business Premium", "Settings", "Usage",
+                         'href="#hours"', 'href="#promo"', 'href="#notices"', 'href="#credits"'):
+                self.assertIn(term, answer)
+
+    def test_article_contents_match_sections_on_desktop_and_mobile(self):
+        for route, page in self.pages.items():
+            if route.endswith("/"):
+                continue
+            with self.subTest(route=route):
+                toc = page.split('<aside class="case-toc"', 1)[1].split("</aside>", 1)[0]
+                sections = re.findall(r'<section id="([^"]+)"', page.split('<article class="prose">', 1)[1])
+                self.assertEqual(sections[0], "answer")
+                self.assertEqual(re.findall(r'href="#([^"]+)"', toc), sections * 2)
 
     def test_translation_links_and_fragment_targets(self):
         for src, versions in build.VERSIONS.items():
@@ -196,14 +230,17 @@ class SiteTest(unittest.TestCase):
         for lang, updated_label, checked_label in (
                 ("en", "Content updated", "Official sources checked"),
                 ("zh", "内容更新日期", "官方来源核对日期")):
-            for slug in ("index", "cases/edit-a-slide-chart", "cases/first-launch",
-                         "cases/missing-from-sidebar", "cases/usage-and-credits"):
+            for slug, checked in (
+                    ("index", "2026-12-30"), ("cases/usage-and-credits", "2026-12-30"),
+                    ("cases/edit-a-slide-chart", "2026-12-27"), ("cases/first-launch", "2026-12-27"),
+                    ("cases/missing-from-sidebar", "2026-12-27"), ("cases/show-me-where", "2026-12-16"),
+                    ("cases/safety-and-privacy", "2026-12-30"), ("cases/custom-instructions", "2026-12-25"),
+                    ("cases/cross-app-research", "2026-12-25")):
                 src = f"{lang}/{slug}.html"
                 path = build.clean_path(src)
                 with self.subTest(path=path):
                     page = self.pages[path]
                     updated = build.LASTMOD[src]
-                    checked = "2026-12-27"  # Last review of these sources, independent of edits.
                     update_time = f'<time datetime="{updated}">{updated}</time>'
                     check_time = f'<time datetime="{checked}">{checked}</time>'
                     footer = page.split('<footer class="site-footer">')[1].split('</footer>')[0]
@@ -221,7 +258,7 @@ class SiteTest(unittest.TestCase):
                     self.assertIn(f"{review_prefix} {checked}", entry)
 
     def test_editorial_date_mismatches_are_rejected(self):
-        src = "en/cases/usage-and-credits.html"
+        src = "en/cases/first-launch.html"
         page = self.pages[build.clean_path(src)]
         footer = page.partition('<footer class="site-footer">')[2].partition("</footer>")[0]
         self.assertEqual(build.validate_page_dates(src, page, footer), [])
@@ -274,7 +311,8 @@ class SiteTest(unittest.TestCase):
                 build_index(bad)
 
     def test_old_tabs_keep_pre_ranking_assets(self):
-        for name in ("site.36918c24.js", "search-en.f0059968.json", "search-zh.3075ce9e.json"):
+        for name in ("site.36918c24.js", "search-en.f0059968.json", "search-zh.3075ce9e.json",
+                     "search-en.762381a0.json", "search-zh.619bc19e.json"):
             with self.subTest(name=name):
                 self.assertEqual((self.out / "assets" / name).read_bytes(),
                                  (build.SRC / "assets/retained" / name).read_bytes())

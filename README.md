@@ -49,7 +49,11 @@ The build generates `dist/`. You don’t need to commit or deploy it for these c
 
 `src/assets/retained/` holds four original files from the build of `2d4d662`, verified against two production snapshots, plus the English and Chinese search indexes served by skydive.wiki on 2026-12-27 before the bilingual guide update. It also includes both search indexes from local builds of `1fb8da1` and `a75304f`, and the script from `a75304f`. Older tabs may still request those URLs, especially when opening search for the first time. The build copies only files pinned by full SHA-256 in `RETAINED_ASSETS` to their original paths under `dist/assets/`. Keep the bytes unchanged. A conflict stops the build before it replaces `dist/`.
 
-Run `python3 -B -m unittest scripts.test_retained_assets` to check retention. For later releases, verify and pin any additional assets that older pages need. Retaining files cannot invalidate a 404 already cached in a browser or change the files available in an earlier deployment.
+The two indexes from `be85d81` are also pinned for tabs opened before the download and documentation links were added. Run `python3 -B -m unittest scripts.test_retained_assets` to check retention. For later releases, verify and pin any additional assets that older pages need. Retaining files cannot invalidate a 404 already cached in a browser or change the files available in an earlier deployment.
+
+### Bilingual articles
+
+Keep the first paragraph of each article’s `#answer` readable on its own. The build uses it for `TechArticle.abstract`, reads citations from `ul.sources` and links the answer in `llms-full.txt`. Keep the desktop and mobile contents lists in sync. The home pages link to OpenAI resources at `#official-docs`, installation at `first-launch#download-mac` and the weekly estimates at `usage-and-credits#hours`. Keep those anchors stable in both languages.
 
 ## AEO Monitor
 
