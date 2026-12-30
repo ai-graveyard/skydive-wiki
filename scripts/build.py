@@ -103,6 +103,10 @@ FINGERPRINTED_ASSETS = [
 
 # Old tabs still request these exact paths. Never point new HTML at them.
 RETAINED_ASSETS = {
+    # Verified against the deployed build of 83a7924 on 2026-12-30.
+    "site.21b7888f.js": "21b7888fc671c333ddc2ed6627a84548138c3abfdcd39f2898555663a3f1b30e",
+    "search-en.d6e78dc1.json": "d6e78dc1c0d1995196edeb1b79f816946a5eaec8d228efb17f3f05b699f6bd95",
+    "search-zh.85b5bcdb.json": "85b5bcdb4c9e92c9a20a82d1c83a6590adc8b8e5f2fe5d1e5c4b2be0f7402ce2",
     # Rebuilt from 2d4d662 and checked against two production snapshots.
     "site.d17a41f1.css": "d17a41f145006ce23227a8f6f442ec9f2a422d0045e2474f98de5e4e151667bc",
     "site.cf719e9c.js": "cf719e9cb58b4951bdc783f29c143dcac75cd9f4fb93a9d3690a9a57b6d1c4ff",
@@ -152,6 +156,10 @@ REDIRECTS = [
     ("/en", "/", 301),
     ("/en/index.html", "/", 301),
     ("/index.html", "/", 301),
+    ("/en/usage-and-credits", "/en/cases/usage-and-credits", 301),
+    ("/en/usage-and-credits/", "/en/cases/usage-and-credits", 301),
+    ("/zh/usage-and-credits", "/zh/cases/usage-and-credits", 301),
+    ("/zh/usage-and-credits/", "/zh/cases/usage-and-credits", 301),
 ]
 
 ABOUT_SKYDIVE = {

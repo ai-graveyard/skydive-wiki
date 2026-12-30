@@ -286,6 +286,7 @@
       /(?:\b(?:control|ctrl)|⌃)\s*(?:\+\s*)?(?:(shift|⇧)\s*(?:\+\s*)?)?(?:space(?:bar)?\b|空格键?)/g,
       function (_, shift) { return shift ? " ctrl shift space " : " control space "; }
     );
+    words = words.replace(/(?:\b(?:cmd|command)|⌘)\s*\+?\s*d\b/g, " command d ");
     // Drop question words before splitting Chinese phrases into overlapping pairs.
     // Otherwise “什么时候” can outweigh the actual subject, e.g. “试用”.
     words = words.replace(/(?:怎么|如何)([开停关])(?=$|[^\u4e00-\u9fff])/g, function (_, verb) {
@@ -375,7 +376,11 @@
     var alternatives = hit.terms
       .filter(Boolean)
       .sort(function (a, b) { return b.length - a.length; })
-      .map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+      .map(function (t) {
+        // A single key should not highlight letters inside unrelated words.
+        if (/^[a-z0-9]$/.test(t)) return "\\b" + t + "\\b";
+        return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      });
     var pattern = alternatives.length ? new RegExp("(" + alternatives.join("|") + ")", "gi") : null;
     box.hidden = false;
     status.textContent = T.found(hit.results.length);
@@ -406,6 +411,23 @@
       renderResults(index, q, box, status, list);
     }
 
+    // Fragment navigation shares this document. Restore the query when traversing
+    // history, but leave an unsubmitted draft alone on a plain anchor jump.
+    function urlQuery() {
+      return new URLSearchParams(window.location.search).get("q") || "";
+    }
+
+    var currentQuery = urlQuery();
+    window.addEventListener("popstate", function () {
+      var query = urlQuery();
+      if (query === currentQuery) return;
+      currentQuery = query;
+      scrollRun++;
+      input.value = query;
+      render(query);
+      syncLanguageLinks();
+    });
+
     // Keep shared links in sync with submitted searches, without putting drafts in the URL.
     function updateSearchUrl(query) {
       var url = new URL(window.location.href);
@@ -414,6 +436,7 @@
       else url.searchParams.delete("q");
       url.hash = "";
       try { history.replaceState(history.state, "", url); } catch (err) { /* file:// may refuse */ }
+      currentQuery = urlQuery();
       syncLanguageLinks(); // replaceState does not fire hashchange.
     }
 
@@ -508,8 +531,7 @@
     if (fallback) fallback.hidden = true;
     form.hidden = false;
 
-    var initial = new URLSearchParams(window.location.search).get("q");
-    if (initial) { input.value = initial; render(initial); }
+    if (currentQuery) { input.value = currentQuery; render(currentQuery); }
     function followSearchAnchor() {
       if (window.location.hash === "#search") focusSearch(false);
     }

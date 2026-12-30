@@ -53,6 +53,17 @@ class SiteTest(unittest.TestCase):
                 self.assertEqual(primary["dateModified"], entry.findtext("s:lastmod", namespaces=ns))
                 self.assertEqual(dict(links)[primary["inLanguage"]], url)
 
+    def test_usage_shortcuts_redirect_to_canonical_guides(self):
+        rules = (self.out / "_redirects").read_text(encoding="utf-8").splitlines()
+        for lang in ("en", "zh"):
+            target = f"/{lang}/cases/usage-and-credits"
+            self.assertIn(target, self.pages)
+            for suffix in ("", "/"):
+                source = f"/{lang}/usage-and-credits{suffix}"
+                with self.subTest(source=source):
+                    self.assertNotIn(source, self.pages)
+                    self.assertIn(f"{source} {target} 301", rules)
+
     def test_answers_match_visible_content_and_sources(self):
         mirror = (self.out / "llms-full.txt").read_text(encoding="utf-8")
         for lang in ("en", "zh"):

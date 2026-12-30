@@ -17,7 +17,9 @@ for (const lang of ["en", "zh"]) {
 }
 
 // Exercise the homepage's ?q= path without adding a DOM package to the build.
-function search(lang, query) {
+function homepage(lang, query) {
+  const listeners = {};
+  const location = { search: "?q=" + encodeURIComponent(query) };
   const list = {};
   const form = { addEventListener() {}, querySelector: () => form };
   const elements = {
@@ -27,12 +29,17 @@ function search(lang, query) {
   };
   site.runInNewContext({
     URLSearchParams,
-    window: { clearTimeout, addEventListener() {}, location: { search: "?q=" + encodeURIComponent(query) } },
+    window: { clearTimeout, location, addEventListener(type, fn) { listeners[type] = fn; } },
     document: {
       documentElement: { lang }, addEventListener() {},
       getElementById: id => elements[id], querySelector: () => null, querySelectorAll: () => []
     }
   });
+  return { form, list, location, listeners };
+}
+
+function search(lang, query) {
+  const { list } = homepage(lang, query);
   return Array.from(list.innerHTML.matchAll(/<a href="([^"]+)"/g), match => match[1]);
 }
 
@@ -86,15 +93,47 @@ test("usage durations and percentages stay distinct from plan and version number
 test("both indexes route download, documentation and usage questions to their own sections", () => {
   for (const lang of ["en", "zh"]) {
     for (const [target, queries] of [
+      ["./cases/first-launch.html#daily", ["Command + D", "Mac Cmd+D", "⌘D",
+        lang === "zh" ? "语音和打字" : "switch between voice and typing"]],
       ["#official-docs", ["skydive docs", "documentation", "官方文档"]],
       ["./cases/first-launch.html#download-mac", ["skydive for mac download", "download",
         "Windows install", "下载", "安装"]],
-      ["./cases/usage-and-credits.html#answer", ["openai chatgpt skydive usage limits", "usage limits",
+      ["./cases/usage-and-credits.html#answer", ["openai chatgpt skydive usage limits", "skydive chatgpt limits", "usage limits",
         ...(lang === "zh" ? ["使用上限", "用量限制", "额度什么时候重置"] : [])]],
       ["./cases/usage-and-credits.html#credits", ["计费", "billing", "skydive price", "pricing", "Skydive 价格", "Skydive多少钱"]],
       ["./cases/cross-app-research.html#example", ["报价练习", "price quotes"]]
     ]) {
       for (const q of queries) assert.equal(search(lang, q)[0], target, lang + " " + q);
     }
+  }
+});
+
+test("the Mac key glyph highlights the shortcut, not letters inside words", () => {
+  for (const lang of ["en", "zh"]) {
+    const { list } = homepage(lang, "⌘D");
+    assert.match(list.innerHTML, /<mark>Command<\/mark> \+ <mark>D<\/mark>/);
+    assert.doesNotMatch(list.innerHTML, /Sky<mark>d<\/mark>ive/i);
+  }
+});
+
+test("history restores search results and leaves drafts alone on anchor changes", () => {
+  for (const [lang, first, next] of [["en", "permissions", "chart"], ["zh", "权限", "图表"]]) {
+    const { form, list, location, listeners } = homepage(lang, first);
+    const original = list.innerHTML;
+    form.value = "draft";
+    listeners.popstate();
+    assert.equal(form.value, "draft");
+    location.search = "?q=" + encodeURIComponent(next);
+    listeners.popstate();
+    assert.equal(form.value, next);
+    assert.match(list.innerHTML, /edit-a-slide-chart/);
+    location.search = "?q=" + encodeURIComponent(first);
+    listeners.popstate();
+    assert.equal(form.value, first);
+    assert.equal(list.innerHTML, original);
+    location.search = "";
+    listeners.popstate();
+    assert.equal(form.value, "");
+    assert.equal(list.innerHTML, "");
   }
 });
