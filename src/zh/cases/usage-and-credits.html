@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ChatGPT Skydive 每周能用多久？用量限制、重置与扣费 · Skydive Wiki（非官方）</title>
-  <meta name="description" content="查看 Skydive 各套餐每周可用时长、额度重置时间和 credits 费率。遇到 50% 暂停、Out of usage 或 Using credits，按账号和工作区排查。" />
+  <title>ChatGPT Skydive 每周用量、重置与 credits 计算器 · Skydive Wiki（非官方）</title>
+  <meta name="description" content="比较 Pro 100、200、500 的每周时长，区分 5 小时和每周重置，按速度和付费时长估算 credits。查看试用截止和 Out of usage 的处理方法。" />
   <link rel="alternate" hreflang="zh-CN" href="./usage-and-credits.html" />
   <link rel="alternate" hreflang="en" href="../../en/cases/usage-and-credits.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Skydive Wiki" />
   <meta property="og:locale" content="zh_CN" />
-  <meta property="og:title" content="ChatGPT Skydive 每周能用多久？用量限制、重置与扣费" />
-  <meta property="og:description" content="查看各套餐每周可用时长，分清任务暂停、会话结束和开始消耗 credits 的提示。" />
+  <meta property="og:title" content="ChatGPT Skydive 每周用量、重置与 credits 计算器" />
+  <meta property="og:description" content="比较 Pro 100、200、500 的每周时长，区分 5 小时和每周重置，按速度和付费时长估算 credits。查看试用截止和 Out of usage 的处理方法。" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="stylesheet" href="../../assets/site.css" />
 </head>
@@ -48,7 +48,7 @@
         </ol>
       </nav>
       <h1>Skydive 用量限制、重置与扣费</h1>
-      <p class="case-hero__lead">查各套餐的每周预估时长、下次重置时间，以及任务何时会开始扣 credits。Plus 和 Business Standard 的假日试用单独计算，截止于北京时间 2027-01-03 02:00。</p>
+      <p class="case-hero__lead">查<a href="#hours">各套餐每周能用多久</a>，或用<a href="#calculator">额度计算器</a>估算超出套餐后的消耗。<a href="#promo"><span data-trial-ended="假日试用已结束">假日试用截止时间</span> <time datetime="2027-01-02T18:00:00Z">北京时间 2027-01-03 02:00</time></a>。</p>
       <div class="case-hero__tags">
         <span class="tag tag--verified">已核对 OpenAI 文档</span>
       </div>
@@ -56,7 +56,7 @@
         <div><dt>任务类别</dt><dd>上手与设置</dd></div>
         <div><dt>风险</dt><dd>涉及费用</dd></div>
         <div><dt>适用</dt><dd>Pro、Business Premium；Plus / Business Standard 仅限截止前的假日试用</dd></div>
-        <div><dt>内容更新日期</dt><dd><time datetime="2026-12-30">2026-12-30</time></dd></div>
+        <div><dt>内容更新日期</dt><dd><time datetime="2027-01-02">2027-01-02</time></dd></div>
       </dl>
     </div>
 
@@ -65,8 +65,10 @@
         <h2>本页目录</h2>
         <ol>
           <li><a href="#answer">用量上限与重置</a></li>
+          <li><a href="#calculator">额度计算器</a></li>
           <li><a href="#counts">什么算用量</a></li>
           <li><a href="#hours">各套餐能用多久</a></li>
+          <li><a href="#reset-periods">重置与共享额度</a></li>
           <li><a href="#notices">提醒与暂停</a></li>
           <li><a href="#credits">额度用完以后</a></li>
           <li><a href="#business">Business 工作区</a></li>
@@ -78,8 +80,10 @@
           <summary>本页目录</summary>
           <ol>
             <li><a href="#answer">用量上限与重置</a></li>
+            <li><a href="#calculator">额度计算器</a></li>
             <li><a href="#counts">什么算用量</a></li>
             <li><a href="#hours">各套餐能用多久</a></li>
+            <li><a href="#reset-periods">重置与共享额度</a></li>
             <li><a href="#notices">提醒与暂停</a></li>
             <li><a href="#credits">额度用完以后</a></li>
             <li><a href="#business">Business 工作区</a></li>
@@ -95,6 +99,7 @@
           <h2 id="answer-h">Skydive 每周能用多久？什么时候重置？</h2>
           <p>按 OpenAI 的估算，如果把每周共享额度全部用于默认速度（Default）的 Skydive，<strong>Pro 100 和 Business Premium 约可用 5 小时，Pro 200 约 10 小时，Pro 500 约 25 小时</strong>。ChatGPT Work 和 Codex 也会消耗这份额度。请在 ChatGPT 的<strong>设置 → 用量（Settings → Usage）</strong>查看剩余额度和下次重置时间。</p>
           <p><a href="#hours">各套餐与速度的时长对照表</a>列出了估算条件。符合条件的 Plus 和 Business Standard 用户仅在北京时间 2027-01-03 02:00 之前可享<a href="#promo">单独计算的假日试用</a>，默认速度每周最多 1 小时。</p>
+          <p>如果看到 <a href="#credits">Using credits</a>，可以按接下来的付费时长<a href="#calculator">估算要花多少 credits</a>。</p>
           <h3 id="out-of-usage">提示 Out of usage 怎么办？</h3>
           <p><strong>Out of usage 表示本次会话已结束。</strong>Pro 或 Business Premium 用户可以在额度重置或有可用的 credits 后重新发送请求。这两个套餐遇到<a href="#notices">用量达到 50% 的暂停提示</a>时，可以继续原任务。看到 <a href="#credits">Using credits</a> 时，任务可能仍在运行并扣费。</p>
           <p>Plus 或 Business Standard 用户用完每周的免费试用时长后，按官方条款，若下次重置（每 7 天一次）在<a href="#promo">活动截止</a>前，可以等到重置再试。也可以改用符合条件的 Pro 套餐或 Business Premium 席位。</p>
@@ -103,6 +108,26 @@
             <li><strong>核对余额。</strong>Pro 用户在 Usage 查看个人余额。Business Premium 用户请工作区所有者核对<a href="#business">工作区余额和你的消费上限</a>。购买个人 credits 无法提高工作区的限额。</li>
           </ul>
           <p class="asset-note">详见 OpenAI 的<a href="https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business" rel="noopener" hreflang="en">费率表</a>和<a href="https://help.openai.com/en/articles/20001753-skydive-holiday-promo" rel="noopener" hreflang="en">假日试用规则</a>。</p>
+        </section>
+
+        <section id="calculator" aria-labelledby="calculator-h">
+          <h2 id="calculator-h">Skydive 额度计算器</h2>
+          <p>只填写开始扣 credits 之后的时长。例如，任务共运行 8 分钟，前 6 分钟使用套餐额度，就填 2 分钟。结果以 credits 表示，无法用它换算套餐剩余时间。</p>
+          <div class="credit-tool" hidden>
+            <label>分钟<input id="paid-minutes" type="number" inputmode="numeric" min="0" max="99999" step="1" required value="5" /></label>
+            <label>秒<input id="paid-seconds" type="number" inputmode="numeric" min="0" max="59" step="1" required value="0" /></label>
+            <label>模型速度<select id="paid-speed"><option value="50">Default</option><option value="500">Fastest · 仅限 Pro 500</option></select></label>
+            <div class="credit-total"><span>预计消耗</span><output for="paid-minutes paid-seconds paid-speed" aria-live="polite"></output></div>
+          </div>
+          <table class="compare compare--narrow rates">
+            <caption>付费使用时的 credits 消耗</caption>
+            <thead><tr><th scope="col">速度</th><th scope="col">30 秒</th><th scope="col">每分钟</th><th scope="col">5 分钟</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Default</th><td>25</td><td>50</td><td>250</td></tr>
+              <tr><th scope="row">Fastest<br /><small>仅限 Pro 500</small></th><td>250</td><td>500</td><td>2,500</td></tr>
+            </tbody>
+          </table>
+          <p>付费秒数 × 每分钟费率 ÷ 60。结果最多保留两位小数，实际扣费以账户为准。<a href="#credits">何时开始扣费？</a></p>
         </section>
 
         <section id="counts" aria-labelledby="counts-h">
@@ -135,10 +160,22 @@
             </table>
           </div>
           <p class="asset-note">来源：<a href="https://openai.com/index/meet-skydive/" rel="noopener" hreflang="en">Meet Skydive</a> 与 <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener" hreflang="en">OpenAI 帮助中心</a>。只有 Pro 500 能切到 Fastest，速度更快，额度消耗也快得多。</p>
+          <h3>Pro 100、200 和 500 怎么选？</h3>
+          <p>以每周 5 个工作日、每天使用 90 分钟为例，每周共 7.5 小时。按上表的 Default 估算，Pro 100 约差 2.5 小时，Pro 200 约余 2.5 小时，Pro 500 约余 17.5 小时。如果还用 Codex，就要留出余量。切到 Fastest 时要单独看该行。</p>
           <div id="promo" class="unofficial-note" role="note">
-            <strong>假日促销 · 限时规则（截止 <time datetime="2027-01-02T18:00:00Z">北京时间 / 新加坡时间 2027-01-03 02:00，UTC 01-02 18:00</time>）</strong>
+            <h3>Plus 试用到期后，剩余时间还能用吗？</h3>
+            <strong><span data-trial-ended="假日试用已结束">假日试用截止时间</span>（<time datetime="2027-01-02T18:00:00Z">北京时间 / 新加坡时间 2027-01-03 02:00，UTC 01-02 18:00</time>）</strong>
             <p>截止前，符合条件的 Plus 用户（欧洲经济区、英国和瑞士除外）及 Business Standard 席位（所有支持 ChatGPT Business 的地区）按<a href="https://help.openai.com/en/articles/20001753-skydive-holiday-promo" rel="noopener" hreflang="en">官方假日试用规则</a>每周最多免费使用 60 分钟，限 Default 速度，独立于常规 Codex 用量，从首次使用起每 7 天重置一次。<strong>到达截止时间及之后，Plus 与 Business Standard 均不再享有这项 Skydive 试用，即使还有剩余分钟。</strong>继续使用需升级至符合条件的 Pro，或申请 Business Premium 席位。如有新活动，以 OpenAI 最新规则为准。</p>
+            <p>试用到期后，等待每周重置无法恢复资格。<a href="./missing-from-sidebar.html#lost-access">入口突然消失？</a>先核对工作区。也可以<a href="../open-source-alternatives.html#answer">比较开源替代方案</a>。</p>
           </div>
+        </section>
+
+        <section id="reset-periods" aria-labelledby="reset-periods-h">
+          <h2 id="reset-periods-h">5 小时和每周额度，什么时候重置？</h2>
+          <p>先看提示写的是哪个周期，再到 Settings → Usage 核对时间。<a href="https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business" rel="noopener">官方费率表</a>列出的 Pro 和 Business Premium 共用额度按周计算。<a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener">Skydive 帮助页</a>也提到 5 小时提醒。如果账号显示两种限制，短周期重置不会补回周额度。</p>
+          <h3>Skydive 和 Codex 共用额度吗？</h3>
+          <p>在 Pro 和 Business Premium 上，三项服务共用同一份套餐额度。例如，上午用 Codex 耗尽周额度，下午打开 Skydive 时就可能需要使用 credits。下图只表示共享关系，各项没有固定比例。</p>
+          <div class="shared-usage" aria-hidden="true"><span>ChatGPT Work</span><span>Skydive</span><span>Codex</span><strong>同一份每周共享额度</strong></div>
         </section>
 
         <section id="notices" aria-labelledby="notices-h">
@@ -168,7 +205,6 @@
             </ol>
             <p class="widget__note">百分比表示已用额度的占比。每种适用的额度在重置前都可能触发一次暂停。</p>
           </figure>
-          <p><strong>按周算还是按 5 小时算？</strong>OpenAI <a href="https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business" rel="noopener" hreflang="en">费率表</a>将 Pro 和 Business Premium 的共享额度列为每周重置。<a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener" hreflang="en">Skydive 使用指南</a>还提到 5 小时额度的暂停提醒。请按账号界面或用量提示显示的周期和重置时间判断。</p>
           <ul>
             <li>它在连接时检查一次用量，之后大约每分钟检查一次。屏幕上的用量提醒只是帮你看进度，<strong>不是扣费</strong>。</li>
             <li>用到 10%、20%、30%、40% 时，提醒 20 秒后自动消失，不会打断任务。</li>
@@ -230,7 +266,7 @@
 
         <section id="sources" aria-labelledby="sources-h">
           <h2 id="sources-h">来源</h2>
-          <p class="muted">本站于 <time datetime="2026-12-30">2026-12-30</time> 核对了以下官方来源。额度和计费规则可能调整，请以 OpenAI 最新说明为准。</p>
+          <p class="muted">本站于 <time datetime="2027-01-02">2027-01-02</time> 核对了以下官方来源。额度和计费规则可能调整，请以 OpenAI 最新说明为准。</p>
           <ul class="sources">
             <li>
               <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener" hreflang="en">OpenAI 帮助中心：Using Skydive on Mac and Windows · Usage limits</a>
@@ -270,7 +306,7 @@
       <div>
         <p><strong>Skydive Wiki（非官方）</strong></p>
         <p>本站与 OpenAI 无关联。ChatGPT 和 Skydive 是 OpenAI 的产品名称。内容仅供参考，请以 OpenAI 官方说明为准。</p>
-        <p>内容更新日期 <time datetime="2026-12-30">2026-12-30</time><br />官方来源核对日期 <time datetime="2026-12-30">2026-12-30</time></p>
+        <p>内容更新日期 <time datetime="2027-01-02">2027-01-02</time><br />官方来源核对日期 <time datetime="2027-01-02">2027-01-02</time></p>
         <p class="site-footer__repo">
           <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">本站 GitHub 仓库<span aria-hidden="true">↗</span></a>
           <span>查看源码、反馈问题或参与贡献</span>

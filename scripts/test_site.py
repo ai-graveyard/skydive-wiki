@@ -255,7 +255,7 @@ class SiteTest(unittest.TestCase):
                 ("en", "Content updated", "Official sources checked"),
                 ("zh", "内容更新日期", "官方来源核对日期")):
             for slug, checked in (
-                    ("index", "2026-12-30"), ("cases/usage-and-credits", "2026-12-30"),
+                    ("index", "2026-12-30"), ("cases/usage-and-credits", "2027-01-02"),
                     ("cases/edit-a-slide-chart", "2026-12-27"), ("cases/first-launch", "2026-12-27"),
                     ("cases/missing-from-sidebar", "2026-12-27"), ("cases/show-me-where", "2026-12-16"),
                     ("cases/safety-and-privacy", "2026-12-30"), ("cases/custom-instructions", "2026-12-25"),
@@ -314,6 +314,31 @@ class SiteTest(unittest.TestCase):
                 self.assertNotEqual(Path(path).name, previous)
                 self.assertEqual((self.out / "assets" / previous).read_bytes(),
                                  (build.SRC / "assets/retained" / previous).read_bytes())
+
+    def test_new_guides_are_linked_and_readable_without_script(self):
+        full = (self.out / "llms-full.txt").read_text(encoding="utf-8")
+        directory = (self.out / "llms.txt").read_text(encoding="utf-8")
+        for lang, home in (("en", "/"), ("zh", "/zh/")):
+            usage = f"/{lang}/cases/usage-and-credits"
+            page = self.pages[usage]
+            for ref in (usage + "#calculator", usage + "#reset-periods",
+                        f"/{lang}/cases/first-launch#shortcut-help",
+                        f"/{lang}/cases/missing-from-sidebar#lost-access",
+                        f"/{lang}/voice-control#comparison"):
+                self.assertIn(f"({build.ORIGIN}{ref})", directory)
+                self.assertIn(f"<{build.ORIGIN}{ref}>", full)
+                self.assertIn(f'"url": "{ref}"', self.pages[home])
+            calculator = page.split('<section id="calculator"', 1)[1].split("</section>", 1)[0]
+            self.assertIn('class="credit-tool" hidden', calculator)
+            for rate in ("50", "500"):
+                self.assertIn(f'<option value="{rate}">', calculator)
+                self.assertIn(rate, calculator.split("</output>", 1)[1])
+            table = self.pages[f"/{lang}/voice-control"].split('id="comparison"', 1)[1].split("</table>", 1)[0]
+            self.assertEqual(table.count('scope="row"'), 5)
+            self.assertEqual(table.count('scope="col"'), 5)
+            for url in (home, usage, f"/{lang}/cases/missing-from-sidebar"):
+                self.assertIn("data-trial-ended=", self.pages[url])
+                self.assertIn('datetime="2027-01-02T18:00:00Z"', self.pages[url])
 
     def test_missing_or_empty_index_fails(self):
         for html in ('', '<script type="application/json" id="search-index">[]</script>'):

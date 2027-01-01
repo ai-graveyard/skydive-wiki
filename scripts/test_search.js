@@ -141,3 +141,99 @@ test("history restores search results and leaves drafts alone on anchor changes"
     assert.equal(list.innerHTML, "");
   }
 });
+
+test("symptoms and comparisons lead to relevant sections without hiding specific product searches", () => {
+  for (const [target, zh, en] of [
+    ["#lost-access", "Skydive 按钮不见了", "Skydive disappeared after update"],
+    ["#lost-access", "Skydive 入口消失了", "Skydive no longer available"],
+    ["#shortcut-help", "ChatGPT Skydive 快捷键没反应", "Skydive control space not working"],
+    ["#shortcut-help", "快捷键切换输入法", "Ctrl+Shift+Space shortcut conflict"],
+    ["#data", "Skydive 会录屏吗", "Does Skydive record my screen?"],
+    ["#demo", "录屏演示", "Skydive demo recording"],
+    ["#comparison", "千问和 Skydive 有什么区别", "Skydive vs Qwen HandsFree"],
+    ["#comparison", "ChatGPT Skydive 国内替代", "HandsFree comparison"],
+    ["#qwen", "千问下载", "Qwen download"],
+    ["#handsfree", "HandsFree 怎么安装", "HandsFree install"],
+    ["cross-app-research.html#answer", "用语音控制电脑 整理网页到 Excel", "Collect web prices in Google Sheets"],
+    ["#calculator", "Skydive 额度计算器", "Skydive credit calculator"],
+    ["#out-of-usage", "Skydive 额度用完了怎么办", "ChatGPT Skydive out of usage reset credits"],
+    ["#credits", "Skydive 会自动扣费吗", "Skydive credits per minute"],
+    ["#counts", "不说话也消耗额度吗", "Does background listening count?"],
+    ["#reset-periods", "和 Codex 额度共享吗", "Skydive 5 hour vs weekly limit"],
+    ["#hours", "Pro 100 和 200", "Skydive Pro 100 vs 200 vs 500"],
+    ["#promo", "Plus 试用到期", "Skydive Plus trial ended"]
+  ]) {
+    for (const [lang, q] of [["en", en], ["zh", zh]]) {
+      const hits = search(lang, q);
+      assert.ok(hits[0]?.endsWith(target), q + ": " + hits[0]);
+      assert.equal(hits.filter(hit => hit === hits[0]).length, 1);
+    }
+  }
+});
+
+test("trial labels change at the published UTC instant, including on a restored page", () => {
+  const cutoff = Date.parse("2027-01-02T18:00:00Z");
+  let now = cutoff - 1;
+  const label = { textContent: "cutoff", getAttribute: () => "ended" };
+  const events = {};
+  let timer;
+  site.runInNewContext({
+    Date: { parse: Date.parse, now: () => now },
+    window: {
+      location: {}, clearTimeout() {}, setTimeout(fn, delay) { timer = { fn, delay }; },
+      addEventListener(type, fn) { events[type] = fn; }
+    },
+    document: {
+      documentElement: { lang: "en" }, addEventListener() {},
+      getElementById: () => null, querySelector: () => null,
+      querySelectorAll: selector => selector === "[data-trial-ended]" ? [label] : []
+    }
+  });
+  assert.equal(label.textContent, "cutoff");
+  assert.equal(timer.delay, 1);
+  now = cutoff;
+  timer.fn();
+  assert.equal(label.textContent, "ended");
+  label.textContent = "cutoff";
+  events.pageshow();
+  assert.equal(label.textContent, "ended");
+});
+
+test("paid credits use seconds and never show the previous estimate for invalid fields", () => {
+  for (const lang of ["en", "zh"]) {
+    const output = {};
+    const events = {};
+    const tool = {
+      hidden: true, querySelector: () => output,
+      addEventListener(type, fn) { events[type] = fn; }
+    };
+    const input = valueAsNumber => ({ valueAsNumber, validity: { valid: true }, setAttribute() {} });
+    const minutes = input(5);
+    const seconds = input(0);
+    const speed = { value: "50" };
+    const fields = { "paid-minutes": minutes, "paid-seconds": seconds, "paid-speed": speed };
+    site.runInNewContext({
+      window: { location: {}, addEventListener() {} },
+      document: {
+        documentElement: { lang }, addEventListener() {}, querySelectorAll: () => [],
+        getElementById: id => fields[id], querySelector: selector => selector === ".credit-tool" ? tool : null
+      }
+    });
+    assert.equal(tool.hidden, false);
+    assert.equal(output.textContent, "250 credits");
+    speed.value = "500";
+    events.change();
+    assert.equal(output.textContent, "2,500 credits");
+    minutes.valueAsNumber = 0;
+    seconds.valueAsNumber = 30;
+    events.input();
+    assert.equal(output.textContent, "250 credits");
+    speed.value = "50";
+    seconds.valueAsNumber = 1;
+    events.input();
+    assert.equal(output.textContent, "0.83 credits");
+    seconds.validity.valid = false;
+    events.input();
+    assert.match(output.textContent, /0–59/);
+  }
+});

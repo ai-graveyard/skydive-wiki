@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ChatGPT Skydive Limits, Resets and Credits | Skydive Wiki (Unofficial)</title>
-  <meta name="description" content="Check weekly Skydive hours by plan, what counts as usage, when your allowance resets and what to do if you see Out of usage or Using credits." />
+  <title>ChatGPT Skydive Usage Limits, Resets &amp; Credit Calculator | Skydive Wiki (Unofficial)</title>
+  <meta name="description" content="Compare Pro 100, 200 and 500 weekly hours, check reset times and estimate paid Skydive credits by speed. See what to do after the Plus trial or an Out of usage message." />
   <link rel="alternate" hreflang="en" href="./usage-and-credits.html" />
   <link rel="alternate" hreflang="zh-CN" href="../../zh/cases/usage-and-credits.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Skydive Wiki" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="ChatGPT Skydive limits, resets and credits" />
-  <meta property="og:description" content="Check weekly hours by plan and find out why Skydive paused, ended the session or started using credits." />
+  <meta property="og:title" content="ChatGPT Skydive Usage Limits, Resets &amp; Credit Calculator" />
+  <meta property="og:description" content="Compare Pro 100, 200 and 500 weekly hours, check reset times and estimate paid Skydive credits by speed. See what to do after the Plus trial or an Out of usage message." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="stylesheet" href="../../assets/site.css" />
 </head>
@@ -48,7 +48,7 @@
         </ol>
       </nav>
       <h1>Skydive usage limits, resets and credits</h1>
-      <p class="case-hero__lead">Compare weekly hours by plan, find the next reset and see whether a task can keep spending credits. The separate Plus and Business Standard holiday trial ends on January 2, 2027 at 18:00 UTC.</p>
+      <p class="case-hero__lead">Check <a href="#hours">weekly hours by plan</a> or <a href="#calculator">estimate credits</a> for time beyond your allowance. <a href="#promo"><span data-trial-ended="Holiday trial ended">Holiday trial cutoff</span> <time datetime="2027-01-02T18:00:00Z">Jan 2, 2027, 18:00 UTC</time></a>.</p>
       <div class="case-hero__tags">
         <span class="tag tag--verified">Checked against OpenAI docs</span>
       </div>
@@ -56,7 +56,7 @@
         <div><dt>Task</dt><dd>Get set up</dd></div>
         <div><dt>Risk</dt><dd>Can cost money</dd></div>
         <div><dt>Applies to</dt><dd>Pro, Business Premium; Plus / Business Standard only during the dated holiday trial</dd></div>
-        <div><dt>Content updated</dt><dd><time datetime="2026-12-30">2026-12-30</time></dd></div>
+        <div><dt>Content updated</dt><dd><time datetime="2027-01-02">2027-01-02</time></dd></div>
       </dl>
     </div>
 
@@ -65,8 +65,10 @@
         <h2>On this page</h2>
         <ol>
           <li><a href="#answer">Limits and resets</a></li>
+          <li><a href="#calculator">Credit calculator</a></li>
           <li><a href="#counts">What counts</a></li>
           <li><a href="#hours">Hours per plan</a></li>
+          <li><a href="#reset-periods">Resets and Codex</a></li>
           <li><a href="#notices">Notices and pauses</a></li>
           <li><a href="#credits">After the limit</a></li>
           <li><a href="#business">Business workspaces</a></li>
@@ -78,8 +80,10 @@
           <summary>On this page</summary>
           <ol>
             <li><a href="#answer">Limits and resets</a></li>
+            <li><a href="#calculator">Credit calculator</a></li>
             <li><a href="#counts">What counts</a></li>
             <li><a href="#hours">Hours per plan</a></li>
+            <li><a href="#reset-periods">Resets and Codex</a></li>
             <li><a href="#notices">Notices and pauses</a></li>
             <li><a href="#credits">After the limit</a></li>
             <li><a href="#business">Business workspaces</a></li>
@@ -95,6 +99,7 @@
           <h2 id="answer-h">How much Skydive time do I get each week?</h2>
           <p>At Default speed, OpenAI estimates about <strong>5 hours a week for Pro 100 or Business Premium, 10 for Pro 200 and 25 for Pro 500</strong> if you spend your entire shared allowance on Skydive. ChatGPT Work and Codex draw from the same allowance. Check <strong>Settings → Usage</strong> in ChatGPT for your remaining allowance and reset time.</p>
           <p>See the <a href="#hours">weekly hours by plan and speed</a> for the assumptions behind those estimates. Eligible Plus and Business Standard users have a <a href="#promo">separate holiday trial</a> of up to one hour per week at Default speed only before January 2, 2027 at 18:00 UTC.</p>
+          <p>If you see <a href="#credits">Using credits</a>, use the <a href="#calculator">credit calculator</a> to estimate the cost of continuing.</p>
           <h3 id="out-of-usage">What does “Out of usage” mean?</h3>
           <p><strong>Out of usage means the session has ended.</strong> On Pro or Business Premium, try again after your allowance resets or when eligible credits become available. You can resume a <a href="#notices">50% pause</a> on those plans. If you see <a href="#credits">Using credits</a>, the task may still be running and incurring charges.</p>
           <p>Used the free hour on Plus or Business Standard? OpenAI lists two options. Wait for the next seven-day reset if it falls before the <a href="#promo">cutoff</a>, or switch to an eligible Pro plan or Business Premium seat.</p>
@@ -103,6 +108,26 @@
             <li><strong>Check the balance.</strong> On Pro, look under Usage. On Business Premium, ask an owner to check the <a href="#business">workspace balance and your spending limit</a>. Personal credits can’t raise a workspace limit.</li>
           </ul>
           <p class="asset-note">See OpenAI’s <a href="https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business" rel="noopener">rate card</a> and <a href="https://help.openai.com/en/articles/20001753-skydive-holiday-promo" rel="noopener">holiday trial rules</a>.</p>
+        </section>
+
+        <section id="calculator" aria-labelledby="calculator-h">
+          <h2 id="calculator-h">Skydive credit calculator</h2>
+          <p>Enter only the time charged to credits. For an eight-minute task with six minutes covered by your plan, enter two minutes. The estimate is in credits. Check your account for the remaining allowance.</p>
+          <div class="credit-tool" hidden>
+            <label>Minutes<input id="paid-minutes" type="number" inputmode="numeric" min="0" max="99999" step="1" required value="5" /></label>
+            <label>Seconds<input id="paid-seconds" type="number" inputmode="numeric" min="0" max="59" step="1" required value="0" /></label>
+            <label>Model speed<select id="paid-speed"><option value="50">Default</option><option value="500">Fastest · Pro 500 only</option></select></label>
+            <div class="credit-total"><span>Estimated usage</span><output for="paid-minutes paid-seconds paid-speed" aria-live="polite"></output></div>
+          </div>
+          <table class="compare compare--narrow rates">
+            <caption>Credits for paid usage</caption>
+            <thead><tr><th scope="col">Speed</th><th scope="col">30 sec</th><th scope="col">Per minute</th><th scope="col">5 min</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Default</th><td>25</td><td>50</td><td>250</td></tr>
+              <tr><th scope="row">Fastest<br /><small>Pro 500 only</small></th><td>250</td><td>500</td><td>2,500</td></tr>
+            </tbody>
+          </table>
+          <p>Multiply paid seconds by the per-minute rate and divide by 60. Results round to two decimals. Check your account for actual charges. <a href="#credits">When do charges start?</a></p>
         </section>
 
         <section id="counts" aria-labelledby="counts-h">
@@ -135,10 +160,22 @@
             </table>
           </div>
           <p class="asset-note">Source: <a href="https://openai.com/index/meet-skydive/" rel="noopener">Meet Skydive</a> and <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener">OpenAI Help Center</a>. Only Pro 500 can switch to Fastest, which is quicker and uses the allowance much faster.</p>
+          <h3>Pro 100 vs 200 vs 500 for a workweek</h3>
+          <p>At 90 minutes per weekday, you need 7.5 hours a week. At Default speed, Pro 100 falls about 2.5 hours short. Pro 200 leaves about 2.5 hours and Pro 500 about 17.5 hours before other usage. Leave room for Codex and use the separate Fastest row if you switch speeds.</p>
           <div id="promo" class="unofficial-note" role="note">
-            <strong>Holiday Promo — time-limited terms (cutoff <time datetime="2027-01-02T18:00:00Z">Jan 2, 2027, 10 a.m. PT / 18:00 UTC</time>)</strong>
+            <h3>Can I use leftover minutes after the Plus trial ends?</h3>
+            <strong><span data-trial-ended="Holiday trial ended">Holiday trial cutoff</span> (<time datetime="2027-01-02T18:00:00Z">Jan 2, 2027, 10 a.m. PT / 18:00 UTC</time>)</strong>
             <p>Before the cutoff, the <a href="https://help.openai.com/en/articles/20001753-skydive-holiday-promo" rel="noopener">offer</a> provides eligible Plus users outside the EEA, UK and Switzerland and Business Standard seats wherever ChatGPT Business is available up to 60 minutes per week at Default speed, separate from regular Codex limits. It resets every seven days from first use only before the cutoff. <strong>At and after the cutoff, Plus and Business Standard no longer have Skydive access under this offer, even with unused minutes.</strong> To continue, upgrade to eligible Pro or request a Business Premium seat. These are the published holiday terms; consult OpenAI for any new offer.</p>
+            <p>A weekly reset cannot restore an expired trial. If <a href="./missing-from-sidebar.html#lost-access">Skydive disappeared</a>, check your workspace or <a href="../open-source-alternatives.html#answer">compare open-source alternatives</a>.</p>
           </div>
+        </section>
+
+        <section id="reset-periods" aria-labelledby="reset-periods-h">
+          <h2 id="reset-periods-h">Which reset applies to 5-hour and weekly limits?</h2>
+          <p>Match the period on the notice to the reset time in Settings → Usage. The <a href="https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business" rel="noopener">rate card</a> lists a weekly allowance for Pro and Business Premium. The <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener">Skydive guide</a> also describes a 5-hour prompt. If both limits apply to your account, a 5-hour reset won’t refill the weekly allowance.</p>
+          <h3>Do Skydive and Codex share usage?</h3>
+          <p>On Pro and Business Premium, all three services draw from one allowance. If Codex uses it up in the morning, Skydive may need credits that afternoon. Each service can draw a different amount.</p>
+          <div class="shared-usage" aria-hidden="true"><span>ChatGPT Work</span><span>Skydive</span><span>Codex</span><strong>One shared weekly allowance</strong></div>
         </section>
 
         <section id="notices" aria-labelledby="notices-h">
@@ -168,7 +205,6 @@
             </ol>
             <p class="widget__note">The percentages show how much of an allowance you’ve used. Each applicable allowance can trigger one pause before it resets.</p>
           </figure>
-          <p><strong>Which limit applies?</strong> OpenAI’s <a href="https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business" rel="noopener">rate card</a> lists a weekly limit for Pro and Business Premium. The <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener">Skydive guide</a> also describes a possible 5-hour prompt. Check the period and reset time shown in your account or the notice.</p>
           <ul>
             <li>It checks your usage when it connects and about once a minute after that. On-screen usage notices help you keep track; <strong>they aren’t charges</strong>.</li>
             <li>Notices at 10%, 20%, 30% and 40% disappear after 20 seconds without pausing your task.</li>
@@ -229,7 +265,7 @@
 
         <section id="sources" aria-labelledby="sources-h">
           <h2 id="sources-h">Sources</h2>
-          <p class="muted">We checked the official sources on <time datetime="2026-12-30">2026-12-30</time>. Limits and billing rules may change. See OpenAI’s documentation for the latest details.</p>
+          <p class="muted">We checked the official sources on <time datetime="2027-01-02">2027-01-02</time>. Limits and billing rules may change. See OpenAI’s documentation for the latest details.</p>
           <ul class="sources">
             <li>
               <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener">OpenAI Help Center: Using Skydive on Mac and Windows · Usage limits</a>
@@ -269,7 +305,7 @@
       <div>
         <p><strong>Skydive Wiki (unofficial)</strong></p>
         <p>Not affiliated with OpenAI. ChatGPT and Skydive are OpenAI product names. For reference only — OpenAI’s documentation is the authority.</p>
-        <p>Content updated <time datetime="2026-12-30">2026-12-30</time><br />Official sources checked <time datetime="2026-12-30">2026-12-30</time></p>
+        <p>Content updated <time datetime="2027-01-02">2027-01-02</time><br />Official sources checked <time datetime="2027-01-02">2027-01-02</time></p>
         <p class="site-footer__repo">
           <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">Skydive Wiki on GitHub<span aria-hidden="true">↗</span></a>
           <span>View source, report issues or contribute.</span>

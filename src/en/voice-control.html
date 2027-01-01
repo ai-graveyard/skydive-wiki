@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Voice control beyond ChatGPT Skydive | Skydive Wiki (Unofficial)</title>
-  <meta name="description" content="Compare Qwen Audio Agent and Today HandsFree by platform, data sharing and stop controls. See what the MiniMax and LiveKit demos cover." />
+  <title>ChatGPT Skydive vs Qwen Audio Agent vs HandsFree | Skydive Wiki (Unofficial)</title>
+  <meta name="description" content="Compare voice control on Mac and Windows by access, cost, cloud use, screen sharing and Chinese examples. Includes MiniMax and LiveKit demos." />
   <link rel="alternate" hreflang="en" href="./voice-control.html" />
   <link rel="alternate" hreflang="zh-CN" href="../zh/voice-control.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Skydive Wiki" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="Voice control beyond ChatGPT Skydive" />
-  <meta property="og:description" content="Compare Qwen Audio Agent and Today HandsFree by platform, data sharing and stop controls. See what the MiniMax and LiveKit demos cover." />
+  <meta property="og:title" content="ChatGPT Skydive vs Qwen Audio Agent vs HandsFree" />
+  <meta property="og:description" content="Compare voice control on Mac and Windows by access, cost, cloud use, screen sharing and Chinese examples. Includes MiniMax and LiveKit demos." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="stylesheet" href="../assets/site.css" />
 </head>
@@ -46,8 +46,8 @@
           <li aria-current="page">Voice control tools</li>
         </ol>
       </nav>
-      <h1>Voice control beyond ChatGPT Skydive</h1>
-      <p class="case-hero__lead">Compare Qwen Audio Agent and Today HandsFree by platform, data sharing and stop controls. See what the MiniMax and LiveKit demos cover.</p>
+      <h1>ChatGPT Skydive vs Qwen Audio Agent vs HandsFree</h1>
+      <p class="case-hero__lead">Compare voice control on Mac and Windows by access, cost, cloud use, screen sharing and Chinese examples. Includes MiniMax and LiveKit demos.</p>
       <div class="case-hero__tags">
         <span class="tag tag--third">Third-party project</span>
         <span class="tag tag--untested">Not tested by us</span>
@@ -65,6 +65,7 @@
         <h2>On this page</h2>
         <ol>
           <li><a href="#answer">Availability</a></li>
+          <li><a href="#comparison">Voice control comparison</a></li>
           <li><a href="#qwen">Qwen Audio Agent</a></li>
           <li><a href="#handsfree">Today HandsFree</a></li>
           <li><a href="#minimax">MiniMax Code</a></li>
@@ -75,6 +76,7 @@
           <summary>On this page</summary>
           <ol>
             <li><a href="#answer">Availability</a></li>
+            <li><a href="#comparison">Voice control comparison</a></li>
             <li><a href="#qwen">Qwen Audio Agent</a></li>
             <li><a href="#handsfree">Today HandsFree</a></li>
             <li><a href="#minimax">MiniMax Code</a></li>
@@ -90,6 +92,26 @@
           <p class="lead">For voice control across desktop apps like ChatGPT Skydive, try Qwen Audio Agent on a Mac or apply for the Today HandsFree beta. MiniMax has shown voice control in a browser. LiveKit offers a Mac demo that developers can build themselves.</p>
           <p>Imagine asking for flights to Hangzhou, then changing your mind mid-search. “Let’s take the train. Put the departure times in Word.” That takes two skills. The assistant has to change course while it works and move from the browser to a desktop app. A web form demo only shows what happens in the browser.</p>
           <p>All four tools come from third parties. For models you can run on your own computer, see the <a href="./open-source-alternatives.html#overview">four open-source projects</a> and the <a href="./open-source-alternatives.html#criteria">criteria for that comparison</a>.</p>
+        </section>
+
+        <section id="comparison" aria-labelledby="comparison-h">
+          <h2 id="comparison-h">How does Qwen’s Skydive differ from ChatGPT Skydive?</h2>
+          <p>The two apps use the same feature name with separate accounts and costs. Check <a href="./cases/missing-from-sidebar.html#step-2">ChatGPT plan and region requirements</a> first. On Mac, Qwen lets you choose a vision service. On Windows, HandsFree lists an installer for invited testers.</p>
+          <p class="table-hint" aria-hidden="true">Scroll across for privacy and Chinese support →</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="tools-cap">
+            <table class="compare tool-table">
+              <caption class="visually-hidden" id="tools-cap">Voice control comparison</caption>
+              <thead><tr><th scope="col">Tool</th><th scope="col">Platform</th><th scope="col">Access and cost</th><th scope="col">Local use and privacy</th><th scope="col">Chinese support</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><a href="./cases/first-launch.html">ChatGPT Skydive</a></th><td>Mac / Windows</td><td>Eligible Pro or Business Premium. <a href="./cases/usage-and-credits.html#calculator">Credits</a> may cover extra time.</td><td>Cloud processing of visible screen and audio while listening. <a href="./cases/safety-and-privacy.html#data">Retention rules</a></td><td>Help in Chinese. Commands unverified.</td></tr>
+                <tr><th scope="row"><a href="#qwen">Qwen Audio Agent</a></th><td>Mac</td><td>Released. API key required. Cost varies by service.</td><td>Voice and vision services. Can send primary display captures and transcripts.</td><td>Chinese docs. Desktop commands unverified.</td></tr>
+                <tr><th scope="row"><a href="#handsfree">Today HandsFree</a></th><td>Mac / Windows / Ubuntu</td><td>Invite beta. 14 free days after activation, subject to limits.</td><td>Mac defaults to cloud speech. Local dictation optional. Can read a target window.</td><td>Chinese task demos.</td></tr>
+                <tr><th scope="row"><a href="#minimax">MiniMax Code</a></th><td>Browser</td><td>Demo. Access and pricing unclear.</td><td>Offline use and data handling unverified.</td><td>Unverified.</td></tr>
+                <tr><th scope="row"><a href="#livekit">LiveKit Sky</a></th><td>Mac</td><td>Developer demo. Remote GPU may cost extra.</td><td>Default demo uses a remote GPU. Audio and screen images enter a LiveKit room.</td><td>Unverified.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>We haven’t tested spoken Chinese or multi-step commands. Try “写下周五下午三点，改成四点” in a blank document and check that only the corrected time, Friday at 4 pm, remains. For offline use, compare <a href="./open-source-alternatives.html#overview">local model options</a>.</p>
         </section>
 
         <section id="qwen" aria-labelledby="qwen-h">
@@ -129,6 +151,8 @@
           <h2 id="sources-h">Sources</h2>
           <p class="muted">Checked on <time datetime="2027-01-02">2027-01-02</time> against vendor documentation and demo coverage. We haven’t tested these tools.</p>
           <ul class="sources">
+            <li><a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener">OpenAI · Skydive on Mac and Windows</a><span>Access, usage and data handling.</span></li>
+            <li><a href="https://github.com/QwenAudio/qwen-audio-agent" rel="noopener">Qwen Audio Agent repository</a><span>Link to Chinese documentation.</span></li>
             <li>
               <a href="https://github.com/QwenAudio/qwen-audio-agent/releases/tag/v2.3.0" rel="noopener" hreflang="en">Qwen Audio Agent v2.3.0</a>
               <span>Mac release, screenshot scope and stop shortcut.</span>

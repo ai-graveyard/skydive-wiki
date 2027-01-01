@@ -61,12 +61,12 @@ ZH_PRODUCTS = "zh/voice-control.html"
 LASTMOD = {
     EN_HOME: "2027-01-02",
     ZH_HOME: "2027-01-02",
-    "en/cases/first-launch.html": "2026-12-30",
-    "zh/cases/first-launch.html": "2026-12-30",
-    "en/cases/usage-and-credits.html": "2026-12-30",
-    "zh/cases/usage-and-credits.html": "2026-12-30",
-    "en/cases/missing-from-sidebar.html": "2026-12-30",
-    "zh/cases/missing-from-sidebar.html": "2026-12-30",
+    "en/cases/first-launch.html": "2027-01-02",
+    "zh/cases/first-launch.html": "2027-01-02",
+    "en/cases/usage-and-credits.html": "2027-01-02",
+    "zh/cases/usage-and-credits.html": "2027-01-02",
+    "en/cases/missing-from-sidebar.html": "2027-01-02",
+    "zh/cases/missing-from-sidebar.html": "2027-01-02",
     "en/cases/show-me-where.html": "2026-12-30",
     "zh/cases/show-me-where.html": "2026-12-30",
     "en/cases/custom-instructions.html": "2026-12-30",
@@ -111,6 +111,11 @@ FINGERPRINTED_ASSETS = [
 
 # Old tabs still request these exact paths. Never point new HTML at them.
 RETAINED_ASSETS = {
+    # Previous release ac2c822, including the indexes loaded on demand by open tabs.
+    "site.b46d3b54.js": "b46d3b5460a92fa5d4ff9e75e3dacfc186081355c67f02e8763ec4e66f832587",
+    "site.de2b61b8.css": "de2b61b8eb16215f4f35ec7a26f8a7dc4ec16baf23b2d25527e55d321078fce8",
+    "search-en.d5e567b3.json": "d5e567b342f8ee4c5741e4c34a4c32b5d69e6aa4c29939cb5829b643002c805d",
+    "search-zh.a6beed91.json": "a6beed91cd30eb14f6fd8bfd729aa936d993973c7ae40214b0487ee86d1f03f8",
     # Verified against the deployed build of 83a7924 on 2026-12-30.
     "site.21b7888f.js": "21b7888fc671c333ddc2ed6627a84548138c3abfdcd39f2898555663a3f1b30e",
     "search-en.d6e78dc1.json": "d6e78dc1c0d1995196edeb1b79f816946a5eaec8d228efb17f3f05b699f6bd95",
@@ -529,13 +534,15 @@ class _MainTextExtractor(HTMLParser):
             or "search" in cls
             or "scene__frame" in cls
             or "picker" in cls
+            or "credit-tool" in cls
             or (tag == "nav" and attr.get("aria-label") in ("Keep reading", "继续阅读", "Breadcrumb", "面包屑"))
         ):
             self.skip_depth = 1
             return
         # Keep direct links to the concise answer and high-value reference sections.
         anchor = attr.get("id")
-        if anchor in {"answer", "official-docs", "download-mac", "hours", "promo", "notices", "example"}:
+        if anchor in {"answer", "official-docs", "download-mac", "hours", "promo", "notices", "example",
+                      "calculator", "reset-periods", "out-of-usage", "comparison", "shortcut-help", "lost-access"}:
             self._flush()
             self.lines.append(f"<{self.url}#{anchor}>")
         elif tag == "small":

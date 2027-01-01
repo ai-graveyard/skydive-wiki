@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>除了 ChatGPT Skydive，还有哪些语音操控工具？ · Skydive Wiki（非官方）</title>
-  <meta name="description" content="千问和 Today HandsFree 能操作哪些应用？MiniMax 和 LiveKit 的演示能试吗？这里按使用条件、数据去向和停止方法逐项说明。" />
+  <title>ChatGPT Skydive、千问与 HandsFree 怎么选？ · Skydive Wiki（非官方）</title>
+  <meta name="description" content="对比 Mac 与 Windows 上的语音控制工具，查各自的开放范围、费用、中文示例、是否依赖云端和屏幕共享范围。另附 MiniMax 与 LiveKit 演示。" />
   <link rel="alternate" hreflang="zh-CN" href="./voice-control.html" />
   <link rel="alternate" hreflang="en" href="../en/voice-control.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Skydive Wiki" />
   <meta property="og:locale" content="zh_CN" />
-  <meta property="og:title" content="除了 ChatGPT Skydive，还有哪些语音操控工具？" />
-  <meta property="og:description" content="千问和 Today HandsFree 能操作哪些应用？MiniMax 和 LiveKit 的演示能试吗？这里按使用条件、数据去向和停止方法逐项说明。" />
+  <meta property="og:title" content="ChatGPT Skydive、千问与 HandsFree 怎么选？" />
+  <meta property="og:description" content="对比 Mac 与 Windows 上的语音控制工具，查各自的开放范围、费用、中文示例、是否依赖云端和屏幕共享范围。另附 MiniMax 与 LiveKit 演示。" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="stylesheet" href="../assets/site.css" />
 </head>
@@ -46,8 +46,8 @@
           <li aria-current="page">同类产品与演示</li>
         </ol>
       </nav>
-      <h1>除了 ChatGPT Skydive，还有哪些语音操控工具？</h1>
-      <p class="case-hero__lead">千问和 Today HandsFree 能操作哪些应用？MiniMax 和 LiveKit 的演示能试吗？这里按使用条件、数据去向和停止方法逐项说明。</p>
+      <h1>ChatGPT Skydive、千问与 HandsFree 怎么选？</h1>
+      <p class="case-hero__lead">对比 Mac 与 Windows 上的语音控制工具，查各自的开放范围、费用、中文示例、是否依赖云端和屏幕共享范围。另附 MiniMax 与 LiveKit 演示。</p>
       <div class="case-hero__tags">
         <span class="tag tag--third">第三方项目</span>
         <span class="tag tag--untested">本站未实测</span>
@@ -65,6 +65,7 @@
         <h2>本页目录</h2>
         <ol>
           <li><a href="#answer">试用条件</a></li>
+          <li><a href="#comparison">语音控制工具对照表</a></li>
           <li><a href="#qwen">千问</a></li>
           <li><a href="#handsfree">Today HandsFree</a></li>
           <li><a href="#minimax">MiniMax Code</a></li>
@@ -75,6 +76,7 @@
           <summary>本页目录</summary>
           <ol>
             <li><a href="#answer">试用条件</a></li>
+            <li><a href="#comparison">语音控制工具对照表</a></li>
             <li><a href="#qwen">千问</a></li>
             <li><a href="#handsfree">Today HandsFree</a></li>
             <li><a href="#minimax">MiniMax Code</a></li>
@@ -92,6 +94,26 @@
           <p>这四项都由第三方开发。要找能在本机运行模型的项目，请看<a href="./open-source-alternatives.html#overview">四个开源项目对比</a>及其<a href="./open-source-alternatives.html#criteria">收录标准</a>。</p>
         </section>
 
+        <section id="comparison" aria-labelledby="comparison-h">
+          <h2 id="comparison-h">千问和 ChatGPT 的 Skydive 有何区别？</h2>
+          <p>两个入口同名，账号和费用各自独立。ChatGPT 用户先查<a href="./cases/missing-from-sidebar.html#step-2">套餐和地区</a>。想在 Mac 上自己选视觉服务，可以看千问。想在 Windows 上试用国产语音控制工具，可以先看 HandsFree 下载条件和邀请码规则。</p>
+          <p class="table-hint" aria-hidden="true">左右滑动表格，查看隐私和中文支持 →</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="tools-cap">
+            <table class="compare tool-table">
+              <caption class="visually-hidden" id="tools-cap">语音控制工具对照表</caption>
+              <thead><tr><th scope="col">工具</th><th scope="col">平台</th><th scope="col">开放状态与费用</th><th scope="col">本地运行与隐私</th><th scope="col">中文支持</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><a href="./cases/first-launch.html">ChatGPT Skydive</a></th><td>Mac / Windows</td><td>符合条件的 Pro 或 Business Premium，超额可用 <a href="./cases/usage-and-credits.html#calculator">credits</a></td><td>云端处理可见画面和聆听期间的声音。<a href="./cases/safety-and-privacy.html#data">数据保留规则</a></td><td>有中文帮助页，中文指令待验证</td></tr>
+                <tr><th scope="row"><a href="#qwen">千问 Qwen Audio Agent</a></th><td>Mac</td><td>已发布，需密钥。费用取决于所用服务</td><td>需语音和视觉服务，可发送主屏截图及转写</td><td>有中文文档，桌面口令待验证</td></tr>
+                <tr><th scope="row"><a href="#handsfree">Today HandsFree</a></th><td>Mac / Windows / Ubuntu</td><td>邀请内测，激活后免费 14 天，有额度限制</td><td>Mac 默认云端语音，可选本机听写。可按需读取窗口</td><td>官网有中文任务演示</td></tr>
+                <tr><th scope="row"><a href="#minimax">MiniMax Code</a></th><td>浏览器</td><td>演示，开放范围和价格未核实</td><td>离线能力和数据去向未核实</td><td>口令待验证</td></tr>
+                <tr><th scope="row"><a href="#livekit">LiveKit Sky</a></th><td>Mac</td><td>开发者示例，远程 GPU 可能收费</td><td>默认示例使用远程 GPU，音视频进入 LiveKit 房间</td><td>口令待验证</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>表中中文资料和演示只说明厂商展示了哪些场景。本站尚未实测中文识别或连续操作。可以在空白文档里试说“写下周五下午三点，改成四点”，检查是否只留下最终时间。需要离线使用时，先看<a href="./open-source-alternatives.html#overview">本地模型对比</a>。</p>
+        </section>
+
         <section id="qwen" aria-labelledby="qwen-h">
           <h2 id="qwen-h">千问 Qwen Audio Agent</h2>
           <p><strong>已发布 · macOS。</strong>千问在 2026 年 12 月 26 日发布的 <a href="https://github.com/QwenAudio/qwen-audio-agent/releases/tag/v2.3.0" rel="noopener">v2.3.0</a> 中把这项功能也命名为 Skydive。它在千问自己的应用里运行，能按语音操作鼠标和键盘、标注屏幕，也能在任务中途改指令。</p>
@@ -106,7 +128,7 @@
         <section id="handsfree" aria-labelledby="handsfree-h">
           <h2 id="handsfree-h">Today HandsFree</h2>
           <p><strong>邀请内测。</strong><a href="https://handsfree.todayai.cn/" rel="noopener">Today AI 官网</a>展示了临时改查高铁、把车次整理到 Word 的过程。申请后，邀请码通过邮件分批发放。官网标明内测免费，激活后可用 14 天。</p>
-          <p><a href="https://handsfree.todayai.cn/download" rel="noopener">下载页</a>列出Apple 芯片 Mac（macOS 26+）、Windows 10/11 和 Ubuntu 20.04+。后两者均列出 x64 和 ARM64。服务条款和隐私政策主要描述 Mac 版，其他系统的权限和停止方式还需单独核实。</p>
+          <p><a href="https://handsfree.todayai.cn/download" rel="noopener">下载页</a>列出 Apple 芯片 Mac（macOS 26+）、Windows 10/11 和 Ubuntu 20.04+。后两者均列出 x64 和 ARM64。服务条款和隐私政策主要描述 Mac 版，其他系统的权限和停止方式还需单独核实。</p>
           <ul>
             <li><strong>Mac 上的数据。</strong>按隐私政策，新安装后同意并连接时，默认使用连续云端语音。麦克风未静音时，音频会持续传给 Today。授权后，应用还可按需读取目标窗口画面和文字。</li>
             <li><strong>Mac 上的接管。</strong>条款说明可连按两次 <kbd>Esc</kbd>、点暂停或移动鼠标接手。部分操作会直接生效，别等确认框出现才决定是否中断。</li>
@@ -129,6 +151,8 @@
           <h2 id="sources-h">来源</h2>
           <p class="muted">本站于 <time datetime="2027-01-02">2027-01-02</time> 核对了以下厂商资料和演示报道，尚未安装实测。</p>
           <ul class="sources">
+            <li><a href="https://help.openai.com/zh-hans-cn/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener">OpenAI · Mac 与 Windows 上的 Skydive</a><span>使用资格、用量与数据。</span></li>
+            <li><a href="https://github.com/QwenAudio/qwen-audio-agent" rel="noopener">千问项目主页</a><span>中文文档入口。</span></li>
             <li>
               <a href="https://github.com/QwenAudio/qwen-audio-agent/releases/tag/v2.3.0" rel="noopener" hreflang="en">Qwen Audio Agent v2.3.0</a>
               <span>Mac 版功能、截图范围与停止键。</span>

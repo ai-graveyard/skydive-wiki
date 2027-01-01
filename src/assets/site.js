@@ -57,6 +57,53 @@
     }
   }[lang];
 
+  // Static copy always includes the UTC cutoff, including for crawlers and offline readers.
+  var trialLabels = doc.querySelectorAll("[data-trial-ended]");
+  if (trialLabels.length) {
+    var cutoff = Date.parse("2027-01-02T18:00:00Z");
+    var trialTimer;
+    var updateTrial = function () {
+      window.clearTimeout(trialTimer);
+      var remaining = cutoff - Date.now();
+      if (remaining > 0) {
+        trialTimer = window.setTimeout(updateTrial, Math.min(remaining, 2147483647));
+        return;
+      }
+      trialLabels.forEach(function (label) {
+        label.textContent = label.getAttribute("data-trial-ended");
+      });
+    };
+    updateTrial();
+    window.addEventListener("pageshow", updateTrial);
+    doc.addEventListener("visibilitychange", updateTrial);
+  }
+
+  var calculator = doc.querySelector(".credit-tool");
+  if (calculator) {
+    var minutes = doc.getElementById("paid-minutes");
+    var seconds = doc.getElementById("paid-seconds");
+    var speed = doc.getElementById("paid-speed");
+    var total = calculator.querySelector("output");
+    var formatter = new Intl.NumberFormat(lang, { maximumFractionDigits: 2 });
+    var estimate = function () {
+      var valid = minutes.validity.valid && seconds.validity.valid;
+      minutes.setAttribute("aria-invalid", String(!minutes.validity.valid));
+      seconds.setAttribute("aria-invalid", String(!seconds.validity.valid));
+      if (!valid) {
+        total.textContent = lang === "zh" ? "请输入整数，分钟 0–99999，秒 0–59" :
+          "Use whole minutes (0–99999) and seconds (0–59).";
+        return;
+      }
+      var duration = minutes.valueAsNumber * 60 + seconds.valueAsNumber;
+      total.textContent = formatter.format(duration * Number(speed.value) / 60) + " credits";
+    };
+    calculator.addEventListener("input", estimate);
+    calculator.addEventListener("change", estimate);
+    window.addEventListener("pageshow", estimate);
+    estimate();
+    calculator.hidden = false;
+  }
+
   var live = doc.getElementById("live");
   function announce(msg) {
     if (!live) return;
@@ -318,12 +365,42 @@
     return Array.from(new Set(grams));
   }
 
+  // A symptom or a pair of specific topics can outweigh generic words like "voice control".
+  // Match section suffixes so source, deployed and modal URLs use the same rules.
+  function preferredSection(query) {
+    var q = norm(query.slice(0, 256));
+    if (/计算器|估算器|(?:使用量|额度|用量|费用)计算|\b(calculator|calculate|estimator)\b/.test(q)) return "#calculator";
+    if (/快捷键|组合键|shortcut|hotkey|\bspace\b|空格/.test(q) &&
+        /冲突|没反应|无效|失效|切换输入法|打不开|not working|doesn.t work|conflict|broken/.test(q)) return "#shortcut-help";
+    if (/千问|qwen|hands\s?free/.test(q)) {
+      if (/区别|差别|对比|比较|怎么选|\bvs\b|compar|difference/.test(q)) return "#comparison";
+      if (/下载|安装|download|install/.test(q)) return /千问|qwen/.test(q) ? "#qwen" : "#handsfree";
+    }
+    if (/国产|国内替代|国内平替/.test(q) && !/开源|离线/.test(q)) return "#comparison";
+    if (/mac|windows/.test(q) && /语音(?:操作|操控|控制)电脑/.test(q) && !/skydive|chatgpt|excel|表格/.test(q)) return "#comparison";
+    if (/消失|不见了|突然没了|突然不能用|disappeared|vanished|no longer available|button gone/.test(q)) return "#lost-access";
+    if (/试用|trial|promo/.test(q) && /到期|结束|过期|截止|\bends?\b|ended|expir|cutoff/.test(q) &&
+        !/替代|平替|alternative/.test(q)) return "#promo";
+    if (/out of usage|额度用完|用量耗尽/.test(q)) return "#out-of-usage";
+    if (/不说话|后台聆听|background listening|silent|silence/.test(q) && /额度|用量|usage|count|消耗/.test(q)) return "#counts";
+    if (/自动扣费|每分钟多少钱|credits per minute|automatically charge/.test(q)) return "#credits";
+    if ((/codex/.test(q) && /共用|共享|share|\bvs\b/.test(q)) ||
+        (/\b5[- ]?(?:hour|小时|h\b)/.test(q) && /weekly|每周|周额度/.test(q))) return "#reset-periods";
+    if (/^(?:skydive |chatgpt )*5[- ]?hour$/.test(q)) return "#hours";
+    if (/录屏|屏幕录像|record (?:my |the )?screen/.test(q) &&
+        !/演示|视频教程|权限|授权|permission|demo/.test(q)) return "#data";
+    if (/excel|sheets|表格|spreadsheet/.test(q) &&
+        /网页|网站|整理|比价|web|sites|collect/.test(q)) return "cross-app-research";
+    return "";
+  }
+
   function runSearch(index, query) {
     var terms = tokenizeQuery(query);
     if (!terms.length) return { results: [], terms: [] };
 
     // Keep "Pro" distinct from "prompt", and "100%" distinct from "Pro 100".
     function searchable(text) { return norm(text).replace(/[a-z0-9]+%?/g, " $& "); }
+    var preferred = preferredSection(query);
     var rows = index.map(function (item) {
       var title = searchable(item.title);
       return { item: item, title: title, hay: title + searchable([item.desc, item.keywords, item.cat].join(" ")) };
@@ -360,6 +437,13 @@
     var results = ranked.filter(function (row) {
       return row.hits && row.hits === ranked[0].hits;
     }).map(function (row) { return row.item; });
+    if (preferred) {
+      var best = index.find(function (item) {
+        return preferred[0] === "#" ? item.url.endsWith(preferred) :
+          item.url.includes("/" + preferred) && item.url.endsWith("#answer");
+      });
+      if (best) results = [best].concat(results.filter(function (item) { return item !== best; }));
+    }
     return { results: results, terms: terms };
   }
 
