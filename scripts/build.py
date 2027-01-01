@@ -54,11 +54,13 @@ EN_CASE = "en/cases/edit-a-slide-chart.html"
 ZH_CASE = "zh/cases/edit-a-slide-chart.html"
 EN_ALT = "en/open-source-alternatives.html"
 ZH_ALT = "zh/open-source-alternatives.html"
+EN_PRODUCTS = "en/voice-control.html"
+ZH_PRODUCTS = "zh/voice-control.html"
 
 # Keep sitemap dates tied to content edits, independent of rebuild time.
 LASTMOD = {
-    EN_HOME: "2026-12-30",
-    ZH_HOME: "2026-12-30",
+    EN_HOME: "2027-01-02",
+    ZH_HOME: "2027-01-02",
     "en/cases/first-launch.html": "2026-12-30",
     "zh/cases/first-launch.html": "2026-12-30",
     "en/cases/usage-and-credits.html": "2026-12-30",
@@ -75,8 +77,10 @@ LASTMOD = {
     "zh/cases/cross-app-research.html": "2026-12-30",
     EN_CASE: "2026-12-30",
     ZH_CASE: "2026-12-30",
-    EN_ALT: "2026-12-27",
-    ZH_ALT: "2026-12-27",
+    EN_ALT: "2027-01-02",
+    EN_PRODUCTS: "2027-01-02",
+    ZH_ALT: "2027-01-02",
+    ZH_PRODUCTS: "2027-01-02",
 }
 
 # source page in src/ -> file in dist/
@@ -87,6 +91,8 @@ PAGES = {
     ZH_CASE: ZH_CASE,
     EN_ALT: EN_ALT,
     ZH_ALT: ZH_ALT,
+    EN_PRODUCTS: EN_PRODUCTS,
+    ZH_PRODUCTS: ZH_PRODUCTS,
 }
 STATIC_ASSETS = [
     "favicon.ico",
@@ -125,6 +131,9 @@ RETAINED_ASSETS = {
     # Indexes used by the be85d81 release before adding downloads and official docs.
     "search-en.762381a0.json": "762381a031a4bc40fb3b6cd8ce58359c55baa89959a45f301aa360458906f397",
     "search-zh.619bc19e.json": "619bc19e7fd689ccc4bff7ca41defe5d4a9592481b92733bc8ce72c474a88cc5",
+    # Local search indexes from 6a2b87e before adding third-party voice controls.
+    "search-en.e32776fe.json": "e32776fe8581d6ff8a3e9a46441669383feecf51a8d967683ea83b5af3298007",
+    "search-zh.282d9eab.json": "282d9eabd2f06466220c7863f120afced8471b67eaec0705cff85efafdd20589",
 }
 
 # source page -> language versions; x-default is always the English version
@@ -135,6 +144,8 @@ VERSIONS = {
     ZH_CASE: {"en": EN_CASE, "zh-CN": ZH_CASE},
     EN_ALT: {"en": EN_ALT, "zh-CN": ZH_ALT},
     ZH_ALT: {"en": EN_ALT, "zh-CN": ZH_ALT},
+    EN_PRODUCTS: {"en": EN_PRODUCTS, "zh-CN": ZH_PRODUCTS},
+    ZH_PRODUCTS: {"en": EN_PRODUCTS, "zh-CN": ZH_PRODUCTS},
 }
 
 GUIDES = [
@@ -721,6 +732,8 @@ def validate_page_dates(src, html, footer):
     zh = page_lang(src) == "zh-CN"
     update_label = "内容更新日期" if zh else "Content updated"
     source_label = "官方来源核对日期" if zh else "Official sources checked"
+    if src in (EN_PRODUCTS, ZH_PRODUCTS):
+        source_label = "资料核对日期" if zh else "Sources checked"
     home = src in (EN_HOME, ZH_HOME)
     section = "facts" if home else "sources"
     intro = html.partition(f'<section id="{section}"')[2].partition("</section>")[0]

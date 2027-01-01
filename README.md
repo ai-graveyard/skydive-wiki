@@ -2,7 +2,7 @@
 
 An unofficial, zero-dependency, bilingual (English / Simplified Chinese) guide to **ChatGPT Skydive** — OpenAI's desktop voice-control feature for Mac and Windows (not skydiving, and not affiliated with or endorsed by OpenAI).
 
-本站是 **ChatGPT Skydive** 的非官方双语（英文 / 简体中文）静态指南，介绍 Mac 与 Windows 桌面语音操控能力、权限、快捷键、用量、任务案例与第三方开源替代方案，与 OpenAI 无关联。
+本站是 **ChatGPT Skydive** 的非官方双语（英文 / 简体中文）静态指南，介绍 Mac 与 Windows 桌面语音操控能力、权限、快捷键、用量、任务案例、开源替代方案及同类语音操控产品，与 OpenAI 无关联。
 
 ## Structure
 
@@ -49,7 +49,7 @@ The build generates `dist/`. You don’t need to commit or deploy it for these c
 
 `src/assets/retained/` holds four original files from the build of `2d4d662`, verified against two production snapshots, plus the English and Chinese search indexes served by skydive.wiki on 2026-12-27 before the bilingual guide update. It also includes both search indexes from local builds of `1fb8da1` and `a75304f`, and the script from `a75304f`. Older tabs may still request those URLs, especially when opening search for the first time. The build copies only files pinned by full SHA-256 in `RETAINED_ASSETS` to their original paths under `dist/assets/`. Keep the bytes unchanged. A conflict stops the build before it replaces `dist/`.
 
-The two indexes from `be85d81` are also pinned for tabs opened before the download and documentation links were added. Run `python3 -B -m unittest scripts.test_retained_assets` to check retention. For later releases, verify and pin any additional assets that older pages need. Retaining files cannot invalidate a 404 already cached in a browser or change the files available in an earlier deployment.
+The indexes from `6a2b87e` are pinned for tabs opened before the voice control comparison. The two indexes from `be85d81` are also pinned for tabs opened before the download and documentation links were added. Run `python3 -B -m unittest scripts.test_retained_assets` to check retention. For later releases, verify and pin any additional assets that older pages need. Retaining files cannot invalidate a 404 already cached in a browser or change the files available in an earlier deployment.
 
 ### Bilingual articles
 
@@ -57,7 +57,7 @@ Keep the first paragraph of each article’s `#answer` readable on its own. The 
 
 ## AEO Monitor
 
-`aeo-monitor/monitor.py` covers all 20 published pages and 37 bilingual prompts:
+`aeo-monitor/monitor.py` covers all 22 site pages and 37 bilingual prompts:
 
 ```bash
 # Offline pipeline test (no API keys or network required)

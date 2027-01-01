@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice control beyond ChatGPT Skydive | Skydive Wiki (Unofficial)</title>
+  <meta name="description" content="Compare Qwen Audio Agent and Today HandsFree by platform, data sharing and stop controls. See what the MiniMax and LiveKit demos cover." />
+  <link rel="alternate" hreflang="en" href="./voice-control.html" />
+  <link rel="alternate" hreflang="zh-CN" href="../zh/voice-control.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Skydive Wiki" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Voice control beyond ChatGPT Skydive" />
+  <meta property="og:description" content="Compare Qwen Audio Agent and Today HandsFree by platform, data sharing and stop controls. See what the MiniMax and LiveKit demos cover." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="live" class="live" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="./index.html" aria-label="Skydive Wiki home (unofficial)">
+        <span class="brand__name">Skydive Wiki</span>
+        <span class="brand__note">Unofficial</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="./index.html#find">Start here</a></li>
+          <li><a href="./index.html#tasks">By task</a></li>
+          <li><a href="./index.html#demo">Demo</a></li>
+          <li><a href="./open-source-alternatives.html">Alternatives</a></li>
+        </ul>
+      </nav>
+      <a class="search-link" href="./index.html#search" aria-label="Search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.7 10.7 14 14"/></svg><span>Search</span></a>
+      <a class="lang-switch" href="../zh/voice-control.html" hreflang="zh-CN" lang="zh-CN" aria-label="阅读本页的中文版" title="阅读本页的中文版"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap case-hero">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="./index.html">Home</a></li>
+          <li aria-current="page">Voice control tools</li>
+        </ol>
+      </nav>
+      <h1>Voice control beyond ChatGPT Skydive</h1>
+      <p class="case-hero__lead">Compare Qwen Audio Agent and Today HandsFree by platform, data sharing and stop controls. See what the MiniMax and LiveKit demos cover.</p>
+      <div class="case-hero__tags">
+        <span class="tag tag--third">Third-party project</span>
+        <span class="tag tag--untested">Not tested by us</span>
+      </div>
+      <dl class="case-meta">
+        <div><dt>Released</dt><dd>Qwen for Mac</dd></div>
+        <div><dt>Invite beta</dt><dd>HandsFree</dd></div>
+        <div><dt>Demos</dt><dd>MiniMax, LiveKit</dd></div>
+        <div><dt>Content updated</dt><dd><time datetime="2027-01-02">2027-01-02</time></dd></div>
+      </dl>
+    </div>
+
+    <div class="wrap case-layout">
+      <aside class="case-toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#answer">Availability</a></li>
+          <li><a href="#qwen">Qwen Audio Agent</a></li>
+          <li><a href="#handsfree">Today HandsFree</a></li>
+          <li><a href="#minimax">MiniMax Code</a></li>
+          <li><a href="#livekit">LiveKit Sky</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <details>
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#answer">Availability</a></li>
+            <li><a href="#qwen">Qwen Audio Agent</a></li>
+            <li><a href="#handsfree">Today HandsFree</a></li>
+            <li><a href="#minimax">MiniMax Code</a></li>
+            <li><a href="#livekit">LiveKit Sky</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <article class="prose">
+        <section id="answer" aria-labelledby="answer-h">
+          <h2 id="answer-h">Which tools can I try?</h2>
+          <p class="lead">For voice control across desktop apps like ChatGPT Skydive, try Qwen Audio Agent on a Mac or apply for the Today HandsFree beta. MiniMax has shown voice control in a browser. LiveKit offers a Mac demo that developers can build themselves.</p>
+          <p>Imagine asking for flights to Hangzhou, then changing your mind mid-search. “Let’s take the train. Put the departure times in Word.” That takes two skills. The assistant has to change course while it works and move from the browser to a desktop app. A web form demo only shows what happens in the browser.</p>
+          <p>All four tools come from third parties. For models you can run on your own computer, see the <a href="./open-source-alternatives.html#overview">four open-source projects</a> and the <a href="./open-source-alternatives.html#criteria">criteria for that comparison</a>.</p>
+        </section>
+
+        <section id="qwen" aria-labelledby="qwen-h">
+          <h2 id="qwen-h">Qwen Audio Agent</h2>
+          <p><strong>Released for macOS.</strong> Qwen also calls its desktop feature Skydive. It shipped in <a href="https://github.com/QwenAudio/qwen-audio-agent/releases/tag/v2.3.0" rel="noopener">v2.3.0</a> on December 26, 2026. Within Qwen’s own app, you can direct the mouse and keyboard by voice, mark up the screen and change instructions mid-task.</p>
+          <ul>
+            <li><strong>Setup.</strong> Use the Mac app’s embedded Gateway with Qwen Audio Realtime as the voice frontend. Select Skydive under Settings → Backend Agent and configure a vision service and API key.</li>
+            <li><strong>Sharing.</strong> The mode is off by default. Once enabled, even casual remarks can send a screenshot of the entire primary display and recent transcripts to your chosen vision service.</li>
+            <li><strong>Stop.</strong> During a task, press <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>Esc</kbd> to stop and exit. This cannot undo earlier input. The <a href="https://github.com/QwenAudio/qwen-audio-agent/blob/main/docs/desktop/dual-brain.md" rel="noopener">desktop guide</a> says there is no voice command to stop.</li>
+          </ul>
+          <p>The documentation we checked doesn’t say whether sending messages or deleting files always requires confirmation. For a first test, ask it to type a line in a blank document.</p>
+        </section>
+
+        <section id="handsfree" aria-labelledby="handsfree-h">
+          <h2 id="handsfree-h">Today HandsFree</h2>
+          <p><strong>Invite-only beta.</strong> <a href="https://handsfree.todayai.cn/" rel="noopener">Today AI</a> shows a switch from flights to trains mid-search, with the results collected in Word. The company emails invitations in batches and lists 14 days of free beta access after activation.</p>
+          <p>The <a href="https://handsfree.todayai.cn/download" rel="noopener">download page</a> lists macOS 26+ on Apple silicon, Windows 10/11 and Ubuntu 20.04+. It lists x64 and ARM64 for both Windows and Ubuntu. The terms and privacy policy focus on Mac. We haven’t verified permissions or stop controls on the other platforms.</p>
+          <ul>
+            <li><strong>Data on Mac.</strong> The policy says a fresh install defaults to continuous cloud speech after you consent and connect. While unmuted, the microphone streams audio to Today. With permission, the app can also read images and text from the target window on demand.</li>
+            <li><strong>Taking over on Mac.</strong> The terms say you can press <kbd>Esc</kbd> twice, click pause or move the mouse. Some actions take effect immediately, so don’t count on a confirmation prompt.</li>
+          </ul>
+        </section>
+
+        <section id="minimax" aria-labelledby="minimax-h">
+          <h2 id="minimax-h">MiniMax Code · Real-Time BU</h2>
+          <p><strong>Browser preview.</strong> A <a href="https://hub.baai.ac.cn/view/61206" rel="noopener">report hosted by BAAI</a> describes MiniMax taking voice instructions from a browser sidebar to draw on a page, fill in fields and build a survey. The team plans to add this feature to the MiniMax Code browser extension.</p>
+          <p>We couldn’t verify public setup instructions for the real-time voice feature. The demo also leaves open whether it can move from a web page to Word on your desktop.</p>
+        </section>
+
+        <section id="livekit" aria-labelledby="livekit-h">
+          <h2 id="livekit-h">LiveKit · Sky</h2>
+          <p><strong>Mac developer demo.</strong> The <a href="https://github.com/livekit/skydive-demo" rel="noopener">Sky repository</a> offers desktop control or a separate Chromium window. Audio and screen images enter a LiveKit room. Separate components transcribe speech and interpret the screen. Running the default example can incur remote GPU charges.</p>
+          <p>The project says it asks for spoken confirmation before sending, submitting, paying or deleting. Moving the mouse, typing or pressing <kbd>Esc</kbd> twice pauses screen control until you speak again. When you finish, use Stop in the menu bar and check that the GPU instance has shut down.</p>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">Sources</h2>
+          <p class="muted">Checked on <time datetime="2027-01-02">2027-01-02</time> against vendor documentation and demo coverage. We haven’t tested these tools.</p>
+          <ul class="sources">
+            <li>
+              <a href="https://github.com/QwenAudio/qwen-audio-agent/releases/tag/v2.3.0" rel="noopener" hreflang="en">Qwen Audio Agent v2.3.0</a>
+              <span>Mac release, screenshot scope and stop shortcut.</span>
+            </li>
+            <li>
+              <a href="https://github.com/QwenAudio/qwen-audio-agent/blob/main/docs/desktop/dual-brain.md" rel="noopener" hreflang="en">Qwen Audio Agent · Desktop control</a>
+              <span>Voice frontend, vision service and exit controls.</span>
+            </li>
+            <li>
+              <a href="https://handsfree.todayai.cn/" rel="noopener" hreflang="zh-CN">Today HandsFree · Overview</a>
+              <span>Cross-app examples and beta access.</span>
+            </li>
+            <li>
+              <a href="https://handsfree.todayai.cn/download" rel="noopener" hreflang="zh-CN">Today HandsFree · Downloads</a>
+              <span>Platforms, processors and activation.</span>
+            </li>
+            <li>
+              <a href="https://handsfree.todayai.cn/terms" rel="noopener" hreflang="zh-CN">Today HandsFree · Terms</a>
+              <span>Terms covering interruption and unintended actions.</span>
+            </li>
+            <li>
+              <a href="https://handsfree.todayai.cn/privacy" rel="noopener" hreflang="zh-CN">Today HandsFree · Privacy</a>
+              <span>Privacy policy sections 1A and 1C on audio and window data.</span>
+            </li>
+            <li>
+              <a href="https://hub.baai.ac.cn/view/61206" rel="noopener" hreflang="zh-CN">MiniMax Code · Real-Time BU</a>
+              <span>Demo coverage hosted by BAAI, with links to the developer’s posts.</span>
+            </li>
+            <li>
+              <a href="https://github.com/livekit/skydive-demo" rel="noopener" hreflang="en">LiveKit · Sky</a>
+              <span>Architecture, setup, GPU charges and confirmation rules.</span>
+            </li>
+          </ul>
+        </section>
+
+        <nav aria-label="Keep reading">
+          <div class="next">
+            <a href="./index.html#tasks"><small>Back home</small><strong>Browse Skydive cases by task</strong></a>
+            <a href="../zh/voice-control.html" hreflang="zh-CN" lang="zh-CN"><small>中文版</small><strong>同类产品与演示</strong></a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <p><strong>Skydive Wiki (unofficial)</strong></p>
+        <p>Not affiliated with OpenAI. ChatGPT and Skydive are OpenAI product names. For reference only — OpenAI’s documentation is the authority.</p>
+        <p>We haven’t tested these third-party tools. Listing a tool does not imply endorsement.</p>
+        <p>Content updated <time datetime="2027-01-02">2027-01-02</time><br />Sources checked <time datetime="2027-01-02">2027-01-02</time></p>
+        <p class="site-footer__repo">
+          <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">Skydive Wiki on GitHub<span aria-hidden="true">↗</span></a>
+          <span>View source, report issues or contribute.</span>
+        </p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Browse</h2>
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./index.html#tasks">By task</a></li>
+          <li><a href="./index.html#facts">Before you start</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Language</h2>
+        <ul>
+          <li><a href="./voice-control.html" aria-current="page">English</a></li>
+          <li><a href="../zh/voice-control.html" hreflang="zh-CN" lang="zh-CN">中文</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

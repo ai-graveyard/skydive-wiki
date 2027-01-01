@@ -2,7 +2,7 @@
 
 > An unofficial bilingual (English / Simplified Chinese) guide to **ChatGPT Skydive** — OpenAI's desktop voice-control feature for Mac and Windows (not skydiving, and not affiliated with or endorsed by OpenAI).
 
-All facts marked as verified are drawn from OpenAI's official documentation and linked on each page. Practical tips, illustrations, and third-party open-source alternatives are labeled separately (including what remains untested).
+All facts marked as verified are drawn from OpenAI's official documentation and linked on each page. Practical tips, illustrations, and third-party projects and product previews are labeled separately (including what remains untested).
 
 ## English Pages
 
@@ -16,6 +16,7 @@ All facts marked as verified are drawn from OpenAI's official documentation and 
 - [Edit a Slide Chart with Skydive](https://skydive.wiki/en/cases/edit-a-slide-chart): Six steps, copyable sample prompts, how to stop, OpenAI sources, and what remains untested.
 - [Collect Web Info into a Spreadsheet](https://skydive.wiki/en/cases/cross-app-research): Side-by-side browser and Excel / Numbers / Google Sheets workflow with mid-task steering and a [two-row sorting exercise](https://skydive.wiki/en/cases/cross-app-research#example) using fictional prices.
 - [Open-Source Alternatives to ChatGPT Skydive](https://skydive.wiki/en/open-source-alternatives): Compare DeskDive, Freefall, localdive and Opensky by platform, local models, data sharing and stop controls. Based on linked releases. No hands-on testing by this site.
+- [Which voice control tools can I try?](https://skydive.wiki/en/voice-control) — Qwen’s Mac release, the HandsFree beta and demos from MiniMax and LiveKit. No hands-on testing by this site.
 
 ## 中文页面（Simplified Chinese）
 
@@ -29,6 +30,7 @@ All facts marked as verified are drawn from OpenAI's official documentation and 
 - [用 Skydive 修改幻灯片图表](https://skydive.wiki/zh/cases/edit-a-slide-chart): 六个步骤、可复制示例口令、停止方法、OpenAI 官方来源与待实测项。
 - [跨应用收集网页资料并整理成表格](https://skydive.wiki/zh/cases/cross-app-research): 浏览器与 Excel / Numbers / Google Sheets 左右并排工作流，支持中途打断加列排序，附六步流程、可复制口令和[两行虚构报价的排序练习](https://skydive.wiki/zh/cases/cross-app-research#example)。
 - [ChatGPT Skydive 开源替代项目](https://skydive.wiki/zh/open-source-alternatives): 根据各项目发布说明，对比 DeskDive、Freefall、localdive 和 Opensky 的平台、本地模型、数据去向和停止方法。本站未实测。
+- [语音操控电脑，哪些产品可以试？](https://skydive.wiki/zh/voice-control)：千问已发布桌面模式，HandsFree 邀请内测，另有 MiniMax 和 LiveKit 的演示。本站未实测。
 
 ## Site Info
 

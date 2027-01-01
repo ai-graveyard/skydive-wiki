@@ -97,6 +97,8 @@ def _load_public_pages():
         "/zh/cases/edit-a-slide-chart",
         "/en/open-source-alternatives",
         "/zh/open-source-alternatives",
+        "/en/voice-control",
+        "/zh/voice-control",
     ]
 
 

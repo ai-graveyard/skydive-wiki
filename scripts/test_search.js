@@ -95,6 +95,10 @@ test("both indexes route download, documentation and usage questions to their ow
     for (const [target, queries] of [
       ["./cases/first-launch.html#daily", ["Command + D", "Mac Cmd+D", "⌘D",
         lang === "zh" ? "语音和打字" : "switch between voice and typing"]],
+      ["./voice-control.html#handsfree", ["HandsFree", "Today AI"]],
+      ["./voice-control.html#qwen", ["千问", "Qwen Audio Agent"]],
+      ["./voice-control.html#minimax", ["MiniMax", "Real-Time BU"]],
+      ["./voice-control.html#livekit", ["LiveKit"]],
       ["#official-docs", ["skydive docs", "documentation", "官方文档"]],
       ["./cases/first-launch.html#download-mac", ["skydive for mac download", "download",
         "Windows install", "下载", "安装"]],

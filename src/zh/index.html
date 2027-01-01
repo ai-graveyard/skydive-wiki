@@ -131,6 +131,7 @@
         <aside class="updates" aria-label="最近更新">
           <p class="updates__title">最近更新</p>
           <ul>
+            <li><time datetime="2027-01-02">2027-01-02</time><span>新增<a href="./voice-control.html">语音操控电脑的同类产品</a>，对比千问、HandsFree 的使用条件，并介绍 MiniMax 和 LiveKit 的演示。</span></li>
             <li><time datetime="2026-12-30">2026-12-30</time><span>新增<a href="#official-docs">官方文档导航</a>和<a href="./cases/first-launch.html#download-mac">桌面版安装说明</a>。你还可以用<a href="./cases/cross-app-research.html#example">两行报价练习</a>核对表格排序。</span></li>
             <li><time datetime="2026-12-27">2026-12-27</time><span>更新了<a href="./cases/missing-from-sidebar.html#answer">入口排查</a>、<a href="./cases/first-launch.html#answer">权限设置</a>、<a href="./cases/usage-and-credits.html#answer">用量提示</a>和<a href="./open-source-alternatives.html#answer">开源项目本地运行条件</a>。</span></li>
             <li><time datetime="2026-12-25">2026-12-25</time><span>新增<strong>Windows 快捷键与设置</strong>、<a href="./cases/custom-instructions.html">自定义指令模板</a>、<a href="./cases/safety-and-privacy.html">安全与防提示注入</a>、<a href="./cases/cross-app-research.html">跨应用整理到表格</a>；开源替代页更新至 Freefall v0.3.1 / Opensky v0.9.x 并新增 <strong>DeskDive</strong>。</span></li>
@@ -406,9 +407,10 @@
             </ul>
           </div>
           <div id="cat-alt" class="library__group">
-            <div><h3>另见 开源替代项目</h3><p>第三方，与 OpenAI 无关</p></div>
+            <div><h3>开源替代与同类产品</h3><p>第三方，与 OpenAI 无关</p></div>
             <ul class="case-list">
               <li><a class="case-row" href="./open-source-alternatives.html"><span class="case-row__text"><span class="case-row__title">DeskDive、Freefall、localdive、Opensky 对比</span><span class="case-row__desc">哪些版本支持你的设备，屏幕数据发给谁，怎样停止操作</span></span><span class="tag tag--third">第三方项目</span><span class="case-row__arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg></span></a></li>
+              <li><a class="case-row" href="./voice-control.html"><span class="case-row__text"><span class="case-row__title">语音操控电脑，哪些产品可以试？</span><span class="case-row__desc">千问已发布桌面模式，HandsFree 邀请内测，另有 MiniMax 和 LiveKit 的演示</span></span><span class="tag tag--third">第三方项目</span><span class="case-row__arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg></span></a></li>
             </ul>
           </div>
         </div>
@@ -446,7 +448,7 @@
           <div><span class="tag tag--advice">本站建议</span><p>本站整理的做法，比如先存副本。合理，但不是官方要求。</p></div>
           <div><span class="tag tag--illus">示意</span><p>为说明流程而画的图或动画，不是录屏，界面与真实产品不同。</p></div>
           <div><span class="tag tag--untested">待实测</span><p>还没有在真机上验证。实测后会补上录屏、版本号和日期。</p></div>
-          <div><span class="tag tag--third">第三方项目</span><p>既不是 OpenAI 的产品，也不是本站的。信息取自项目自己的说明，不代表本站推荐。</p></div>
+          <div><span class="tag tag--third">第三方项目</span><p>由其他团队开发。信息来自项目文档或演示报道，收录不代表本站推荐。</p></div>
         </div>
       </div>
     </section>
@@ -457,7 +459,7 @@
       <div>
         <p><strong>Skydive Wiki（非官方）</strong></p>
         <p>本站与 OpenAI 无关联。ChatGPT 和 Skydive 是 OpenAI 的产品名称。内容仅供参考，请以 OpenAI 官方说明为准。</p>
-        <p>内容更新日期 <time datetime="2026-12-30">2026-12-30</time><br />官方来源核对日期 <time datetime="2026-12-30">2026-12-30</time></p>
+        <p>内容更新日期 <time datetime="2027-01-02">2027-01-02</time><br />官方来源核对日期 <time datetime="2026-12-30">2026-12-30</time></p>
         <p class="site-footer__repo">
           <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">本站 GitHub 仓库<span aria-hidden="true">↗</span></a>
           <span>查看源码、反馈问题或参与贡献</span>
@@ -503,6 +505,11 @@
     {"title": "OpenAI 官方发布直播", "desc": "真实演示，英文，23:13，YouTube 外链。", "cat": "真实演示", "url": "#demo", "keywords": "视频 演示 直播 录屏 youtube demo"},
     {"title": "标注说明", "desc": "官方已核实、本站建议、示意、待实测、第三方项目分别是什么意思。", "cat": "关于本站", "url": "#labels", "keywords": "标注 示意 待实测 核实 来源 非官方 第三方"},
     {"title": "开源替代项目", "desc": "对比四个项目的本地模型、平台、数据去向和停止方法。本站未实测。", "cat": "第三方项目", "url": "./open-source-alternatives.html#answer", "keywords": "开源 替代 替代品 免费 平替 deskdive opensky freefall localdive windows linux 离线 本地 ollama github 用不了 没有资格 地区"},
+    {"title": "语音操控电脑，哪些产品可以试？", "desc": "千问已发布桌面模式，HandsFree 邀请内测，另有 MiniMax 和 LiveKit 的演示", "cat": "同类产品与演示", "url": "./voice-control.html#answer", "keywords": "同类产品 国产版 竞品 厂商 语音控制 类似 skydive alternatives competitors voice control"},
+    {"title": "千问 Qwen Audio Agent", "desc": "macOS 的 Skydive 模式需要视觉模型服务，了解截图范围与停止键。", "cat": "同类产品与演示", "url": "./voice-control.html#qwen", "keywords": "千问 阿里 qwen audio agent macos skydive mode"},
+    {"title": "Today AI · HandsFree", "desc": "邀请码、各系统的下载条件和 Mac 上的暂停方法。", "cat": "同类产品与演示", "url": "./voice-control.html#handsfree", "keywords": "today ai handsfree hands free tango 内测 邀请码"},
+    {"title": "MiniMax Code · Real-Time BU", "desc": "浏览器语音操作演示，尚未核实公开开放范围。", "cat": "同类产品与演示", "url": "./voice-control.html#minimax", "keywords": "minimax real-time bu browser use 浏览器 插件"},
+    {"title": "LiveKit · Sky", "desc": "Mac 开发者演示，需自行搭建并留意 GPU 费用。", "cat": "同类产品与演示", "url": "./voice-control.html#livekit", "keywords": "livekit sky demo 开发者 演示"},
     {"title": "DeskDive", "desc": "提供 Apple 芯片与 Intel Mac、Windows 和 Linux 版本，附确认机制和 MCP 说明。", "cat": "第三方项目 · 开源替代", "url": "./open-source-alternatives.html#deskdive", "keywords": "deskdive rust 开源 替代 linux intel mac windows mcp 确认"},
     {"title": "Freefall", "desc": "Apple 芯片 Mac 安装包、Windows 和 Linux 预览版及操作确认机制。", "cat": "第三方项目 · 开源替代", "url": "./open-source-alternatives.html#freefall", "keywords": "freefall 开源 替代 mac dry-run guide mcp 密码 涂黑"},
     {"title": "localdive", "desc": "v0.2.5 默认全本地运行（Ollama / Deixis），127.0.0.1 通道隔离与固定规则确认。", "cat": "第三方项目 · 开源替代", "url": "./open-source-alternatives.html#localdive", "keywords": "localdive 开源 替代 本地 离线 ollama deixis 隐私 windows linux"},

@@ -67,7 +67,7 @@ class SiteTest(unittest.TestCase):
     def test_answers_match_visible_content_and_sources(self):
         mirror = (self.out / "llms-full.txt").read_text(encoding="utf-8")
         for lang in ("en", "zh"):
-            for slug in ("cases/edit-a-slide-chart", "open-source-alternatives",
+            for slug in ("cases/edit-a-slide-chart", "open-source-alternatives", "voice-control",
                          *(f"cases/{name}" for name in build.GUIDES)):
                 path = f"/{lang}/{slug}"
                 with self.subTest(path=path):

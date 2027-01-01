@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>除了 ChatGPT Skydive，还有哪些语音操控工具？ · Skydive Wiki（非官方）</title>
+  <meta name="description" content="千问和 Today HandsFree 能操作哪些应用？MiniMax 和 LiveKit 的演示能试吗？这里按使用条件、数据去向和停止方法逐项说明。" />
+  <link rel="alternate" hreflang="zh-CN" href="./voice-control.html" />
+  <link rel="alternate" hreflang="en" href="../en/voice-control.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Skydive Wiki" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="除了 ChatGPT Skydive，还有哪些语音操控工具？" />
+  <meta property="og:description" content="千问和 Today HandsFree 能操作哪些应用？MiniMax 和 LiveKit 的演示能试吗？这里按使用条件、数据去向和停止方法逐项说明。" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="live" class="live" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="./index.html" aria-label="Skydive Wiki 首页（非官方）">
+        <span class="brand__name">Skydive Wiki</span>
+        <span class="brand__note">非官方</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="./index.html#find">开始前</a></li>
+          <li><a href="./index.html#tasks">按任务找</a></li>
+          <li><a href="./index.html#demo">官方演示</a></li>
+          <li><a href="./open-source-alternatives.html">开源替代</a></li>
+        </ul>
+      </nav>
+      <a class="search-link" href="./index.html#search" aria-label="搜索"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.7 10.7 14 14"/></svg><span>搜索</span></a>
+      <a class="lang-switch" href="../en/voice-control.html" hreflang="en" lang="en" aria-label="Read this page in English" title="Read this page in English"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap case-hero">
+      <nav class="crumbs" aria-label="面包屑">
+        <ol>
+          <li><a href="./index.html">首页</a></li>
+          <li aria-current="page">同类产品与演示</li>
+        </ol>
+      </nav>
+      <h1>除了 ChatGPT Skydive，还有哪些语音操控工具？</h1>
+      <p class="case-hero__lead">千问和 Today HandsFree 能操作哪些应用？MiniMax 和 LiveKit 的演示能试吗？这里按使用条件、数据去向和停止方法逐项说明。</p>
+      <div class="case-hero__tags">
+        <span class="tag tag--third">第三方项目</span>
+        <span class="tag tag--untested">本站未实测</span>
+      </div>
+      <dl class="case-meta">
+        <div><dt>已发布</dt><dd>千问 Mac 版</dd></div>
+        <div><dt>邀请内测</dt><dd>HandsFree</dd></div>
+        <div><dt>技术演示</dt><dd>MiniMax、LiveKit</dd></div>
+        <div><dt>内容更新日期</dt><dd><time datetime="2027-01-02">2027-01-02</time></dd></div>
+      </dl>
+    </div>
+
+    <div class="wrap case-layout">
+      <aside class="case-toc" aria-label="本页目录">
+        <h2>本页目录</h2>
+        <ol>
+          <li><a href="#answer">试用条件</a></li>
+          <li><a href="#qwen">千问</a></li>
+          <li><a href="#handsfree">Today HandsFree</a></li>
+          <li><a href="#minimax">MiniMax Code</a></li>
+          <li><a href="#livekit">LiveKit Sky</a></li>
+          <li><a href="#sources">来源</a></li>
+        </ol>
+        <details>
+          <summary>本页目录</summary>
+          <ol>
+            <li><a href="#answer">试用条件</a></li>
+            <li><a href="#qwen">千问</a></li>
+            <li><a href="#handsfree">Today HandsFree</a></li>
+            <li><a href="#minimax">MiniMax Code</a></li>
+            <li><a href="#livekit">LiveKit Sky</a></li>
+            <li><a href="#sources">来源</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <article class="prose">
+        <section id="answer" aria-labelledby="answer-h">
+          <h2 id="answer-h">哪些已经可以试用？</h2>
+          <p class="lead">想找和 ChatGPT Skydive 类似、能用语音跨应用操作电脑的工具，可以先看千问 Qwen Audio Agent 的 Mac 版，或申请 Today HandsFree 内测。MiniMax 展示了浏览器里的语音操作，LiveKit 则提供了需要自己搭建的 Mac 演示。</p>
+          <p>假设你说“查一下去杭州的机票”，半路又改口“坐高铁吧，把车次整理到 Word”。这里有两个要求，一是执行中能改主意，二是能从网页切换到桌面应用。只看一段网页填表演示，还判断不了第二点。</p>
+          <p>这四项都由第三方开发。要找能在本机运行模型的项目，请看<a href="./open-source-alternatives.html#overview">四个开源项目对比</a>及其<a href="./open-source-alternatives.html#criteria">收录标准</a>。</p>
+        </section>
+
+        <section id="qwen" aria-labelledby="qwen-h">
+          <h2 id="qwen-h">千问 Qwen Audio Agent</h2>
+          <p><strong>已发布 · macOS。</strong>千问在 2026 年 12 月 26 日发布的 <a href="https://github.com/QwenAudio/qwen-audio-agent/releases/tag/v2.3.0" rel="noopener">v2.3.0</a> 中把这项功能也命名为 Skydive。它在千问自己的应用里运行，能按语音操作鼠标和键盘、标注屏幕，也能在任务中途改指令。</p>
+          <ul>
+            <li><strong>使用条件。</strong>使用 Mac 桌面版内置的 Gateway，语音前端选择 Qwen Audio Realtime，在 Settings → Backend Agent 选择 Skydive，并配置视觉模型服务和 API 密钥。</li>
+            <li><strong>共享范围。</strong>该模式默认关闭。开启后，即使是闲聊，主屏幕完整截图和近期语音转写也可能发给你配置的视觉服务。</li>
+            <li><strong>停止。</strong>执行期间按 <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>Esc</kbd> 停止并退出。按键无法撤回已经发出的输入。<a href="https://github.com/QwenAudio/qwen-audio-agent/blob/main/docs/desktop/dual-brain.md" rel="noopener">桌面控制文档</a>说明不支持语音叫停。</li>
+          </ul>
+          <p>所查文档未说明发送消息、删除文件前是否一定会询问。第一次尝试时，建议只让它在空白文档里输入一行字。</p>
+        </section>
+
+        <section id="handsfree" aria-labelledby="handsfree-h">
+          <h2 id="handsfree-h">Today HandsFree</h2>
+          <p><strong>邀请内测。</strong><a href="https://handsfree.todayai.cn/" rel="noopener">Today AI 官网</a>展示了临时改查高铁、把车次整理到 Word 的过程。申请后，邀请码通过邮件分批发放。官网标明内测免费，激活后可用 14 天。</p>
+          <p><a href="https://handsfree.todayai.cn/download" rel="noopener">下载页</a>列出Apple 芯片 Mac（macOS 26+）、Windows 10/11 和 Ubuntu 20.04+。后两者均列出 x64 和 ARM64。服务条款和隐私政策主要描述 Mac 版，其他系统的权限和停止方式还需单独核实。</p>
+          <ul>
+            <li><strong>Mac 上的数据。</strong>按隐私政策，新安装后同意并连接时，默认使用连续云端语音。麦克风未静音时，音频会持续传给 Today。授权后，应用还可按需读取目标窗口画面和文字。</li>
+            <li><strong>Mac 上的接管。</strong>条款说明可连按两次 <kbd>Esc</kbd>、点暂停或移动鼠标接手。部分操作会直接生效，别等确认框出现才决定是否中断。</li>
+          </ul>
+        </section>
+
+        <section id="minimax" aria-labelledby="minimax-h">
+          <h2 id="minimax-h">MiniMax Code · Real-Time BU</h2>
+          <p><strong>浏览器功能预告。</strong>据<a href="https://hub.baai.ac.cn/view/61206" rel="noopener">智源社区收录的报道</a>，MiniMax 团队展示了从浏览器侧边栏发出语音指令，在网页上画图、填表和搭问卷。团队计划将这项功能加入 MiniMax Code 浏览器插件。</p>
+          <p>目前未查到这项实时语音功能面向普通用户的启用说明。演示也没有展示从网页切换到本机 Word 的过程。</p>
+        </section>
+
+        <section id="livekit" aria-labelledby="livekit-h">
+          <h2 id="livekit-h">LiveKit · Sky</h2>
+          <p><strong>Mac 开发者演示。</strong><a href="https://github.com/livekit/skydive-demo" rel="noopener">Sky 仓库</a>提供桌面和独立 Chromium 窗口两种模式。语音和屏幕画面进入 LiveKit 房间，语音转写和屏幕分析由不同组件完成。按默认示例启动可能产生远程 GPU 费用。</p>
+          <p>项目说明，发送、提交、付款和删除前需要口头确认。移动鼠标、打字或连按两次 <kbd>Esc</kbd> 会暂停屏幕操作，下一次说话可能让它恢复。结束演示时请用菜单栏的 Stop，并检查 GPU 实例是否已停止。</p>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">来源</h2>
+          <p class="muted">本站于 <time datetime="2027-01-02">2027-01-02</time> 核对了以下厂商资料和演示报道，尚未安装实测。</p>
+          <ul class="sources">
+            <li>
+              <a href="https://github.com/QwenAudio/qwen-audio-agent/releases/tag/v2.3.0" rel="noopener" hreflang="en">Qwen Audio Agent v2.3.0</a>
+              <span>Mac 版功能、截图范围与停止键。</span>
+            </li>
+            <li>
+              <a href="https://github.com/QwenAudio/qwen-audio-agent/blob/main/docs/desktop/dual-brain.md" rel="noopener" hreflang="en">Qwen Audio Agent · Desktop control</a>
+              <span>语音前端、视觉服务和退出方式。</span>
+            </li>
+            <li>
+              <a href="https://handsfree.todayai.cn/" rel="noopener" hreflang="zh-CN">Today HandsFree · 官网</a>
+              <span>跨应用演示和内测条件。</span>
+            </li>
+            <li>
+              <a href="https://handsfree.todayai.cn/download" rel="noopener" hreflang="zh-CN">Today HandsFree · 下载</a>
+              <span>下载平台、芯片和激活要求。</span>
+            </li>
+            <li>
+              <a href="https://handsfree.todayai.cn/terms" rel="noopener" hreflang="zh-CN">Today HandsFree · 服务条款</a>
+              <span>服务条款中的接管方式和误操作提示。</span>
+            </li>
+            <li>
+              <a href="https://handsfree.todayai.cn/privacy" rel="noopener" hreflang="zh-CN">Today HandsFree · 隐私政策</a>
+              <span>隐私政策第 1A、1C 节的语音与窗口数据说明。</span>
+            </li>
+            <li>
+              <a href="https://hub.baai.ac.cn/view/61206" rel="noopener" hreflang="zh-CN">MiniMax Code · Real-Time BU</a>
+              <span>智源社区转载的演示报道，附研发负责人原帖链接。</span>
+            </li>
+            <li>
+              <a href="https://github.com/livekit/skydive-demo" rel="noopener" hreflang="en">LiveKit · Sky</a>
+              <span>架构、运行条件、GPU 费用和操作确认。</span>
+            </li>
+          </ul>
+        </section>
+
+        <nav aria-label="继续阅读">
+          <div class="next">
+            <a href="./index.html#tasks"><small>返回首页</small><strong>按任务浏览 Skydive 案例</strong></a>
+            <a href="../en/voice-control.html" hreflang="en" lang="en"><small>English version</small><strong>Voice control tools</strong></a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <p><strong>Skydive Wiki（非官方）</strong></p>
+        <p>本站与 OpenAI 无关联。ChatGPT 和 Skydive 是 OpenAI 的产品名称。内容仅供参考，请以 OpenAI 官方说明为准。</p>
+        <p>本站未实测这些第三方工具，收录不代表推荐。</p>
+        <p>内容更新日期 <time datetime="2027-01-02">2027-01-02</time><br />资料核对日期 <time datetime="2027-01-02">2027-01-02</time></p>
+        <p class="site-footer__repo">
+          <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">本站 GitHub 仓库<span aria-hidden="true">↗</span></a>
+          <span>查看源码、反馈问题或参与贡献</span>
+        </p>
+      </div>
+      <nav aria-label="页脚导航">
+        <h2>浏览</h2>
+        <ul>
+          <li><a href="./index.html">首页</a></li>
+          <li><a href="./index.html#tasks">按任务找</a></li>
+          <li><a href="./index.html#facts">开始前要确认的事</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>语言</h2>
+        <ul>
+          <li><a href="../en/voice-control.html" hreflang="en" lang="en">English</a></li>
+          <li><a href="./voice-control.html" aria-current="page">中文</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>
