@@ -50,7 +50,9 @@ test("the bilingual question panel returns focused results", () => {
     missing: "missing-from-sidebar", permissions: "#fact-permissions", stop: "#fact-stop",
     quit: "first-launch", privacy: "safety-and-privacy.html#data", usage: "usage-and-credits",
     "custom-instructions": "custom-instructions", "prompt-injection": "safety-and-privacy",
-    alternatives: "open-source-alternatives.html#answer", chart: "edit-a-slide-chart"
+    alternatives: "open-source-alternatives.html#answer", chart: "edit-a-slide-chart",
+    "organize-downloads": "organize-downloads", "plan-your-week": "plan-your-week",
+    "draft-an-email": "draft-an-email"
   };
   for (const { id, lang, prompt } of prompts) {
     const hits = search(lang, prompt);
@@ -235,5 +237,22 @@ test("paid credits use seconds and never show the previous estimate for invalid 
     seconds.validity.valid = false;
     events.input();
     assert.match(output.textContent, /0–59/);
+  }
+});
+
+test("office tasks stay distinct from installation and weekly plan searches", () => {
+  for (const [target, en, zh] of [
+    ["organize-downloads.html#answer", "clean up my downloads", "ChatGPT Skydive 整理下载文件夹"],
+    ["organize-downloads.html#answer", "sort files in Finder", "下载文件夹归类"],
+    ["plan-your-week.html#answer", "plan my week", "帮我整理一周日程"],
+    ["plan-your-week.html#answer", "calendar conflicts", "会议时间冲突"],
+    ["draft-an-email.html#answer", "draft an email without sending", "帮我起草邮件不要发送"],
+    ["draft-an-email.html#answer", "reply to a customer", "邮件草稿"],
+    ["first-launch.html#download-mac", "Skydive downloads", "Skydive 下载"],
+    ["usage-and-credits.html#hours", "Skydive plan", "每周能用多久"]
+  ]) {
+    for (const [lang, q] of [["en", en], ["zh", zh]]) {
+      assert.ok(search(lang, q)[0]?.endsWith(target), q);
+    }
   }
 });

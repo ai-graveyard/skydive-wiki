@@ -75,6 +75,12 @@ LASTMOD = {
     "zh/cases/safety-and-privacy.html": "2026-12-30",
     "en/cases/cross-app-research.html": "2026-12-30",
     "zh/cases/cross-app-research.html": "2026-12-30",
+    "en/cases/organize-downloads.html": "2027-01-02",
+    "zh/cases/organize-downloads.html": "2027-01-02",
+    "en/cases/plan-your-week.html": "2027-01-02",
+    "zh/cases/plan-your-week.html": "2027-01-02",
+    "en/cases/draft-an-email.html": "2027-01-02",
+    "zh/cases/draft-an-email.html": "2027-01-02",
     EN_CASE: "2026-12-30",
     ZH_CASE: "2026-12-30",
     EN_ALT: "2027-01-02",
@@ -111,6 +117,11 @@ FINGERPRINTED_ASSETS = [
 
 # Old tabs still request these exact paths. Never point new HTML at them.
 RETAINED_ASSETS = {
+    # From 18c470a, before publishing the office exercises.
+    "site.dbf54a1c.js": "dbf54a1c67d0b1960ad345565a04470e2a578c0b72e75fbb3eb34989c20a76a8",
+    "site.cd2cc7cb.css": "cd2cc7cbfdbb040ec3582745500e5ba4ea0c91856c8751c37e8517be378328fc",
+    "search-en.8e87b55b.json": "8e87b55b241bdbd44a6057d9566389da28b1e83c510d6820868aca265470d243",
+    "search-zh.28efe9cb.json": "28efe9cb719b219a33b8a10f6fc7d86a353f292416de969f5d51ecb95d311363",
     # Previous release ac2c822, including the indexes loaded on demand by open tabs.
     "site.b46d3b54.js": "b46d3b5460a92fa5d4ff9e75e3dacfc186081355c67f02e8763ec4e66f832587",
     "site.de2b61b8.css": "de2b61b8eb16215f4f35ec7a26f8a7dc4ec16baf23b2d25527e55d321078fce8",
@@ -163,6 +174,9 @@ GUIDES = [
     "custom-instructions",
     "safety-and-privacy",
     "cross-app-research",
+    "organize-downloads",
+    "plan-your-week",
+    "draft-an-email",
 ]
 for slug in GUIDES:
     en, zh = f"en/cases/{slug}.html", f"zh/cases/{slug}.html"

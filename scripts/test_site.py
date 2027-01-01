@@ -259,7 +259,9 @@ class SiteTest(unittest.TestCase):
                     ("cases/edit-a-slide-chart", "2026-12-27"), ("cases/first-launch", "2026-12-27"),
                     ("cases/missing-from-sidebar", "2026-12-27"), ("cases/show-me-where", "2026-12-16"),
                     ("cases/safety-and-privacy", "2026-12-30"), ("cases/custom-instructions", "2026-12-25"),
-                    ("cases/cross-app-research", "2026-12-25")):
+                    ("cases/cross-app-research", "2026-12-25"),
+                    ("cases/organize-downloads", "2027-01-02"), ("cases/plan-your-week", "2027-01-02"),
+                    ("cases/draft-an-email", "2027-01-02")):
                 src = f"{lang}/{slug}.html"
                 path = build.clean_path(src)
                 with self.subTest(path=path):
@@ -339,6 +341,29 @@ class SiteTest(unittest.TestCase):
             for url in (home, usage, f"/{lang}/cases/missing-from-sidebar"):
                 self.assertIn("data-trial-ended=", self.pages[url])
                 self.assertIn('datetime="2027-01-02T18:00:00Z"', self.pages[url])
+
+    def test_office_cases_have_worked_examples_prompts_and_steps(self):
+        directory = (self.out / "llms.txt").read_text(encoding="utf-8")
+        mirror = (self.out / "llms-full.txt").read_text(encoding="utf-8")
+        for lang, home in (("en", "/"), ("zh", "/zh/")):
+            self.assertNotIn("case-row--planned", self.pages[home])
+            for slug, rows in (("organize-downloads", 4), ("plan-your-week", 5), ("draft-an-email", 3)):
+                path = f"/{lang}/cases/{slug}"
+                with self.subTest(path=path):
+                    page = self.pages[path]
+                    self.assertIn(f'class="case-row" href="{path}"', self.pages[home])
+                    self.assertIn(f'({build.ORIGIN}{path}#example)', directory)
+                    self.assertIn(f'<{build.ORIGIN}{path}#example>', mirror)
+                    self.assertIn('<details class="practice-check">', page)
+                    self.assertEqual(page.count('scope="row"'), rows)
+                    self.assertEqual(re.findall(r'data-copy="([^"]+)"', page),
+                                     ["practice-data", "prompt-1", "prompt-2"])
+                    for target in ("practice-data", "prompt-1", "prompt-2"):
+                        self.assertEqual(page.count(f'id="{target}"'), 1)
+                    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+                    steps = next(obj["step"] for obj in map(json.loads, blocks) if obj["@type"] == "HowTo")
+                    self.assertEqual([step["url"] for step in steps],
+                                     [f"{build.ORIGIN}{path}#step-{i}" for i in range(1, 6)])
 
     def test_missing_or_empty_index_fails(self):
         for html in ('', '<script type="application/json" id="search-index">[]</script>'):

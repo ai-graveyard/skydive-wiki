@@ -1174,3 +1174,16 @@ a.case-row:is(:hover, :focus-visible) .case-row__arrow { background: var(--accen
 @media (max-width: 480px) {
   .rates :is(th, td), .rates thead th { font-size: 13px; padding: 9px 5px; }
 }
+
+/* Native disclosure keeps the worked answer usable without JavaScript. */
+.practice-check { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-soft); }
+.practice-check summary { padding: 14px 18px; font-weight: 600; color: var(--accent); cursor: pointer; }
+.practice-check summary:focus-visible { outline-offset: 2px; }
+.practice-check p { padding: 0 18px 18px; margin: 0; }
+.practice-copy {
+  display: block; margin: 0 0 16px auto; min-height: 44px; padding-inline: 16px;
+  background: var(--tint); color: var(--accent); border-color: transparent;
+}
+.practice-copy[hidden] { display: none; }
+.practice-copy:hover { border-color: currentColor; }
+.practice-copy + .say__error { color: var(--ink-2); }

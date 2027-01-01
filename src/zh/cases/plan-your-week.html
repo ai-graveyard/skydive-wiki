@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>用 ChatGPT Skydive 整理一周日程，找出会议冲突 · Skydive Wiki（非官方）</title>
+  <meta name="description" content="从周视图找出重叠会议，预留通勤时间，安排两段专注工作。先检查日程草案，保留原日历，不发邀请。" />
+  <link rel="alternate" hreflang="zh-CN" href="./plan-your-week.html" />
+  <link rel="alternate" hreflang="en" href="../../en/cases/plan-your-week.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Skydive Wiki" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="用 ChatGPT Skydive 整理一周日程，找出会议冲突" />
+  <meta property="og:description" content="从周视图找出重叠会议，预留通勤时间，安排两段专注工作。先检查日程草案，保留原日历，不发邀请。" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="live" class="live" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="../index.html" aria-label="Skydive Wiki 首页（非官方）">
+        <span class="brand__name">Skydive Wiki</span>
+        <span class="brand__note">非官方</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../index.html#find">开始前</a></li>
+          <li><a href="../index.html#tasks" aria-current="true">按任务找</a></li>
+          <li><a href="../index.html#demo">官方演示</a></li>
+          <li><a href="../open-source-alternatives.html">开源替代</a></li>
+        </ul>
+      </nav>
+      <a class="search-link" href="../index.html#search" aria-label="搜索"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.7 10.7 14 14"/></svg><span>搜索</span></a>
+      <a class="lang-switch" href="../../en/cases/plan-your-week.html" hreflang="en" lang="en" aria-label="Read this case in English" title="Read this case in English"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap case-hero">
+      <nav class="crumbs" aria-label="面包屑">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#cat-comms">日历与邮件</a></li>
+          <li aria-current="page">每周计划</li>
+        </ol>
+      </nav>
+      <h1>整理一周日程，先找出时间冲突</h1>
+      <p class="case-hero__lead">周一 10 点看起来有空，但另一场会还没结束，会后还要赶路。算一算，最早几点能留出完整的一小时？</p>
+      <div class="case-hero__tags">
+        <span class="tag tag--advice">本站建议</span>
+        <span class="tag tag--untested">本站待实测</span>
+      </div>
+      <dl class="case-meta">
+        <div><dt>任务类别</dt><dd>每周计划</dd></div>
+        <div><dt>平台</dt><dd>Mac 与 Windows</dd></div>
+        <div><dt>注意事项</dt><dd>误发邀请</dd></div>
+        <div><dt>内容更新日期</dt><dd><time datetime="2027-01-02">2027-01-02</time></dd></div>
+      </dl>
+    </div>
+
+    <div class="wrap case-layout">
+      <aside class="case-toc" aria-label="本页目录">
+        <h2>本页目录</h2>
+        <ol>
+          <li><a href="#answer">简要回答</a></li>
+          <li><a href="#before">准备工作</a></li>
+          <li><a href="#example">练习与答案</a></li>
+          <li><a href="#steps">步骤与口令</a></li>
+          <li><a href="#recovery">出错后怎么办</a></li>
+          <li><a href="#untested">耗时与用量</a></li>
+          <li><a href="#sources">来源</a></li>
+        </ol>
+        <details>
+          <summary>本页目录</summary>
+          <ol>
+            <li><a href="#answer">简要回答</a></li>
+            <li><a href="#before">准备工作</a></li>
+            <li><a href="#example">练习与答案</a></li>
+            <li><a href="#steps">步骤与口令</a></li>
+            <li><a href="#recovery">出错后怎么办</a></li>
+            <li><a href="#untested">耗时与用量</a></li>
+            <li><a href="#sources">来源</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <article class="prose">
+        <section id="answer" aria-labelledby="answer-h">
+          <h2 id="answer-h">怎么让 Skydive 帮我排一周的日程？</h2>
+          <p>把一周的日期、时区和去掉隐私信息的忙碌时段交给 ChatGPT Skydive。先标出重叠和缓冲时间，再把可选时段写进笔记。对照日历检查草案，确认后自己决定是否修改日程。</p>
+          <p>先看<a href="#example">练习材料</a>，再逐条使用<a href="#steps">两条示例口令</a>。以下流程尚未经过真机实测。</p>
+        </section>
+
+        <section id="before" aria-labelledby="before-h">
+          <h2 id="before-h">开始前准备什么？</h2>
+          <p>在日历周视图中检查显示了哪些日历，别漏掉重复会议和全天事项。只把忙碌时间复制进空白笔记，用 A、B、C 替代姓名和会议链接。练习时用下方虚构的一周，关闭日历。</p>
+          <p>按 OpenAI 的说明，话还没说完，操作就可能开始。练习时建议先静音，完整输入每条口令。收起含隐私的窗口，忽略<a href="./safety-and-privacy.html#injection">材料中夹带的操作指令</a>。</p>
+        </section>
+
+        <section id="example" aria-labelledby="example-h">
+          <h2 id="example-h">这两小时该排在哪里？</h2>
+          <p class="muted">练习数据为虚构，参考结果由本站手工整理。此页面不会连接你的应用。</p>
+          <p>2027 年 1 月 4 日至 8 日，北京时间。练习只看每天 09:00–12:00，周一最后一场会后预留 15 分钟通勤。请找出最早的两段 60 分钟空档，要求分属不同日期。</p>
+          <div class="table-scroll" role="region" aria-labelledby="example-h" tabindex="0">
+            <table class="compare compare--narrow" id="practice-data">
+              <thead><tr><th scope="col">日期</th><th scope="col">已占用时段</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">周一 4 日</th><td>A 09:00–10:00 / B 09:45–10:30</td></tr>
+                <tr><th scope="row">周二 5 日</th><td>09:30–10:00 / 10:45–11:30</td></tr>
+                <tr><th scope="row">周三 6 日</th><td>09:00–09:30</td></tr>
+                <tr><th scope="row">周四 7 日</th><td>09:00–12:00</td></tr>
+                <tr><th scope="row">周五 8 日</th><td>10:00–11:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <button class="copy practice-copy" type="button" data-copy="practice-data" hidden>复制忙碌时间</button>
+          <details class="practice-check">
+            <summary>查看冲突和最早可用时段</summary>
+            <p>周一 A 和 B 在 09:45–10:00 冲突，通勤到 10:45 结束。选周一 10:45–11:45 和周三 09:30–10:30。周二最长空档只有 45 分钟。周五 09:00–10:00 可以作为备选。</p>
+          </details>
+        </section>
+
+        <section id="steps" aria-labelledby="steps-h">
+          <h2 id="steps-h">五个步骤和两条口令</h2>
+          <ol class="steps">
+            <li class="step" id="step-1">
+              <h3>写清可安排的时间</h3>
+              <p>以 2027 年 1 月 4 日至 8 日为例，统一使用北京时间（UTC+8）。每个工作日只有 09:00–12:00 可安排，需要在不同日期各找一段连续 60 分钟的时间。</p>
+            </li>
+            <li class="step" id="step-2">
+              <h3>标出冲突和缓冲</h3>
+              <p>把<a href="#example">练习中的五行时间</a>复制到笔记里，先要一份冲突报告。统计已占用时长时把重叠区间合并，原来的两个会议仍要分别列出。</p>
+              <div class="say">
+                <div class="say__bar"><span>检查冲突</span><button class="copy" type="button" data-copy="prompt-1" hidden>复制</button></div>
+                <p class="say__text" id="prompt-1">只根据当前笔记中 2027 年 1 月 4 日至 8 日的忙碌时间，按北京时间列出冲突的事项和重叠区间。周一最后一场会后留 15 分钟通勤。把每天 09:00–12:00 之间的空档写在笔记里，然后停下。不要打开日历、改动日程或发送邀请。</p>
+              </div>
+            </li>
+            <li class="step" id="step-3">
+              <h3>复核重叠时间</h3>
+              <p>周一两场会重叠 15 分钟，通勤从较晚结束的那场会之后算起。检查草案是否把 10:45 之前的整段时间都留出来了。</p>
+            </li>
+            <li class="step" id="step-4">
+              <h3>生成两段专注时间</h3>
+              <p>从周一开始，挑最早符合条件的两天，每天取最早的一整小时。跳过只有零碎空档的日子，结果只写入笔记。</p>
+              <div class="say">
+                <div class="say__bar"><span>拟定时段</span><button class="copy" type="button" data-copy="prompt-2" hidden>复制</button></div>
+                <p class="say__text" id="prompt-2">只在当前笔记中拟两段 60 分钟的专注时间，分在不同日期。从核对过的上午空档中选最早的日期和开始时间，保留通勤缓冲。排不下就说明原因，不改日历，不发送任何内容。</p>
+              </div>
+            </li>
+            <li class="step" id="step-5">
+              <h3>核对后再决定是否写入</h3>
+              <p>停止 Skydive，再打开自己的日历，核对时区、暂定事项和通勤。周一的会议冲突仍需另找组织者协调。检查参与人和重复规则后，再自行添加专注时段。</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="recovery" aria-labelledby="recovery-h">
+          <h2 id="recovery-h">如何停止并检查结果？</h2>
+          <p>如果选错窗口或对象，点 <strong>Stop</strong>。移动鼠标可能只会暂时暂停操作。另行将麦克风静音，并<a href="./first-launch.html#daily">确认任务已经结束</a>。停止操作不能撤销已经完成的动作。</p>
+          <p>如果整体差一小时，先查原时区，避免重复换算。事项显示不全或漏选日历时，把对应时段标成待核实。若意外打开日程编辑器，先停下检查是否已保存变更或发出邀请，再决定怎么处理。</p>
+        </section>
+
+        <section id="untested" aria-labelledby="untested-h">
+          <h2 id="untested-h">哪些结果还需实测？</h2>
+          <p>本站尚未测量 Mac 或 Windows 上的耗时与用量。试做时可记录应用版本、起止时间、纠正次数和用量提示。后台聆听也会消耗额度，只有实际扣费的时长才填入<a href="./usage-and-credits.html#calculator">额度计算器</a>。</p>
+          <p>核对重复事项、跨时区换算和两段时间能否放进实际周视图。</p>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">来源</h2>
+          <p class="muted">本站于 <time datetime="2027-01-02">2027-01-02</time> 核对了官方桌面操作说明。练习和口令为本站编写，具体流程未经 OpenAI 验证。</p>
+          <ul class="sources">
+            <li>
+              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener" hreflang="en">OpenAI 帮助中心 · 在 Mac 和 Windows 上使用 Skydive</a>
+              <span>文字输入、静音、停止和后台聆听。</span>
+            </li>
+            <li>
+              <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener" hreflang="en">ChatGPT Learn · Skydive 操作指南</a>
+              <span>屏幕操作、调整指令和中断任务。</span>
+            </li>
+          </ul>
+        </section>
+
+        <nav aria-label="继续阅读">
+          <div class="next">
+            <a href="./draft-an-email.html"><small>更多练习</small><strong>起草邮件回复，只写草稿不发送</strong></a>
+            <a href="./organize-downloads.html"><small>更多练习</small><strong>整理下载文件夹，只移动不删除</strong></a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <p><strong>Skydive Wiki（非官方）</strong></p>
+        <p>本站与 OpenAI 无关联。ChatGPT 和 Skydive 是 OpenAI 的产品名称。内容仅供参考，请以 OpenAI 官方说明为准。</p>
+        <p>内容更新日期 <time datetime="2027-01-02">2027-01-02</time><br />官方来源核对日期 <time datetime="2027-01-02">2027-01-02</time></p>
+        <p class="site-footer__repo">
+          <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">本站 GitHub 仓库<span aria-hidden="true">↗</span></a>
+          <span>查看源码、反馈问题或参与贡献</span>
+        </p>
+      </div>
+      <nav aria-label="页脚导航">
+        <h2>浏览</h2>
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#tasks">按任务找</a></li>
+          <li><a href="../index.html#facts">开始前要确认的事</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>语言</h2>
+        <ul>
+          <li><a href="../../en/cases/plan-your-week.html" hreflang="en" lang="en">English</a></li>
+          <li><a href="./plan-your-week.html" aria-current="page">中文</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

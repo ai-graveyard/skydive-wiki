@@ -131,6 +131,7 @@
         <aside class="updates" aria-label="Recent updates">
           <p class="updates__title">Recent updates</p>
           <ul>
+            <li><time datetime="2027-01-02">2027-01-02</time><span>New exercises · <a href="./cases/organize-downloads.html#example">Organize Downloads</a> · <a href="./cases/plan-your-week.html#example">plan a week</a> · <a href="./cases/draft-an-email.html#example">draft a reply</a>.</span></li>
             <li><time datetime="2027-01-02">2027-01-02</time><span>Try the <a href="./cases/usage-and-credits.html#calculator">credit calculator</a>, <a href="./cases/first-launch.html#shortcut-help">fix shortcut issues</a> or <a href="./voice-control.html#comparison">compare Skydive, Qwen and HandsFree</a>.</span></li>
             <li><time datetime="2026-12-30">2026-12-30</time><span>Find <a href="#official-docs">official Skydive docs</a> and <a href="./cases/first-launch.html#download-mac">download instructions</a>, or try the <a href="./cases/cross-app-research.html#example">two-row spreadsheet exercise</a>.</span></li>
             <li><time datetime="2026-12-27">2026-12-27</time><span>Updated the <a href="./cases/missing-from-sidebar.html#answer">missing button checks</a>, <a href="./cases/first-launch.html#answer">permission guide</a>, <a href="./cases/usage-and-credits.html#answer">usage messages</a> and <a href="./open-source-alternatives.html#answer">local model comparison</a>.</span></li>
@@ -310,14 +311,14 @@
           <a class="task" href="#cat-files">
             <span class="task__num">04</span>
             <h3>Files</h3>
-            <p>Rename and sort in Finder. Moves by default; deleting stays with you.</p>
-            <span class="task__count">1 planned</span>
+            <p>Preview moves, skip duplicate names and practice moving a file back.</p>
+            <span class="task__count">1 case</span>
           </a>
           <a class="task" href="#cat-comms">
             <span class="task__num">05</span>
             <h3>Calendar &amp; email</h3>
-            <p>Schedule and draft. You confirm anything before it goes out.</p>
-            <span class="task__count">2 planned</span>
+            <p>Find meeting conflicts and draft replies in a note.</p>
+            <span class="task__count">2 cases</span>
           </a>
           <a class="task" href="#cat-web">
             <span class="task__num">06</span>
@@ -360,7 +361,7 @@
         <div class="section__head">
           <p class="section__kicker">Everything</p>
           <h2 id="library-title">Case library</h2>
-          <p>Items marked “Planned” are still being written.</p>
+          <p>Use the examples to check your work. Each guide flags steps that still need device testing.</p>
         </div>
         <div class="library">
           <div id="cat-setup" class="library__group">
@@ -388,16 +389,16 @@
             </ul>
           </div>
           <div id="cat-files" class="library__group">
-            <div><h3>04 Files</h3><p>Finder and Downloads</p></div>
+            <div><h3>04 Files</h3><p>Finder and File Explorer</p></div>
             <ul class="case-list">
-              <li><div class="case-row case-row--planned"><span class="case-row__text"><span class="case-row__title">Tidy Downloads: move, don’t delete</span></span><span class="tag tag--planned">Planned</span></div></li>
+              <li><a class="case-row" href="./cases/organize-downloads.html"><span class="case-row__text"><span class="case-row__title">Organize Downloads without deleting files</span><span class="case-row__desc">Preview moves and skip name conflicts in a four-file exercise</span></span><span class="tag tag--untested">Untested</span><span class="case-row__arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg></span></a></li>
             </ul>
           </div>
           <div id="cat-comms" class="library__group">
-            <div><h3>05 Calendar &amp; email</h3><p>You confirm before anything is sent</p></div>
+            <div><h3>05 Calendar &amp; email</h3><p>Drafts without invitations or outgoing mail</p></div>
             <ul class="case-list">
-              <li><div class="case-row case-row--planned"><span class="case-row__text"><span class="case-row__title">Organize your week’s calendar</span></span><span class="tag tag--planned">Planned</span></div></li>
-              <li><div class="case-row case-row--planned"><span class="case-row__text"><span class="case-row__title">Draft an email and review it before sending</span></span><span class="tag tag--planned">Planned</span></div></li>
+              <li><a class="case-row" href="./cases/plan-your-week.html"><span class="case-row__text"><span class="case-row__title">Plan your week without changing your calendar</span><span class="case-row__desc">Find two one-hour blocks and keep travel time free</span></span><span class="tag tag--untested">Untested</span><span class="case-row__arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg></span></a></li>
+              <li><a class="case-row" href="./cases/draft-an-email.html"><span class="case-row__text"><span class="case-row__title">Draft an email reply without sending it</span><span class="case-row__desc">Check a deadline and a missing attachment in a sample reply</span></span><span class="tag tag--untested">Untested</span><span class="case-row__arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg></span></a></li>
             </ul>
           </div>
           <div id="cat-web" class="library__group">
@@ -493,6 +494,9 @@
     {"title": "Where to find Skydive", "desc": "The icon next to your profile at the bottom of the sidebar, Mac Dock / Windows taskbar, or Control + Space (Mac) / Ctrl + Shift + Space (Windows).", "cat": "Find it · Verified", "url": "#find", "keywords": "icon where open find sidebar dock taskbar shortcut missing launch ctrl shift space keyboard"},
     {"title": "Change a chart in your slides", "desc": "Have Skydive show you where to change the chart type, or switch it to a bar chart and move the legend.", "cat": "Case · Presentations", "url": "./cases/edit-a-slide-chart.html#answer", "keywords": "slides presentation deck chart bar line legend keynote powerpoint google slides"},
     {"title": "Collect web info into a spreadsheet", "desc": "Side-by-side browser & Excel / Numbers / Google Sheets workflow with mid-task steering and sorting.", "cat": "Case · Web & tables", "url": "./cases/cross-app-research.html#answer", "keywords": "web research browser spreadsheet excel numbers google sheets table cross-app compare sort steer"},
+    {"title": "Sort files in your Downloads folder", "desc": "Preview moves and skip name conflicts in a four-file exercise", "cat": "Case · Sort files", "url": "./cases/organize-downloads.html#answer", "keywords": "downloads folder tidy organize sort files move finder file explorer rename undo duplicate 下载文件夹 整理下载 归类 分类 移动 文件 冲突 撤销 同名 访达 资源管理器 不删除"},
+    {"title": "Weekly calendar and meeting conflicts", "desc": "Find two one-hour blocks and keep travel time free", "cat": "Case · Weekly planning", "url": "./cases/plan-your-week.html#answer", "keywords": "calendar schedule week weekly plan agenda meetings conflict overlap focus time block invites 日历 日程 一周 安排 整理 会议 时间冲突 空档 周计划 专注时间 通勤"},
+    {"title": "Draft an email reply without sending it", "desc": "Check a deadline and a missing attachment in a sample reply", "cat": "Case · Email reply", "url": "./cases/draft-an-email.html#answer", "keywords": "draft reply email e-mail write mail unsent review inbox outlook gmail apple mail no send 草稿 邮件 回信 回复 起草 写信 邮箱 不要发送 不发送 收件人 附件 承诺"},
     {"title": "Custom instructions & workflow templates", "desc": "Four copyable Custom instructions presets: safety guardrails, coach mode, default apps & folders, and concise usage-saving rules.", "cat": "Guide · Setup & rules", "url": "./cases/custom-instructions.html#answer", "keywords": "custom instructions templates presets prompt guardrails coach default apps folder action speed"},
     {"title": "Safety, privacy & prompt injection", "desc": "Data retention policy, defending against on-screen prompt injection, multi-monitor habits, and when not to use Skydive.", "cat": "Guide · Setup & safety", "url": "./cases/safety-and-privacy.html#answer", "keywords": "safety privacy prompt injection security multi-monitor figma anti-cheat games limits confidential"},
     {"title": "Command + D on Mac: switch between voice and typing", "desc": "With Skydive active, press Command + D or select the microphone icon.", "cat": "Guide · Everyday controls", "url": "./cases/first-launch.html#daily", "keywords": "cmd d ⌘D toggle text speech microphone dictation"},

@@ -69,7 +69,7 @@ Keep enhanced measurement off for the Skydive Wiki stream (`G-7PSYGXPMRE`). Sear
 
 ## AEO Monitor
 
-`aeo-monitor/monitor.py` covers all 22 site pages and 37 bilingual prompts:
+`aeo-monitor/monitor.py` covers all 28 site pages and 43 bilingual prompts:
 
 ```bash
 # Offline pipeline test (no API keys or network required)
@@ -105,7 +105,7 @@ npx wrangler deploy
 - Configure `http → https` and `www → apex` 301 redirects in Cloudflare and verify with `monitor.py site`.
 - Keep third-party artwork out of the build unless redistribution rights are confirmed. See [the source record](src/assets/official/SOURCES.md) for earlier versions.
 - Replace `untested` labels as scenarios are verified on a real Mac or Windows PC.
-- Write the remaining 3 planned cases listed on the home pages (`case-row--planned`).
+- Check the Downloads, weekly planning and email exercises on real devices before replacing the untested labels. Record the app version, time and observable usage.
 - Holiday Promo terms are date-qualified on both sides of the 2027-01-02 18:00 UTC cutoff (2027-01-03 02:00 Singapore/Beijing); the historical section and links remain valid. Recheck official terms for new offers. The build reports the cutoff phase without using a local calendar date.
 - Run baseline AEO checks (`ask`, `manual`, and `dashboard.csv`) once API keys are configured.
 

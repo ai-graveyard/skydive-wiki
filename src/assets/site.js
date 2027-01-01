@@ -26,7 +26,7 @@
     zh: {
       play: "播放示意动画", pause: "暂停示意动画",
       copied: "已复制到剪贴板", copyFail: "复制失败，请手动选择文字",
-      copy: "复制", copiedShort: "已复制",
+      copiedShort: "已复制",
       none: "没有找到匹配的内容。可以换个说法，例如“权限”“停止”“图表”。",
       found: function (n) { return "找到 " + n + " 条结果"; },
       planned: "规划中",
@@ -42,7 +42,7 @@
     en: {
       play: "Play illustration", pause: "Pause illustration",
       copied: "Copied to clipboard", copyFail: "Copy failed — please select the text manually",
-      copy: "Copy", copiedShort: "Copied",
+      copiedShort: "Copied",
       none: "No matches. Try another word, such as “permissions”, “stop” or “chart”.",
       found: function (n) { return n + (n === 1 ? " result" : " results"); },
       planned: "Planned",
@@ -217,18 +217,25 @@
     error.hidden = true;
     error.textContent = T.copyFail;
     error.setAttribute("aria-hidden", "true"); // #live announces the same message.
-    target.parentNode.appendChild(error);
+    if (target.tagName === "TABLE") btn.after(error);
+    else target.parentNode.appendChild(error);
+    var originalLabel = btn.textContent;
     var reset;
     function feedback(ok) {
       window.clearTimeout(reset);
       error.hidden = ok;
-      btn.textContent = ok ? T.copiedShort : T.copy;
+      btn.textContent = ok ? T.copiedShort : originalLabel;
       announce(ok ? T.copied : T.copyFail);
-      if (ok) reset = window.setTimeout(function () { btn.textContent = T.copy; }, 1600);
+      if (ok) reset = window.setTimeout(function () { btn.textContent = originalLabel; }, 1600);
     }
     btn.hidden = false;
     btn.addEventListener("click", function () {
-      var text = target.textContent.trim();
+      // Copy exercise data without the hidden answer or the surrounding page.
+      var text = target.tagName === "TABLE"
+        ? Array.from(target.rows, function (row) {
+            return Array.from(row.cells, function (cell) { return cell.textContent.trim(); }).join("\t");
+          }).join("\n")
+        : target.textContent.trim();
       if (window.isSecureContext && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
         try {
           navigator.clipboard.writeText(text).then(function () { feedback(true); }, function () { feedback(false); });
@@ -369,6 +376,8 @@
   // Match section suffixes so source, deployed and modal URLs use the same rules.
   function preferredSection(query) {
     var q = norm(query.slice(0, 256));
+    if (/^(?:(?:chatgpt|skydive)\s+)*downloads?$/.test(q.trim())) return "#download-mac";
+    if (/\bplan (?:my |our |your |the |next |this )+week\b/.test(q)) return "plan-your-week";
     if (/计算器|估算器|(?:使用量|额度|用量|费用)计算|\b(calculator|calculate|estimator)\b/.test(q)) return "#calculator";
     if (/快捷键|组合键|shortcut|hotkey|\bspace\b|空格/.test(q) &&
         /冲突|没反应|无效|失效|切换输入法|打不开|not working|doesn.t work|conflict|broken/.test(q)) return "#shortcut-help";

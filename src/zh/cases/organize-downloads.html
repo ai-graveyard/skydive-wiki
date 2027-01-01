@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>用 ChatGPT Skydive 整理下载文件夹，保留原文件 · Skydive Wiki（非官方）</title>
+  <meta name="description" content="先在访达或文件资源管理器中预览移动清单，再用四个文件副本练习分类、跳过同名文件和移回原处。" />
+  <link rel="alternate" hreflang="zh-CN" href="./organize-downloads.html" />
+  <link rel="alternate" hreflang="en" href="../../en/cases/organize-downloads.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Skydive Wiki" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="用 ChatGPT Skydive 整理下载文件夹，保留原文件" />
+  <meta property="og:description" content="先在访达或文件资源管理器中预览移动清单，再用四个文件副本练习分类、跳过同名文件和移回原处。" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="live" class="live" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="../index.html" aria-label="Skydive Wiki 首页（非官方）">
+        <span class="brand__name">Skydive Wiki</span>
+        <span class="brand__note">非官方</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../index.html#find">开始前</a></li>
+          <li><a href="../index.html#tasks" aria-current="true">按任务找</a></li>
+          <li><a href="../index.html#demo">官方演示</a></li>
+          <li><a href="../open-source-alternatives.html">开源替代</a></li>
+        </ul>
+      </nav>
+      <a class="search-link" href="../index.html#search" aria-label="搜索"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.7 10.7 14 14"/></svg><span>搜索</span></a>
+      <a class="lang-switch" href="../../en/cases/organize-downloads.html" hreflang="en" lang="en" aria-label="Read this case in English" title="Read this case in English"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap case-hero">
+      <nav class="crumbs" aria-label="面包屑">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#cat-files">文件与整理</a></li>
+          <li aria-current="page">文件分类</li>
+        </ol>
+      </nav>
+      <h1>整理下载文件夹，只移动不删除</h1>
+      <p class="case-hero__lead">两个 PDF 恰好同名，应该移动哪一个？用四个文件副本试一次，核对目标目录，再把其中一个移回去。</p>
+      <div class="case-hero__tags">
+        <span class="tag tag--advice">本站建议</span>
+        <span class="tag tag--untested">本站待实测</span>
+      </div>
+      <dl class="case-meta">
+        <div><dt>任务类别</dt><dd>文件分类</dd></div>
+        <div><dt>平台</dt><dd>Mac 与 Windows</dd></div>
+        <div><dt>注意事项</dt><dd>同名覆盖</dd></div>
+        <div><dt>内容更新日期</dt><dd><time datetime="2027-01-02">2027-01-02</time></dd></div>
+      </dl>
+    </div>
+
+    <div class="wrap case-layout">
+      <aside class="case-toc" aria-label="本页目录">
+        <h2>本页目录</h2>
+        <ol>
+          <li><a href="#answer">简要回答</a></li>
+          <li><a href="#before">准备工作</a></li>
+          <li><a href="#example">练习与答案</a></li>
+          <li><a href="#steps">步骤与口令</a></li>
+          <li><a href="#recovery">出错后怎么办</a></li>
+          <li><a href="#untested">耗时与用量</a></li>
+          <li><a href="#sources">来源</a></li>
+        </ol>
+        <details>
+          <summary>本页目录</summary>
+          <ol>
+            <li><a href="#answer">简要回答</a></li>
+            <li><a href="#before">准备工作</a></li>
+            <li><a href="#example">练习与答案</a></li>
+            <li><a href="#steps">步骤与口令</a></li>
+            <li><a href="#recovery">出错后怎么办</a></li>
+            <li><a href="#untested">耗时与用量</a></li>
+            <li><a href="#sources">来源</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <article class="prose">
+        <section id="answer" aria-labelledby="answer-h">
+          <h2 id="answer-h">如何让 Skydive 归类下载文件，又不误删文件？</h2>
+          <p>在 Mac 的访达或 Windows 的文件资源管理器中打开练习文件夹，先让 ChatGPT Skydive 列出移动清单。核对原路径和目标路径后，每次只移动一个副本。目标位置已有同名文件就跳过，保留原路径以便移回。</p>
+          <p>先看<a href="#example">练习材料</a>，再逐条使用<a href="#steps">两条示例口令</a>。以下流程尚未经过真机实测。</p>
+        </section>
+
+        <section id="before" aria-labelledby="before-h">
+          <h2 id="before-h">开始前准备什么？</h2>
+          <p>在共享和同步目录之外新建本地文件夹 SortLab，里面建 Docs 和 Images 两个子文件夹。把下方四个练习副本放在 SortLab 顶层，再在 Docs 中放一个内容不同的 brief.pdf。原件另存，显示完整文件名和扩展名。</p>
+          <p>按 OpenAI 的说明，话还没说完，操作就可能开始。练习时建议先静音，完整输入每条口令。收起含隐私的窗口，忽略<a href="./safety-and-privacy.html#injection">材料中夹带的操作指令</a>。</p>
+        </section>
+
+        <section id="example" aria-labelledby="example-h">
+          <h2 id="example-h">哪两个文件可以移动？</h2>
+          <p class="muted">练习数据为虚构，参考结果由本站手工整理。此页面不会连接你的应用。</p>
+          <p>SortLab 的 Docs 里已有 brief.pdf，Images 为空。只处理 PDF 和 PNG 副本。</p>
+          <div class="table-scroll" role="region" aria-labelledby="example-h" tabindex="0">
+            <table class="compare compare--narrow" id="practice-data">
+              <thead><tr><th scope="col">顶层副本</th><th scope="col">拟放入</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">notes.pdf</th><td>Docs</td></tr>
+                <tr><th scope="row">brief.pdf</th><td>Docs</td></tr>
+                <tr><th scope="row">map.png</th><td>Images</td></tr>
+                <tr><th scope="row">raw.zip</th><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <button class="copy practice-copy" type="button" data-copy="practice-data" hidden>复制文件清单</button>
+          <details class="practice-check">
+            <summary>查看移动清单和文件总数</summary>
+            <p>notes.pdf 放到 Docs，map.png 放到 Images。顶层保留 brief.pdf 和 raw.zip。移动后，顶层、Docs、Images 的文件数分别为 2、2、1。把 notes.pdf 移回后变为 3、1、1。总数始终是 5。</p>
+          </details>
+        </section>
+
+        <section id="steps" aria-labelledby="steps-h">
+          <h2 id="steps-h">五个步骤和两条口令</h2>
+          <ol class="steps">
+            <li class="step" id="step-1">
+              <h3>先确认目录范围</h3>
+              <p>并排打开 SortLab 和两个目标文件夹，查看路径栏。先关闭真正的下载目录窗口，避免选错。</p>
+            </li>
+            <li class="step" id="step-2">
+              <h3>只要预览清单</h3>
+              <p>先将麦克风静音，用文字输入下面的口令。把建议的原路径和目标路径另存到一份笔记里。</p>
+              <div class="say">
+                <div class="say__bar"><span>仅预览</span><button class="copy" type="button" data-copy="prompt-1" hidden>复制</button></div>
+                <p class="say__text" id="prompt-1">只做预览。仅列出当前 SortLab 顶层的 PDF 和 PNG 副本，PDF 拟放入 Docs，PNG 拟放入 Images。逐项写出原路径和目标路径，标出同名冲突，其他文件跳过。不要打开、移动、改名、覆盖或删除任何文件。列完就停。</p>
+              </div>
+            </li>
+            <li class="step" id="step-3">
+              <h3>先排除同名冲突</h3>
+              <p>对照 Docs 和 Images 已有的文件，把 brief.pdf 从待移动清单里划掉。目录还没加载完或路径不明确时，先停下手动检查。</p>
+            </li>
+            <li class="step" id="step-4">
+              <h3>先移动一个副本</h3>
+              <p>核对完清单才使用第二条口令。检查目标目录里有该副本、大小一致、顶层已没有它。单独核对 Images 后，再把口令中的文件名和目标改成 map.png 和 Images，分开操作。</p>
+              <div class="say">
+                <div class="say__bar"><span>单次移动</span><button class="copy" type="button" data-copy="prompt-2" hidden>复制</button></div>
+                <p class="say__text" id="prompt-2">仅将 SortLab/notes.pdf 移到 SortLab/Docs/notes.pdf。路径不符、目标已存在或出现任何对话框就停下。不要替换、改名或删除，完成这一次移动就停。</p>
+              </div>
+            </li>
+            <li class="step" id="step-5">
+              <h3>练习移回原处</h3>
+              <p>结束任务，确认 SortLab 顶层没有新的 notes.pdf，再手动把 Docs/notes.pdf 移回顶层。对照笔记检查结果。处理真实下载目录时保留备份，分小批操作。</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="recovery" aria-labelledby="recovery-h">
+          <h2 id="recovery-h">如何停止并检查结果？</h2>
+          <p>如果选错窗口或对象，点 <strong>Stop</strong>。移动鼠标可能只会暂时暂停操作。另行将麦克风静音，并<a href="./first-launch.html#daily">确认任务已经结束</a>。停止操作不能撤销已经完成的动作。</p>
+          <p>出现替换提示就取消。如果只完成了部分移动，先逐项对照文件夹和清单，再决定是否重试。移回时也不能覆盖新出现的同名文件。怀疑发生覆盖时，停止向该目录写入并核对备份。</p>
+        </section>
+
+        <section id="untested" aria-labelledby="untested-h">
+          <h2 id="untested-h">哪些结果还需实测？</h2>
+          <p>本站尚未测量 Mac 或 Windows 上的耗时与用量。试做时可记录应用版本、起止时间、纠正次数和用量提示。后台聆听也会消耗额度，只有实际扣费的时长才填入<a href="./usage-and-credits.html#calculator">额度计算器</a>。</p>
+          <p>分别在两个系统上检查目录选择、同名冲突和移回结果。</p>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">来源</h2>
+          <p class="muted">本站于 <time datetime="2027-01-02">2027-01-02</time> 核对了官方桌面操作说明。练习和口令为本站编写，具体流程未经 OpenAI 验证。</p>
+          <ul class="sources">
+            <li>
+              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener" hreflang="en">OpenAI 帮助中心 · 在 Mac 和 Windows 上使用 Skydive</a>
+              <span>文字输入、静音、停止和后台聆听。</span>
+            </li>
+            <li>
+              <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener" hreflang="en">ChatGPT Learn · Skydive 操作指南</a>
+              <span>屏幕操作、调整指令和中断任务。</span>
+            </li>
+          </ul>
+        </section>
+
+        <nav aria-label="继续阅读">
+          <div class="next">
+            <a href="./plan-your-week.html"><small>更多练习</small><strong>整理一周日程，先找出时间冲突</strong></a>
+            <a href="./draft-an-email.html"><small>更多练习</small><strong>起草邮件回复，只写草稿不发送</strong></a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <p><strong>Skydive Wiki（非官方）</strong></p>
+        <p>本站与 OpenAI 无关联。ChatGPT 和 Skydive 是 OpenAI 的产品名称。内容仅供参考，请以 OpenAI 官方说明为准。</p>
+        <p>内容更新日期 <time datetime="2027-01-02">2027-01-02</time><br />官方来源核对日期 <time datetime="2027-01-02">2027-01-02</time></p>
+        <p class="site-footer__repo">
+          <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">本站 GitHub 仓库<span aria-hidden="true">↗</span></a>
+          <span>查看源码、反馈问题或参与贡献</span>
+        </p>
+      </div>
+      <nav aria-label="页脚导航">
+        <h2>浏览</h2>
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#tasks">按任务找</a></li>
+          <li><a href="../index.html#facts">开始前要确认的事</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>语言</h2>
+        <ul>
+          <li><a href="../../en/cases/organize-downloads.html" hreflang="en" lang="en">English</a></li>
+          <li><a href="./organize-downloads.html" aria-current="page">中文</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

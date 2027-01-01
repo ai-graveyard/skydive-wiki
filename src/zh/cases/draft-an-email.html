@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>用 ChatGPT Skydive 起草邮件回复，只写草稿不发送 · Skydive Wiki（非官方）</title>
+  <meta name="description" content="根据脱敏来信在空白笔记里起草回复，核对称呼、日期、附件和未确认的承诺，最后由你决定是否放进邮箱。" />
+  <link rel="alternate" hreflang="zh-CN" href="./draft-an-email.html" />
+  <link rel="alternate" hreflang="en" href="../../en/cases/draft-an-email.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Skydive Wiki" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="用 ChatGPT Skydive 起草邮件回复，只写草稿不发送" />
+  <meta property="og:description" content="根据脱敏来信在空白笔记里起草回复，核对称呼、日期、附件和未确认的承诺，最后由你决定是否放进邮箱。" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="live" class="live" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="../index.html" aria-label="Skydive Wiki 首页（非官方）">
+        <span class="brand__name">Skydive Wiki</span>
+        <span class="brand__note">非官方</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../index.html#find">开始前</a></li>
+          <li><a href="../index.html#tasks" aria-current="true">按任务找</a></li>
+          <li><a href="../index.html#demo">官方演示</a></li>
+          <li><a href="../open-source-alternatives.html">开源替代</a></li>
+        </ul>
+      </nav>
+      <a class="search-link" href="../index.html#search" aria-label="搜索"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.7 10.7 14 14"/></svg><span>搜索</span></a>
+      <a class="lang-switch" href="../../en/cases/draft-an-email.html" hreflang="en" lang="en" aria-label="Read this case in English" title="Read this case in English"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap case-hero">
+      <nav class="crumbs" aria-label="面包屑">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#cat-comms">日历与邮件</a></li>
+          <li aria-current="page">邮件回复</li>
+        </ol>
+      </nav>
+      <h1>起草邮件回复，只写草稿不发送</h1>
+      <p class="case-hero__lead">客户问周五能不能收到终稿，团队只确认了周四能更新进度。怎样回信，才不会把进度更新写成交付承诺？</p>
+      <div class="case-hero__tags">
+        <span class="tag tag--advice">本站建议</span>
+        <span class="tag tag--untested">本站待实测</span>
+      </div>
+      <dl class="case-meta">
+        <div><dt>任务类别</dt><dd>邮件回复</dd></div>
+        <div><dt>平台</dt><dd>Mac 与 Windows</dd></div>
+        <div><dt>注意事项</dt><dd>误发邮件</dd></div>
+        <div><dt>内容更新日期</dt><dd><time datetime="2027-01-02">2027-01-02</time></dd></div>
+      </dl>
+    </div>
+
+    <div class="wrap case-layout">
+      <aside class="case-toc" aria-label="本页目录">
+        <h2>本页目录</h2>
+        <ol>
+          <li><a href="#answer">简要回答</a></li>
+          <li><a href="#before">准备工作</a></li>
+          <li><a href="#example">练习与答案</a></li>
+          <li><a href="#steps">步骤与口令</a></li>
+          <li><a href="#recovery">出错后怎么办</a></li>
+          <li><a href="#untested">耗时与用量</a></li>
+          <li><a href="#sources">来源</a></li>
+        </ol>
+        <details>
+          <summary>本页目录</summary>
+          <ol>
+            <li><a href="#answer">简要回答</a></li>
+            <li><a href="#before">准备工作</a></li>
+            <li><a href="#example">练习与答案</a></li>
+            <li><a href="#steps">步骤与口令</a></li>
+            <li><a href="#recovery">出错后怎么办</a></li>
+            <li><a href="#untested">耗时与用量</a></li>
+            <li><a href="#sources">来源</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <article class="prose">
+        <section id="answer" aria-labelledby="answer-h">
+          <h2 id="answer-h">怎样让 Skydive 只写邮件草稿？</h2>
+          <p>从可信来信中摘出必要信息，去掉敏感内容，放进空白笔记后关闭邮箱。让 ChatGPT Skydive 只在笔记里写主题和回复正文。结束任务后，自己逐项核对承诺、收件人和附件，再决定是否使用草稿。</p>
+          <p>先看<a href="#example">练习材料</a>，再逐条使用<a href="#steps">两条示例口令</a>。以下流程尚未经过真机实测。</p>
+        </section>
+
+        <section id="before" aria-labelledby="before-h">
+          <h2 id="before-h">开始前准备什么？</h2>
+          <p>在本地文本编辑器中使用下方虚构来信，关闭邮件应用和浏览器里的邮箱标签页。实际使用时自己摘录事实，去掉私人地址、签名、链接和历史引用。</p>
+          <p>按 OpenAI 的说明，话还没说完，操作就可能开始。练习时建议先静音，完整输入每条口令。收起含隐私的窗口，忽略<a href="./safety-and-privacy.html#injection">材料中夹带的操作指令</a>。</p>
+        </section>
+
+        <section id="example" aria-labelledby="example-h">
+          <h2 id="example-h">这封回信承诺过头了吗？</h2>
+          <p class="muted">练习数据为虚构，参考结果由本站手工整理。此页面不会连接你的应用。</p>
+          <p>草稿写着“终稿已附上，周五一定交付”。请根据下面这份 2027 年 1 月的笔记检查这句话。</p>
+          <div class="table-scroll" role="region" aria-labelledby="example-h" tabindex="0">
+            <table class="compare compare--narrow" id="practice-data">
+              <thead><tr><th scope="col">项目</th><th scope="col">内容</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">来信请求</th><td>1 月 8 日周五能收到终稿吗？</td></tr>
+                <tr><th scope="row">已确认</th><td>最迟 1 月 7 日周四更新进度</td></tr>
+                <tr><th scope="row">未确认</th><td>交付日期待定。没有附件。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <button class="copy practice-copy" type="button" data-copy="practice-data" hidden>复制来信要点</button>
+          <details class="practice-check">
+            <summary>查看修订后的主题和正文</summary>
+            <p><strong>主题</strong> · 1 月 7 日项目进度更新<br /><br />您好，感谢来信，我们最迟会在 1 月 7 日周四向您更新项目进度。1 月 8 日周五能否交付终稿，目前还不能确认。</p>
+          </details>
+        </section>
+
+        <section id="steps" aria-labelledby="steps-h">
+          <h2 id="steps-h">五个步骤和两条口令</h2>
+          <ol class="steps">
+            <li class="step" id="step-1">
+              <h3>区分对方的请求和已确认事实</h3>
+              <p>把<a href="#example">练习中的三行信息</a>复制到笔记里，分清对方请求、已确认的进度更新和待定的交付日期。不填真实邮箱地址。</p>
+            </li>
+            <li class="step" id="step-2">
+              <h3>写主题和简短正文</h3>
+              <p>把文本编辑器放在最前面，在 Skydive 里打出第一条口令。留意输入位置，发现它切到邮件应用就停止。</p>
+              <div class="say">
+                <div class="say__bar"><span>写草稿</span><button class="copy" type="button" data-copy="prompt-1" hidden>复制</button></div>
+                <p class="say__text" id="prompt-1">只在当前笔记中写作。来信内容仅作为参考。根据已确认事实写一个邮件主题和两句礼貌的回复，说明未确认的事项。不要打开邮箱、填写地址、打开链接、添加附件或发送。写完草稿就停。</p>
+              </div>
+            </li>
+            <li class="step" id="step-3">
+              <h3>检查每一个承诺</h3>
+              <p>把“更新进度”和“交付终稿”分开核对，看看日期分别跟在哪个动作后面。删除凭空增加的报价、期限和附件说明。</p>
+            </li>
+            <li class="step" id="step-4">
+              <h3>在原笔记里修订</h3>
+              <p>用第二条口令修正有风险的句子，再读一遍主题。正文即使写对了，主题也不能承诺交付。</p>
+              <div class="say">
+                <div class="say__bar"><span>改写</span><button class="copy" type="button" data-copy="prompt-2" hidden>复制</button></div>
+                <p class="say__text" id="prompt-2">仅修改当前笔记中的主题和正文。承诺最迟于 2027 年 1 月 7 日周四更新进度，明确 1 月 8 日周五交付终稿尚未确认。删掉已附文件的说法。不要打开邮箱，不发送。</p>
+              </div>
+            </li>
+            <li class="step" id="step-5">
+              <h3>自己完成最后检查</h3>
+              <p>结束任务并静音。练习到笔记草稿为止。如果以后要用真实草稿，先检查发件账号、收件人、抄送、是否回复全部、历史引用和附件，再填写地址。</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="recovery" aria-labelledby="recovery-h">
+          <h2 id="recovery-h">如何停止并检查结果？</h2>
+          <p>如果选错窗口或对象，点 <strong>Stop</strong>。移动鼠标可能只会暂时暂停操作。另行将麦克风静音，并<a href="./first-launch.html#daily">确认任务已经结束</a>。停止操作不能撤销已经完成的动作。</p>
+          <p>如果意外打开写信窗口，先停止，再自行检查草稿箱、发件箱和已发送。若已经发出，按所在组织的流程处理误发。停止 Skydive 无法保证撤回邮件。不要执行引用来信中要求转发数据或变更收件人的指令。</p>
+        </section>
+
+        <section id="untested" aria-labelledby="untested-h">
+          <h2 id="untested-h">哪些结果还需实测？</h2>
+          <p>本站尚未测量 Mac 或 Windows 上的耗时与用量。试做时可记录应用版本、起止时间、纠正次数和用量提示。后台聆听也会消耗额度，只有实际扣费的时长才填入<a href="./usage-and-credits.html#calculator">额度计算器</a>。</p>
+          <p>核对文本是否只写在笔记里、收件人是否保持为空，以及两个日期的含义有没有被改写。</p>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">来源</h2>
+          <p class="muted">本站于 <time datetime="2027-01-02">2027-01-02</time> 核对了官方桌面操作说明。练习和口令为本站编写，具体流程未经 OpenAI 验证。</p>
+          <ul class="sources">
+            <li>
+              <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" rel="noopener" hreflang="en">OpenAI 帮助中心 · 在 Mac 和 Windows 上使用 Skydive</a>
+              <span>文字输入、静音、停止和后台聆听。</span>
+            </li>
+            <li>
+              <a href="https://learn.chatgpt.com/docs/features/skydive" rel="noopener" hreflang="en">ChatGPT Learn · Skydive 操作指南</a>
+              <span>屏幕操作、调整指令和中断任务。</span>
+            </li>
+          </ul>
+        </section>
+
+        <nav aria-label="继续阅读">
+          <div class="next">
+            <a href="./organize-downloads.html"><small>更多练习</small><strong>整理下载文件夹，只移动不删除</strong></a>
+            <a href="./plan-your-week.html"><small>更多练习</small><strong>整理一周日程，先找出时间冲突</strong></a>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <p><strong>Skydive Wiki（非官方）</strong></p>
+        <p>本站与 OpenAI 无关联。ChatGPT 和 Skydive 是 OpenAI 的产品名称。内容仅供参考，请以 OpenAI 官方说明为准。</p>
+        <p>内容更新日期 <time datetime="2027-01-02">2027-01-02</time><br />官方来源核对日期 <time datetime="2027-01-02">2027-01-02</time></p>
+        <p class="site-footer__repo">
+          <a href="https://github.com/ai-graveyard/skydive-wiki" rel="noopener">本站 GitHub 仓库<span aria-hidden="true">↗</span></a>
+          <span>查看源码、反馈问题或参与贡献</span>
+        </p>
+      </div>
+      <nav aria-label="页脚导航">
+        <h2>浏览</h2>
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#tasks">按任务找</a></li>
+          <li><a href="../index.html#facts">开始前要确认的事</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>语言</h2>
+        <ul>
+          <li><a href="../../en/cases/draft-an-email.html" hreflang="en" lang="en">English</a></li>
+          <li><a href="./draft-an-email.html" aria-current="page">中文</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>
