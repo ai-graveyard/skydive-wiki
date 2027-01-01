@@ -76,7 +76,7 @@ class RetainedAssetsTest(unittest.TestCase):
 
     def test_headers_follow_changed_assets_without_stale_paths(self):
         original = self.check_cache_rules(self.rebuild())
-        for rel in ("assets/site.js", "assets/site.css", "assets/day.svg", "assets/night.svg"):
+        for rel in build.FINGERPRINTED_ASSETS:
             with (self.src / rel).open("ab") as f:
                 f.write(b"\n")
         for home in (build.EN_HOME, build.ZH_HOME):
@@ -87,7 +87,7 @@ class RetainedAssetsTest(unittest.TestCase):
         updated = self.check_cache_rules(changed)
         pinned = {"assets/" + name for name in build.RETAINED_ASSETS}
         self.assertEqual(original & updated, pinned)
-        self.assertEqual(len(updated - original), 6)
+        self.assertEqual(len(updated - original), len(build.FINGERPRINTED_ASSETS) + 2)
         for removed in original - updated:
             self.assertNotIn(removed, changed)
             self.assertNotIn(removed.encode(), changed["_headers"])

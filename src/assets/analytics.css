@@ -1,0 +1,20 @@
+.analytics-settings {
+  padding: 0; border: 0; color: inherit; background: none;
+  font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.analytics-choice:not([hidden]) {
+  position: fixed; z-index: 55; right: 16px; bottom: max(16px, env(safe-area-inset-bottom));
+  box-sizing: border-box; width: min(375px, 100% - 32px); max-height: 65vh; overflow: auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  padding: 16px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--bg); color: var(--ink); box-shadow: 0 6px 30px #0002;
+  font-size: 14px; line-height: 1.5;
+}
+.analytics-choice p { grid-column: 1 / -1; margin: 0; }
+.analytics-choice a { color: var(--accent); text-decoration: underline; }
+.analytics-choice button {
+  min-height: 42px; background: var(--bg-soft); color: var(--ink); font: inherit;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm); cursor: pointer;
+}
+.analytics-choice button:is(:hover, :focus-visible) { border-color: var(--accent); color: var(--accent); }
+@media print { .analytics-choice:not([hidden]), .analytics-settings { display: none; } }

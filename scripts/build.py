@@ -101,6 +101,8 @@ STATIC_ASSETS = [
     "assets/og-image.png",
 ]
 FINGERPRINTED_ASSETS = [
+    "assets/analytics.js",
+    "assets/analytics.css",
     "assets/site.css",
     "assets/site.js",
     "assets/day.svg",
@@ -348,6 +350,8 @@ def build_head(page, html, search_index_url):
     lines.append('<link rel="icon" href="/favicon.svg" type="image/svg+xml" />')
     lines.append('<link rel="icon" href="/favicon.ico" sizes="any" />')
     lines.append('<meta name="search-index" content="%s" />' % search_index_url)
+    lines.append('<link rel="stylesheet" href="/assets/analytics.css" />')
+    lines.append('<script defer src="/assets/analytics.js"></script>')
 
     if page in (EN_HOME, ZH_HOME):
         search_target = url + "?q={search_term_string}"
@@ -635,7 +639,7 @@ def build_headers(assets):
   Permissions-Policy: camera=(), microphone=(), geolocation=()"""]
     for rel in sorted(assets):
         if re.fullmatch(
-            r"assets/(?:site\.[0-9a-f]{8}\.(?:css|js)|search-(?:en|zh)\.[0-9a-f]{8}\.json"
+            r"assets/(?:(?:site|analytics)\.[0-9a-f]{8}\.(?:css|js)|search-(?:en|zh)\.[0-9a-f]{8}\.json"
             r"|(?:day|night)\.[0-9a-f]{8}\.svg)", rel
         ):
             rules.append(f"/{rel}\n  Cache-Control: public, max-age=31536000, immutable")

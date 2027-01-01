@@ -55,6 +55,14 @@ The indexes from `6a2b87e` are pinned for tabs opened before the voice control c
 
 Keep the first paragraph of each article’s `#answer` readable on its own. The build uses it for `TechArticle.abstract`, reads citations from `ul.sources` and links the answer in `llms-full.txt`. Keep the desktop and mobile contents lists in sync. The home pages link to OpenAI resources at `#official-docs`, installation at `first-launch#download-mac` and the weekly estimates at `usage-and-credits#hours`. Keep those anchors stable in both languages.
 
+## Website analytics
+
+Open the skydive.wiki property in [Google Analytics](https://analytics.google.com/analytics/web/). Reports use China Standard Time (UTC+8). Use Sessions for visits, Views for page views and Active users for active visitors. Counts cover consenting browsers that can reach Google Analytics.
+
+The build adds the fingerprinted `src/assets/analytics.js` and `analytics.css` to content pages only. On the production origin, the footer's **Analytics cookie settings** lets visitors change their choice. Only approval loads the Google tag. Local previews, the redirect stub and 404 page do not collect data.
+
+Keep enhanced measurement off for the Skydive Wiki stream (`G-7PSYGXPMRE`). Search updates the URL with `history.replaceState`. The tag uses canonical URLs and strips query strings and fragments from referrers. When changing the tag, check a URL containing a dummy `?q=` value and verify a single `page_view` per page with no search text in the Analytics requests.
+
 ## AEO Monitor
 
 `aeo-monitor/monitor.py` covers all 22 site pages and 37 bilingual prompts:

@@ -25,6 +25,19 @@ class SiteTest(unittest.TestCase):
         cls.pages = {build.clean_path(src): (cls.out / dest).read_text(encoding="utf-8")
                      for src, dest in build.PAGES.items()}
 
+    def test_analytics_only_on_content_pages(self):
+        for path, html in self.pages.items():
+            with self.subTest(path=path):
+                self.assertEqual(html.count('class="site-footer__repo"'), 1)
+                for ext in ("js", "css"):
+                    asset = (build.SRC / f"assets/analytics.{ext}").read_bytes()
+                    url = f"/assets/analytics.{build.short_hash(asset)}.{ext}"
+                    self.assertEqual(html.count(url), 1)
+                    self.assertEqual((self.out / url[1:]).read_bytes(), asset)
+                self.assertNotIn("googletagmanager.com", html)
+        for name in ("404.html", build.EN_HOME):
+            self.assertNotIn("/assets/analytics.", (self.out / name).read_text(encoding="utf-8"))
+
     def test_sitemap_matches_canonical_translations_and_schema(self):
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
               "x": "http://www.w3.org/1999/xhtml"}
